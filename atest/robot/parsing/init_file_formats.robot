@@ -10,6 +10,7 @@ Init file with '.robot.md' extension
     Should Contain Tests    ${SUITE}    Example Test
 
 Init file with '.robot.rst' extension
+    [Tags]    require-docutils
     Run Tests    ${EMPTY}    parsing/init_file_formats/robot_rst
     Should Be Equal    ${SUITE.name}    Robot Rst
     Should Be Equal    ${SUITE.doc}     Init doc in .robot.rst
