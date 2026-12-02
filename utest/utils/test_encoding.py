@@ -1,7 +1,9 @@
 import unittest
 
 from robot.utils.asserts import assert_equal
-from robot.utils.encoding import console_decode, console_encode, CONSOLE_ENCODING
+from robot.utils.encoding import (
+    _get_python_io_encoding, console_decode, console_encode, CONSOLE_ENCODING
+)
 
 UNICODE = "hyvä"
 ENCODED = UNICODE.encode(CONSOLE_ENCODING)
@@ -30,6 +32,30 @@ class TestConsoleEncode(unittest.TestCase):
 
     def test_non_string(self):
         assert_equal(console_encode(42), "42")
+
+
+class TestPythonIOEncoding(unittest.TestCase):
+
+    def test_encoding(self):
+        assert_equal(_get_python_io_encoding("UTF-8"), "UTF-8")
+        assert_equal(_get_python_io_encoding("ISO-8859-5"), "ISO-8859-5")
+
+    def test_encoding_with_errors_handler(self):
+        assert_equal(_get_python_io_encoding("utf-8:surrogateescape"), "utf-8")
+        assert_equal(_get_python_io_encoding("ISO-8859-5:replace"), "ISO-8859-5")
+        assert_equal(_get_python_io_encoding(" latin-1 :strict"), "latin-1")
+
+    def test_only_errors_handler(self):
+        assert_equal(_get_python_io_encoding(":surrogateescape"), None)
+
+    def test_not_set_or_empty(self):
+        assert_equal(_get_python_io_encoding(None), None)
+        assert_equal(_get_python_io_encoding(""), None)
+        assert_equal(_get_python_io_encoding(":"), None)
+
+    def test_invalid_encoding(self):
+        assert_equal(_get_python_io_encoding("invalid"), None)
+        assert_equal(_get_python_io_encoding("invalid:replace"), None)
 
 
 if __name__ == "__main__":

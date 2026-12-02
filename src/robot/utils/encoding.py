@@ -16,14 +16,24 @@
 import os
 import sys
 
-from .encodingsniffer import get_console_encoding, get_system_encoding
+from .encodingsniffer import _is_valid, get_console_encoding, get_system_encoding
 from .misc import isatty
 from .unic import safe_str
 
 CONSOLE_ENCODING = get_console_encoding()
 SYSTEM_ENCODING = get_system_encoding()
 CUSTOM_ENCODINGS = {"CONSOLE": CONSOLE_ENCODING, "SYSTEM": SYSTEM_ENCODING}
-PYTHONIOENCODING = os.getenv("PYTHONIOENCODING")
+
+
+def _get_python_io_encoding(value):
+    # PYTHONIOENCODING can be in format `encoding:errors` and both parts are
+    # optional. Only the encoding is relevant here.
+    # https://docs.python.org/3/using/cmdline.html#envvar-PYTHONIOENCODING
+    encoding = (value or "").split(":")[0].strip()
+    return encoding if _is_valid(encoding) else None
+
+
+PYTHONIOENCODING = _get_python_io_encoding(os.getenv("PYTHONIOENCODING"))
 
 
 def console_decode(string, encoding=CONSOLE_ENCODING):
