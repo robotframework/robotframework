@@ -4249,9 +4249,10 @@ class _Misc(_BuiltInBase):
         section.
 
         This keyword supports importing libraries both using library
-        names and physical paths. When paths are used, they must be
-        given in absolute format or found from [search path]. Forward
-        slashes can be used as path separators in all operating systems.
+        names and physical paths. When paths are used, they can be
+        absolute, relative to the directory of the file using this keyword,
+        or found from [search path]. Forward slashes can be used as path
+        separators in all operating systems.
 
         It is possible to pass arguments to the imported library and also
         named argument syntax works if the library supports it. `AS`
@@ -4262,6 +4263,7 @@ class _Misc(_BuiltInBase):
         *** Test Cases ***
         Import library
             Import Library    MyLibrary
+            Import Library    relative/Lib.py
             Import Library    ${CURDIR}/Lib.py    arg1    named=arg2    AS    Custom
         ```
 
@@ -4291,14 +4293,15 @@ class _Misc(_BuiltInBase):
         the same names. This functionality can thus be used to import new
         variables, for example, for each test in a test suite.
 
-        The given path must be absolute or found from [search path].
-        Forward slashes can be used as path separator regardless
-        the operating system.
+        The given path can be absolute, relative to the directory of the file
+        using this keyword, or found from [search path]. Forward slashes can
+        be used as path separator regardless the operating system.
 
         Examples:
         ```robotframework
         *** Test Cases ***
         Import variables
+            Import Variables    variables.py
             Import Variables    ${CURDIR}/variables.py
             Import Variables    ${CURDIR}/../vars/env.py    arg1    arg2
             Import Variables    file_from_search_path.py
@@ -4320,14 +4323,15 @@ class _Misc(_BuiltInBase):
         similarly when importing them in the Setting table using the Resource
         setting.
 
-        The given path must be absolute or found from [search path].
-        Forward slashes can be used as path separator regardless
-        the operating system.
+        The given path can be absolute, relative to the directory of the file
+        using this keyword, or found from [search path]. Forward slashes can
+        be used as path separator regardless the operating system.
 
         Examples:
         ```robotframework
         *** Test Cases ***
         Import resource
+            Import Resource    resource.txt
             Import Resource    ${CURDIR}/resource.txt
             Import Resource    ${CURDIR}/../resources/resource.html
             Import Resource    found_from_pythonpath.robot
