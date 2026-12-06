@@ -31,25 +31,21 @@ class TestJsonLogger(unittest.TestCase):
     def test_start_suite(self):
         self.test_start()
         self.logger.start_suite(TestSuite())
-        self.verify(
-            """
+        self.verify("""
 ,
 "suite":{
 "id":"s1"
-"""
-        )
+""")
 
     def test_end_suite(self):
         self.test_start_suite()
         self.logger.end_suite(TestSuite())
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"SKIP",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_suite_with_config(self):
         self.test_start()
@@ -64,15 +60,12 @@ class TestJsonLogger(unittest.TestCase):
             message="Message",
         )
         self.logger.start_suite(suite)
-        self.verify(
-            """,
+        self.verify(""",
 "suite":{
 "id":"s1"
-"""
-        )
+""")
         self.logger.end_suite(suite)
-        self.verify(
-            """
+        self.verify("""
 ,
 "name":"Suite",
 "doc":"The doc!",
@@ -84,24 +77,20 @@ class TestJsonLogger(unittest.TestCase):
 "start_time":"2024-12-03T12:27:00.123456",
 "elapsed_time":3.140000
 }
-"""
-        )
+""")
 
     def test_child_suite(self):
         self.test_start_suite()
         suite = TestSuite(name="C", doc="Child", start_time=self.start)
         suite.tests.create(name="T", status="PASS", elapsed_time=1)
         self.logger.start_suite(suite)
-        self.verify(
-            """
+        self.verify("""
 ,
 "suites":[{
 "id":"s1"
-"""
-        )
+""")
         self.logger.end_suite(suite)
-        self.verify(
-            """
+        self.verify("""
 ,
 "name":"C",
 "doc":"Child",
@@ -109,19 +98,16 @@ class TestJsonLogger(unittest.TestCase):
 "start_time":"2024-12-03T12:27:00.123456",
 "elapsed_time":1.000000
 }
-"""
-        )
+""")
 
     def test_suite_setup(self):
         self.test_start_suite()
         setup = Keyword(type=Keyword.SETUP, name="S", start_time=self.start)
         self.logger.start_keyword(setup)
-        self.verify(
-            """
+        self.verify("""
 ,
 "setup":{
-"""
-        )
+""")
         self.logger.end_keyword(setup)
         self.verify(
             """
@@ -139,12 +125,10 @@ class TestJsonLogger(unittest.TestCase):
         suite = TestSuite()
         suite.teardown.config(name="T", status="PASS")
         self.logger.start_keyword(suite.teardown)
-        self.verify(
-            """
+        self.verify("""
 ,
 "teardown":{
-"""
-        )
+""")
         self.logger.end_keyword(suite.teardown)
         self.verify(
             """
@@ -161,12 +145,10 @@ class TestJsonLogger(unittest.TestCase):
         suite = TestSuite()
         suite.teardown.config(name="T", status="PASS")
         self.logger.start_keyword(suite.teardown)
-        self.verify(
-            """
+        self.verify("""
 ],
 "teardown":{
-"""
-        )
+""")
         self.logger.end_keyword(suite.teardown)
         self.verify(
             """
@@ -183,12 +165,10 @@ class TestJsonLogger(unittest.TestCase):
         suite = TestSuite()
         suite.teardown.config(name="T", doc="suite teardown", status="PASS")
         self.logger.start_keyword(suite.teardown)
-        self.verify(
-            """
+        self.verify("""
 ],
 "teardown":{
-"""
-        )
+""")
         self.logger.end_keyword(suite.teardown)
         self.verify(
             """
@@ -205,25 +185,20 @@ class TestJsonLogger(unittest.TestCase):
         root = TestSuite()
         self.test_start_suite()
         self.logger.start_suite(root.suites.create(name="Child", doc="child"))
-        self.verify(
-            """
+        self.verify("""
 ,
 "suites":[{
 "id":"s1-s1"
-"""
-        )
+""")
         self.logger.start_suite(root.suites[0].suites.create(name="GC", doc="gc"))
-        self.verify(
-            """
+        self.verify("""
 ,
 "suites":[{
 "id":"s1-s1-s1"
-"""
-        )
+""")
         self.logger.start_test(root.suites[0].suites[0].tests.create(name="1", doc="1"))
         self.logger.end_test(root.suites[0].suites[0].tests[0])
-        self.verify(
-            """
+        self.verify("""
 ,
 "tests":[{
 "id":"s1-s1-s1-t1",
@@ -232,14 +207,12 @@ class TestJsonLogger(unittest.TestCase):
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.start_test(
             root.suites[0].suites[0].tests.create(name="2", doc="2", status="PASS")
         )
         self.logger.end_test(root.suites[0].suites[0].tests[1])
-        self.verify(
-            """
+        self.verify("""
 ,{
 "id":"s1-s1-s1-t2",
 "name":"2",
@@ -247,42 +220,35 @@ class TestJsonLogger(unittest.TestCase):
 "status":"PASS",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.end_suite(root.suites[0].suites[0])
-        self.verify(
-            """
+        self.verify("""
 ],
 "name":"GC",
 "doc":"gc",
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.start_suite(root.suites[0].suites.create(name="GC2"))
         self.logger.end_suite(root.suites[0].suites[1])
-        self.verify(
-            """
+        self.verify("""
 ,{
 "id":"s1-s1-s2",
 "name":"GC2",
 "status":"SKIP",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.end_suite(root.suites[0])
-        self.verify(
-            """
+        self.verify("""
 ],
 "name":"Child",
 "doc":"child",
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_suite_with_suites_and_tests(self):
         self.test_start_suite()
@@ -295,8 +261,7 @@ class TestJsonLogger(unittest.TestCase):
         self.logger.end_suite(suite1)
         self.logger.start_suite(suite2)
         self.logger.end_suite(suite2)
-        self.verify(
-            """
+        self.verify("""
 ,
 "suites":[{
 "id":"s1-s1",
@@ -309,14 +274,12 @@ class TestJsonLogger(unittest.TestCase):
 "status":"SKIP",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.start_test(test1)
         self.logger.end_test(test1)
         self.logger.start_test(test2)
         self.logger.end_test(test2)
-        self.verify(
-            """
+        self.verify("""
 ],
 "tests":[{
 "id":"s1-t1",
@@ -329,31 +292,26 @@ class TestJsonLogger(unittest.TestCase):
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_start_test(self):
         self.test_start_suite()
         self.logger.start_test(TestCase())
-        self.verify(
-            """
+        self.verify("""
 ,
 "tests":[{
 "id":"t1"
-"""
-        )
+""")
 
     def test_end_test(self):
         self.test_start_test()
         self.logger.end_test(TestCase())
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_test_with_config(self):
         self.test_start_suite()
@@ -369,16 +327,13 @@ class TestJsonLogger(unittest.TestCase):
             elapsed_time=1,
         )
         self.logger.start_test(test)
-        self.verify(
-            """
+        self.verify("""
 ,
 "tests":[{
 "id":"t1"
-"""
-        )
+""")
         self.logger.end_test(test)
-        self.verify(
-            """
+        self.verify("""
 ,
 "name":"First!",
 "doc":"Doc",
@@ -390,29 +345,24 @@ class TestJsonLogger(unittest.TestCase):
 "start_time":"2024-12-03T12:27:00.123456",
 "elapsed_time":1.000000
 }
-"""
-        )
+""")
 
     def test_start_subsequent_test(self):
         self.test_end_test()
         self.logger.start_test(TestCase(name="Second!"))
-        self.verify(
-            """
+        self.verify("""
 ,{
 "id":"t1"
-"""
-        )
+""")
 
     def test_test_setup(self):
         self.test_start_test()
         setup = Keyword(type=Keyword.SETUP, name="S", start_time=self.start)
         self.logger.start_keyword(setup)
-        self.verify(
-            """
+        self.verify("""
 ,
 "setup":{
-"""
-        )
+""")
         self.logger.end_keyword(setup)
         self.verify(
             """
@@ -430,12 +380,10 @@ class TestJsonLogger(unittest.TestCase):
         test = TestCase()
         test.teardown.config(name="T", status="PASS")
         self.logger.start_keyword(test.teardown)
-        self.verify(
-            """
+        self.verify("""
 ,
 "teardown":{
-"""
-        )
+""")
         self.logger.end_keyword(test.teardown)
         self.verify(
             """
@@ -453,59 +401,49 @@ class TestJsonLogger(unittest.TestCase):
         td = Keyword(type=Keyword.TEARDOWN, name="T", status="PASS")
         self.logger.start_keyword(kw)
         self.logger.end_keyword(kw)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "name":"K",
 "status":"PASS",
 "elapsed_time":1.234567
 }
-"""
-        )
+""")
         self.logger.start_keyword(kw)
         self.logger.end_keyword(kw)
-        self.verify(
-            """
+        self.verify("""
 ,{
 "name":"K",
 "status":"PASS",
 "elapsed_time":1.234567
 }
-"""
-        )
+""")
         self.logger.start_keyword(td)
         self.logger.end_keyword(td)
-        self.verify(
-            """
+        self.verify("""
 ],
 "teardown":{
 "name":"T",
 "status":"PASS",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.end_test(TestCase())
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_keyword(self):
         self.test_start_test()
         kw = Keyword(name="K")
         self.logger.start_keyword(kw)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
-"""
-        )
+""")
         self.logger.end_keyword(kw)
         self.verify(
             """
@@ -534,12 +472,10 @@ class TestJsonLogger(unittest.TestCase):
             elapsed_time=0.654321,
         )
         self.logger.start_keyword(kw)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
-"""
-        )
+""")
         self.logger.end_keyword(kw)
         self.verify(
             """
@@ -563,19 +499,16 @@ class TestJsonLogger(unittest.TestCase):
     def test_start_for(self):
         self.test_start_test()
         self.logger.start_for(For())
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"FOR"
-"""
-        )
+""")
 
     def test_end_for(self):
         self.test_start_for()
         self.logger.end_for(For(["${x}"], "IN", ["a", "b"]))
-        self.verify(
-            """
+        self.verify("""
 ,
 "flavor":"IN",
 "assign":["${x}"],
@@ -583,23 +516,19 @@ class TestJsonLogger(unittest.TestCase):
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_for_in_enumerate(self):
         self.test_start_test()
         item = For(["${i}", "${x}"], "IN ENUMERATE", ["a", "b"], start="1")
         self.logger.start_for(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"FOR"
-"""
-        )
+""")
         self.logger.end_for(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "flavor":"IN ENUMERATE",
 "start":"1",
@@ -608,23 +537,19 @@ class TestJsonLogger(unittest.TestCase):
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_for_in_zip(self):
         self.test_start_test()
         item = For(["${item}"], "IN ZIP", ["${X}", "${Y}"], mode="LONGEST", fill="")
         self.logger.start_for(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"FOR"
-"""
-        )
+""")
         self.logger.end_for(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "flavor":"IN ZIP",
 "mode":"LONGEST",
@@ -634,73 +559,61 @@ class TestJsonLogger(unittest.TestCase):
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_for_iteration(self):
         self.test_start_for()
         item = ForIteration(assign={"${x}": "value"})
         self.logger.start_for_iteration(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"ITERATION"
-"""
-        )
+""")
         self.logger.end_for_iteration(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "assign":{"${x}":"value"},
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.start_for_iteration(item)
         self.logger.end_for_iteration(item)
-        self.verify(
-            """
+        self.verify("""
 ,{
 "type":"ITERATION",
 "assign":{"${x}":"value"},
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_start_while(self):
         self.test_start_test()
         self.logger.start_while(While())
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"WHILE"
-"""
-        )
+""")
 
     def test_end_while(self):
         self.test_start_while()
         self.logger.end_while(While())
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_start_while_with_config(self):
         self.test_start_test()
         item = While("$x > 0", "100", "PASS", "A message", status="PASS", message="M")
         self.logger.start_while(item)
         self.logger.end_while(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"WHILE",
@@ -712,156 +625,127 @@ class TestJsonLogger(unittest.TestCase):
 "message":"M",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_while_iteration(self):
         self.test_start_while()
         item = WhileIteration(status="SKIP", start_time=self.start)
         self.logger.start_while_iteration(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"ITERATION"
-"""
-        )
+""")
         self.logger.end_while_iteration(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"SKIP",
 "start_time":"2024-12-03T12:27:00.123456",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_start_if(self):
         self.test_start_test()
         self.logger.start_if(If())
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"IF/ELSE ROOT"
-"""
-        )
+""")
 
     def test_end_if(self):
         self.test_start_if()
         self.logger.end_if(If())
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_if_branch(self):
         self.test_start_if()
         self.logger.start_if_branch(IfBranch())
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"IF"
-"""
-        )
+""")
         self.logger.end_if_branch(IfBranch())
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.end_if(If(status="PASS"))
-        self.verify(
-            """
+        self.verify("""
 ],
 "status":"PASS",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_if_branch_with_config(self):
         self.test_start_if()
         item = IfBranch(IfBranch.ELSE_IF, "$x > 0")
         self.logger.start_if_branch(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"ELSE IF"
-"""
-        )
+""")
         self.logger.end_if_branch(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "condition":"$x > 0",
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_start_try(self):
         self.test_start_test()
         self.logger.start_try(Try())
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"TRY/EXCEPT ROOT"
-"""
-        )
+""")
 
     def test_end_try(self):
         self.test_start_try()
         self.logger.end_try(Try(status="PASS"))
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"PASS",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_try_branch(self):
         self.test_start_try()
         self.logger.start_try_branch(TryBranch())
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"TRY"
-"""
-        )
+""")
         self.logger.end_try_branch(TryBranch())
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.end_try(Try(status="PASS"))
-        self.verify(
-            """
+        self.verify("""
 ],
 "status":"PASS",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_try_branch_with_config(self):
         self.test_start_try()
@@ -872,16 +756,13 @@ class TestJsonLogger(unittest.TestCase):
             assign="${err}",
         )
         self.logger.start_try_branch(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"EXCEPT"
-"""
-        )
+""")
         self.logger.end_try_branch(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "patterns":["x","y"],
 "pattern_type":"GLOB",
@@ -889,72 +770,59 @@ class TestJsonLogger(unittest.TestCase):
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_group(self):
         self.test_start_test()
         named = Group("named", status="PASS", start_time=self.start, elapsed_time=1)
         anonymous = Group()
         self.logger.start_group(named)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"GROUP"
-"""
-        )
+""")
         self.logger.start_group(anonymous)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"GROUP"
-"""
-        )
+""")
         self.logger.end_group(anonymous)
-        self.verify(
-            """
+        self.verify("""
 ,
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
         self.logger.end_group(named)
-        self.verify(
-            """
+        self.verify("""
 ],
 "name":"named",
 "status":"PASS",
 "start_time":"2024-12-03T12:27:00.123456",
 "elapsed_time":1.000000
 }
-"""
-        )
+""")
 
     def test_var(self):
         self.test_start_test()
         var = Var(name="${x}", value=["y"])
         self.logger.start_var(var)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"VAR"
-"""
-        )
+""")
         self.logger.end_var(var)
-        self.verify(
-            """
+        self.verify("""
 ,
 "name":"${x}",
 "value":["y"],
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_var_with_config(self):
         self.test_start_test()
@@ -968,16 +836,13 @@ class TestJsonLogger(unittest.TestCase):
             elapsed_time=1.2,
         )
         self.logger.start_var(var)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"VAR"
-"""
-        )
+""")
         self.logger.end_var(var)
-        self.verify(
-            """
+        self.verify("""
 ,
 "name":"${x}",
 "scope":"TEST",
@@ -987,30 +852,25 @@ class TestJsonLogger(unittest.TestCase):
 "start_time":"2024-12-03T12:27:00.123456",
 "elapsed_time":1.200000
 }
-"""
-        )
+""")
 
     def test_return(self):
         self.test_start_test()
         item = Return(values=["a", "b"])
         self.logger.start_return(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"RETURN"
-"""
-        )
+""")
         self.logger.end_return(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "values":["a","b"],
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_continue_and_break(self):
         self.test_start_test()
@@ -1018,8 +878,7 @@ class TestJsonLogger(unittest.TestCase):
         self.logger.end_continue(Continue())
         self.logger.start_break(Break())
         self.logger.end_break(Break(status="PASS"))
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"CONTINUE",
@@ -1030,8 +889,7 @@ class TestJsonLogger(unittest.TestCase):
 "status":"PASS",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_error(self):
         self.test_start_test()
@@ -1039,8 +897,7 @@ class TestJsonLogger(unittest.TestCase):
         self.logger.start_error(item)
         self.logger.message(Message("Something bad happened!"))
         self.logger.end_error(item)
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"ERROR",
@@ -1053,21 +910,18 @@ class TestJsonLogger(unittest.TestCase):
 "status":"FAIL",
 "elapsed_time":0.000000
 }
-"""
-        )
+""")
 
     def test_message(self):
         self.test_start_test()
         self.logger.message(Message())
-        self.verify(
-            """
+        self.verify("""
 ,
 "body":[{
 "type":"MESSAGE",
 "level":"INFO"
 }
-"""
-        )
+""")
         self.logger.message(
             Message(
                 "Hello!",
@@ -1076,8 +930,7 @@ class TestJsonLogger(unittest.TestCase):
                 timestamp=self.start,
             )
         )
-        self.verify(
-            """
+        self.verify("""
 ,{
 "type":"MESSAGE",
 "message":"Hello!",
@@ -1085,8 +938,7 @@ class TestJsonLogger(unittest.TestCase):
 "html":true,
 "timestamp":"2024-12-03T12:27:00.123456"
 }
-"""
-        )
+""")
 
     def test_statistics(self):
         self.test_end_suite()
@@ -1107,8 +959,7 @@ class TestJsonLogger(unittest.TestCase):
         )
         stats = Statistics(suite, tag_doc=[("t2", "doc for t2")])
         self.logger.statistics(stats)
-        self.verify(
-            """
+        self.verify("""
 ,
 "statistics":{
 "total":{
@@ -1157,18 +1008,15 @@ class TestJsonLogger(unittest.TestCase):
 "skip":0
 }]
 }
-"""
-        )
+""")
 
     def test_no_errors(self):
         self.test_end_suite()
         self.logger.errors([])
-        self.verify(
-            """
+        self.verify("""
 ,
 "errors":[]
-"""
-        )
+""")
 
     def test_errors(self):
         self.test_end_suite()
@@ -1178,8 +1026,7 @@ class TestJsonLogger(unittest.TestCase):
                 Message("!", level="WARN", html=True, timestamp=self.start),
             ]
         )
-        self.verify(
-            """
+        self.verify("""
 ,
 "errors":[{
 "message":"Something bad happened!",
@@ -1190,8 +1037,7 @@ class TestJsonLogger(unittest.TestCase):
 "html":true,
 "timestamp":"2024-12-03T12:27:00.123456"
 }]
-"""
-        )
+""")
 
     def verify(self, expected, glob=False, strip=str.strip):
         file = cast(StringIO, self.logger.writer.file)

@@ -138,8 +138,8 @@ class TestHandler(ElementHandler):
     tag = "test"
     # "tags" is for RF < 4 compatibility.
     children = frozenset((
-        "doc", "meta", "tags", "tag", "timeout", "status", "kw", "if", "for", "try", "while",
-        "group", "variable", "return", "break", "continue", "error", "msg"
+        "doc", "meta", "tags", "tag", "timeout", "status", "kw", "if", "for", "try",
+        "while", "group", "variable", "return", "break", "continue", "error", "msg"
     ))  # fmt: skip
 
     def start(self, elem, result):

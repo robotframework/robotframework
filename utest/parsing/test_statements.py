@@ -22,8 +22,9 @@ def assert_created_statement(tokens, base_class, **params):
     if len({id(t) for t in statement.tokens}) != len(tokens):
         lines = "\n".join(
             f"{i:18}{t}"
-            for i, t in [("ID", "TOKEN")]
-            + [(str(id(t)), repr(t)) for t in statement.tokens]
+            for i, t in (
+                [("ID", "TOKEN")] + [(str(id(t)), repr(t)) for t in statement.tokens]
+            )
         )
         raise AssertionError(f"Tokens should not be reused!\n\n{lines}")
     return statement

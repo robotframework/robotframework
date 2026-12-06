@@ -47,35 +47,28 @@ class TestReadMarkdownData(unittest.TestCase):
         self.assert_no_data("")
 
     def test_no_blocks(self):
-        self.assert_no_data(
-            """
+        self.assert_no_data("""
 # Title
 
 Some text.
-"""
-        )
+""")
 
     def test_single_robotframework_block(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ```robotframework
 data
 ```
-"""
-        )
+""")
 
     def test_single_robot_block(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ```robot
 data
 ```
-"""
-        )
+""")
 
     def test_unrecognized_block(self):
-        self.assert_no_data(
-            """
+        self.assert_no_data("""
 ```python
 def foo():
     pass
@@ -84,8 +77,7 @@ def foo():
 ```
 no data
 ```
-"""
-        )
+""")
 
     def test_multiple_blocks(self):
         self.assert_data(
@@ -106,24 +98,20 @@ data 2
         )
 
     def test_text_outside_blocks_ignored(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 Ignored
 ```robotframework
 data
 ```
 Also ignored
-"""
-        )
+""")
 
     def test_fence_with_leading_whitespace(self):
-        self.assert_data(
-            """
+        self.assert_data("""
   ```robotframework
 data
   ```
-"""
-        )
+""")
 
     def test_leading_whitespace_must_not_match(self):
         self.assert_data(
@@ -136,30 +124,24 @@ data
         )
 
     def test_whitespace_before_language(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ```       robotframework
 data
 ```
-"""
-        )
+""")
 
     def test_content_after_language(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ~~~robot start=3
 data
 ~~~
-"""
-        )
+""")
 
     def test_no_trailing_newline(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ```robotframework
 data
-```"""
-        )
+```""")
 
     def test_empty_block(self):
         self.assert_no_data(
@@ -170,12 +152,10 @@ data
         )
 
     def test_unclosed_block(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ```robotframework
 data
-"""
-        )
+""")
 
     def test_dedent(self):
         self.assert_data(
@@ -310,13 +290,11 @@ Example
         )
 
     def test_tilde_fence(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ~~~robotframework
 data
 ~~~
-"""
-        )
+""")
 
     def test_fence_styles_must_match(self):
         self.assert_data(
@@ -333,31 +311,25 @@ data
         )
 
     def test_longer_fence(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ``````robot
 data
 ``````
-"""
-        )
+""")
 
     def test_longer_close_fence(self):
-        self.assert_data(
-            """
+        self.assert_data("""
 ```robot
 data
 ``````````
-"""
-        )
+""")
 
     def test_too_short_open_fence(self):
-        self.assert_no_data(
-            """
+        self.assert_no_data("""
 ``robot
 no data
 ```
-"""
-        )
+""")
 
     def test_too_short_close_fence(self):
         self.assert_data(

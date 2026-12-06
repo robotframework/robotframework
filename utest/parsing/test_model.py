@@ -2762,14 +2762,12 @@ class TestModelVisitors(unittest.TestCase):
             def visit_Statement(self, node):
                 raise RuntimeError("Should not be executed.")
 
-        model = get_model(
-            """\
+        model = get_model("""\
 *** Test Cases ***
 Example
     [Tags]    to be removed
 Remove
-"""
-        )
+""")
         Transformer().visit(model)
         expected = File(
             sections=[
@@ -2824,14 +2822,12 @@ Remove
                         token.value = token.value.upper()
                 return node
 
-        model = get_model(
-            """\
+        model = get_model("""\
 *** Test Cases ***
 Example
     [Tags]    to be removed
     To be removed
-"""
-        )
+""")
         Transformer().visit(model)
         expected = File(
             sections=[
@@ -2895,8 +2891,7 @@ Example
 class TestLanguageConfig(unittest.TestCase):
 
     def test_config(self):
-        model = get_model(
-            """\
+        model = get_model("""\
 language: fi
 ignored
 language: bad
@@ -2904,8 +2899,7 @@ language: b    a    d
 LANGUAGE:GER    MAN    # OK!
 *** Einstellungen ***
 Dokumentaatio    DE header w/ FI setting
-"""
-        )
+""")
         expected = File(
             languages=("fi", "de"),
             sections=[

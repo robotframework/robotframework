@@ -53,8 +53,7 @@ class DocstringParsing(unittest.TestCase):
             yield name, docstring, expected
 
     def test_sections_and_boundaries(self):
-        self.verify(
-            """
+        self.verify("""
 ## Empty
 - - -
 
@@ -277,12 +276,10 @@ Args::
 - - -
 args:
     name: Documentation
-"""
-        )
+""")
 
     def test_documentation(self):
-        self.verify(
-            """
+        self.verify("""
 ## One line doc
 Doc
 - - -
@@ -325,12 +322,10 @@ doc: |
 - - -
 doc:
     Doc
-"""
-        )
+""")
 
     def test_arguments(self):
-        self.verify(
-            """
+        self.verify("""
 ## Basics
 Args:
     name: documentation
@@ -438,12 +433,10 @@ args:
     name: |
         found
         part of name
-"""
-        )
+""")
 
     def test_normalize_name(self):
-        self.verify(
-            """
+        self.verify("""
 ## Ignore spaces before and after colon
 Args:
     before      : Before
@@ -535,12 +528,10 @@ args:
     a: All doc formats ought to support the `-` list marker.
     b: "Some support `+` as well.\\nDoc can continue."
     c: Also `*` has some support.
-"""
-        )
+""")
 
     def test_returns(self):
-        self.verify(
-            """
+        self.verify("""
 ## Basics
 Returns:
     The result value.
@@ -592,12 +583,10 @@ Returns:
     The result value.
 - - -
 returns: The result value.
-"""
-        )
+""")
 
     def test_raises(self):
-        self.verify(
-            """
+        self.verify("""
 ## Sanity (parsing named docs thoroughly tested already with arguments)
 Raises:
     ValueError: If `name` is not accepted.
@@ -622,12 +611,10 @@ Raises:
 raises:
     ValueError: If `name` is not accepted.
     TypeError: If `name` is not a string.
-"""
-        )
+""")
 
     def test_tags(self):
-        self.verify(
-            """
+        self.verify("""
 ## On same line
 Tags: one, two
 - - -
@@ -650,8 +637,7 @@ tags: [one, two, three, two parts, three parts here]
 Tags: one,, , two,
 - - -
 tags: [one, two]
-"""
-        )
+""")
 
 
 if __name__ == "__main__":

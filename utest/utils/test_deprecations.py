@@ -138,16 +138,14 @@ class TestDeprecations(unittest.TestCase):
             assert_true(utils.ET is ET)
 
     def test_read_rest_data(self):
-        file = io.StringIO(
-            """Hello!
+        file = io.StringIO("""Hello!
 
 .. sourcecode:: robotframework
 
     # No real data here...
 
 The end.
-"""
-        )
+""")
         file.name = "test.rst"
         with assert_deprecation("read_rest_data"):
             data = utils.read_rest_data(file)

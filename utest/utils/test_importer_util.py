@@ -32,13 +32,11 @@ def create_temp_file(name, attr=42, extra_content=""):
     path = TESTDIR / name
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="ASCII") as file:
-        file.write(
-            f"""
+        file.write(f"""
 attr = {attr}
 def func():
     return attr
-"""
-        )
+""")
         file.write(extra_content)
     return path
 

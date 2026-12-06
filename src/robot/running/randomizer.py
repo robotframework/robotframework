@@ -41,7 +41,7 @@ class Randomizer(SuiteVisitor):
             (True, True): "Suites and tests",
             (True, False): "Suites",
             (False, True): "Tests",
-        }[(self.randomize_suites, self.randomize_tests)]
+        }[self.randomize_suites, self.randomize_tests]
         return f"{randomized} (seed {self.seed})"
 
     def visit_test(self, test):

@@ -94,8 +94,7 @@ class TestArgumentParserInit(unittest.TestCase):
         self.assert_flag_opts(["toggle", "help", "version"])
 
     def test_options_must_be_indented_by_1_to_four_spaces(self):
-        ap = ArgumentParser(
-            """Name
+        ap = ArgumentParser("""Name
 1234567890
 --notin  this option is not indented at all and thus ignored
  --opt1
@@ -105,8 +104,7 @@ class TestArgumentParserInit(unittest.TestCase):
      -i --ignored
                      --not-in-either
     --included  back in four space indentation
-            """
-        )
+            """)
         self.assert_long_opts(["opt1", "opt2", "opt3=", "included"], ap)
 
     def test_case_insensitive_long_options(self):
@@ -298,14 +296,12 @@ class TestArgumentParserParseArgs(unittest.TestCase):
         assert_equal(args, ["*.non.existing", "non.ex.??"])
 
     def test_special_options_are_removed(self):
-        ap = ArgumentParser(
-            """Usage:
+        ap = ArgumentParser("""Usage:
  -h --help
  -v --version
  --Argument-File path
  --option
-"""
-        )
+""")
         opts, _ = ap.parse_args(["--option"])
         assert_equal(opts, {"option": True})
 
@@ -333,13 +329,11 @@ class TestArgumentParserParseArgs(unittest.TestCase):
         )
 
     def test_non_list_args(self):
-        ap = ArgumentParser(
-            """Options:
+        ap = ArgumentParser("""Options:
  -t --toggle
  -v --value value
  -m --multi multi *
-"""
-        )
+""")
         opts, args = ap.parse_args(())
         assert_equal(opts, {"toggle": None, "value": None, "multi": []})
         assert_equal(args, [])

@@ -973,23 +973,18 @@ class TestFormatTable(unittest.TestCase):
 
     def test_one_row_table(self):
         inp = [["1", "2", "3"]]
-        exp = (
-            self._table_start
-            + """
+        exp = self._table_start + """
 <tr>
 <td>1</td>
 <td>2</td>
 <td>3</td>
 </tr>
 </table>"""
-        )
         assert_equal(_format_table(inp), exp)
 
     def test_multi_row_table(self):
         inp = [["1.1", "1.2"], ["2.1", "2.2"], ["3.1", "3.2"]]
-        exp = (
-            self._table_start
-            + """
+        exp = self._table_start + """
 <tr>
 <td>1.1</td>
 <td>1.2</td>
@@ -1003,14 +998,11 @@ class TestFormatTable(unittest.TestCase):
 <td>3.2</td>
 </tr>
 </table>"""
-        )
         assert_equal(_format_table(inp), exp)
 
     def test_fix_ragged_table(self):
         inp = [["1.1", "1.2", "1.3"], ["2.1"], ["3.1", "3.2"]]
-        exp = (
-            self._table_start
-            + """
+        exp = self._table_start + """
 <tr>
 <td>1.1</td>
 <td>1.2</td>
@@ -1027,14 +1019,11 @@ class TestFormatTable(unittest.TestCase):
 <td></td>
 </tr>
 </table>"""
-        )
         assert_equal(_format_table(inp), exp)
 
     def test_th(self):
         inp = [["=h1.1=", "=  h  1.2   ="], ["== _h2.1_ =", "= not h 2.2"]]
-        exp = (
-            self._table_start
-            + """
+        exp = self._table_start + """
 <tr>
 <th>h1.1</th>
 <th>h  1.2</th>
@@ -1044,7 +1033,6 @@ class TestFormatTable(unittest.TestCase):
 <td>= not h 2.2</td>
 </tr>
 </table>"""
-        )
         assert_equal(_format_table(inp), exp)
 
 

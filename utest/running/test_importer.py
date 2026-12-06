@@ -12,7 +12,7 @@ class TestImportCache(unittest.TestCase):
 
     def setUp(self):
         self.cache = ImportCache()
-        self.cache[("lib", ["a1", "a2"])] = "Library"
+        self.cache["lib", ["a1", "a2"]] = "Library"
         self.cache["res"] = "Resource"
 
     def test_add_item(self):
@@ -27,8 +27,8 @@ class TestImportCache(unittest.TestCase):
 
     def test_get_existing_item(self):
         assert_equal(self.cache["res"], "Resource")
-        assert_equal(self.cache[("lib", ["a1", "a2"])], "Library")
-        assert_equal(self.cache[("lib", ["a1", "a2"])], "Library")
+        assert_equal(self.cache["lib", ["a1", "a2"]], "Library")
+        assert_equal(self.cache["lib", ["a1", "a2"]], "Library")
         assert_equal(self.cache["res"], "Resource")
 
     def test_contains_item(self):

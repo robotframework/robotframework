@@ -100,15 +100,13 @@ def M_secret(token: Secret) -> str:
 
 
 try:
-    exec(  # noqa: S102
-        """
+    exec("""
 def X_union_syntax(a: int | str | list | tuple):
     pass
 
 
 def Y_union_syntax_with_default(a: int | str | list | None = None):
     pass
-"""
-    )
+""")  # noqa: S102
 except TypeError:  # Python < 3.10
     pass

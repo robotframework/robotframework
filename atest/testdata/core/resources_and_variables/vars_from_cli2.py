@@ -5,5 +5,5 @@ def get_variables():
             "because it already exists in "
             "vars_from_cli.py"
         ),
-        "scalar_from_cli_varfile_2": ("Variable from second variable file from cli"),
+        "scalar_from_cli_varfile_2": "Variable from second variable file from cli",
     }

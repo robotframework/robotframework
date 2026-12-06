@@ -57,22 +57,18 @@ with open(INPATH) as input:
 
 with open(OUTPATH, "w") as output:
     path = INPATH.split(join("atest", "testdata"))[1][1:].replace(os.sep, "/")
-    output.write(
-        f"""\
+    output.write(f"""\
 *** Settings ***
 Suite Setup       Run Tests    ${{EMPTY}}    {path}
-"""
-    )
+""")
     for name, values in SETTINGS:
         values = "    ".join(values)
         output.write(f"{name:18}{values}\n")
-    output.write(
-        """\
+    output.write("""\
 Resource          atest_resource.robot
 
 *** Test Cases ***
-"""
-    )
+""")
     for test in TESTS:
         output.write(test.name + "\n")
         if test.tags:

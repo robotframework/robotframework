@@ -139,9 +139,7 @@ class TestVisitingSuite(unittest.TestCase):
                 self.visited.append(f"END {item.type}")
 
         visitor = Visitor()
-        RunningSuite.from_model(
-            get_model(
-                """
+        RunningSuite.from_model(get_model("""
 *** Test Cases ***
 Example
     GROUP
@@ -165,9 +163,7 @@ Example
             END
         END
     END
-"""
-            )
-        ).visit(visitor)
+""")).visit(visitor)
         expected = """
 START GROUP
     START IF/ELSE ROOT

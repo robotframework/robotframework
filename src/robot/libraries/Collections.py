@@ -1566,7 +1566,9 @@ class _Dictionary:
         elif len(dictionary) == 1:
             yield "Dictionary has one item:"
         else:
-            yield f"Dictionary size is {len(dictionary)} and it contains following items:"
+            yield (
+                f"Dictionary size is {len(dictionary)} and it contains following items:"
+            )
         for key in self.get_dictionary_keys(dictionary):
             yield f"{key}: {dictionary[key]}"
 
