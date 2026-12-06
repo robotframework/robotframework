@@ -133,6 +133,9 @@ overall test execution status from report, because its background
 color is green, if all tests pass and bright red if any test fails.
 Background can also be yellow, which means that all tests were skipped_.
 
+In the :name:`Test Details` table, drag the boundary between two column
+headings to adjust their widths.
+
 The command line option :option:`--report (-r)` determines where
 report files are created. Similarly as with log files, reports files are
 automatically created unless `NONE` is used as a value, the default value is
