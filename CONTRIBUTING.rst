@@ -492,11 +492,19 @@ to keep the docs in sync with the code. Instead we try to keep the code
 as clean and easy to understand as possible.
 
 API docs are created using docstrings following guidelines defined in
-`PEP-257`_. They are converted to HTML using `Sphinx <http://sphinx-doc.org/>`_
-and its `autodoc <http://sphinx-doc.org/ext/autodoc.html>`_ extension.
-Documentation can be created locally using `<doc/api/generate.py>`_ script
-that unfortunately creates a lot of errors on the console. Releases API docs
-are visible at https://robot-framework.readthedocs.org/.
+`PEP-257`_. Docstrings use Markdown and Google style sections like ``Args:``
+and ``Returns:``, with section items indented by four spaces and their
+continuation lines by four more. Cross-references to other objects use
+the ``[name][robot.module.Name]`` syntax.
+
+Docstrings are converted to HTML using `Properdocs <https://properdocs.org>`_
+and `mkdocstrings <https://mkdocstrings.github.io>`_. After installing
+requirements listed in `<doc/api/requirements.txt>`_, documentation can be
+created locally by running::
+
+    properdocs build -f doc/api/properdocs.yml --strict
+
+Releases API docs are visible at https://robot-framework.readthedocs.org/.
 
 Tests
 ~~~~~

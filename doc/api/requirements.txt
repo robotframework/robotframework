@@ -1,2 +1,8 @@
-sphinx
-sphinx-rtd-theme
+# Requirements for building API documentation. See `properdocs.yml`.
+black  # Used by mkdocstrings for formatting signatures.
+mkdocs-gen-files
+mkdocs-literate-nav
+mkdocs-material
+mkdocs-section-index
+mkdocstrings[python]
+properdocs

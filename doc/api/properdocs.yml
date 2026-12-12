@@ -1,0 +1,96 @@
+# API documentation generated from the docstrings in `src/robot`.
+#
+# Build:   properdocs build -f doc/api/properdocs.yml --strict
+# Preview: properdocs serve -f doc/api/properdocs.yml
+#
+# Docstrings use Markdown and Google style sections. The mkdocstrings and
+# Markdown settings follow the Robot Framework manual, which renders the
+# same docstrings.
+site_name: Robot Framework API
+site_description: Python API documentation of Robot Framework.
+site_url: https://robot-framework.readthedocs.io/
+repo_url: https://github.com/robotframework/robotframework
+edit_uri: blob/master/
+docs_dir: docs
+site_dir: _build
+copyright: >-
+  &copy; 2008-2015 Nokia Networks and 2016- Robot Framework Foundation
+watch:
+  - ../../src/robot
+  - code_examples
+validation:
+  links:
+    anchors: warn
+    # Catches malformed links such as `https//...`, which would otherwise
+    # silently become relative links.
+    unrecognized_links: warn
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+  - gen-files:
+      scripts:
+        - generate.py
+  - literate-nav:
+      nav_file: nav.md
+  - section-index
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - ../../src
+          inventories:
+            - https://docs.python.org/3/objects.inv
+          options:
+            docstring_style: google
+            inherited_members: true
+            members_order: source
+            group_by_category: false
+            show_root_heading: true
+            merge_init_into_class: true
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            show_signature_annotations: true
+            signature_crossrefs: true
+            separate_signature: true
+            # Like `undoc-members` in the earlier Sphinx setup. Also needed
+            # for cross-references to objects without docstrings.
+            show_if_no_docstring: true
+            docstring_options:
+              # Many standard library keywords have no type hints.
+              warn_missing_types: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      default_lang: python
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences

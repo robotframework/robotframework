@@ -1,71 +1,52 @@
-#!/usr/bin/env python3
+"""Generate API documentation pages and navigation.
 
-import os
-import shutil
-from optparse import OptionParser
-from os.path import abspath, dirname, join, normpath
-from subprocess import call
-from sys import exit
+Used by the `gen-files` plugin configured in `properdocs.yml`. Creates one
+page per module in `src/robot` with an mkdocstrings reference to it, and
+a navigation file for the `literate-nav` plugin.
 
+Based on an mkdocstrings [recipe][].
 
-class GenerateApiDocs:
-    BUILD_DIR = abspath(dirname(__file__))
-    AUTODOC_DIR = join(BUILD_DIR, 'autodoc')
-    ROOT = normpath(join(BUILD_DIR, '..', '..'))
-    ROBOT_DIR = join(ROOT, 'src', 'robot')
+[recipe]: https://mkdocstrings.github.io/recipes/#automatic-code-reference-pages
+"""
 
-    def __init__(self):
-        try:
-            import sphinx as _
-        except ImportError:
-            exit('Generating API docs requires Sphinx')
-        self.options = GeneratorOptions()
+from pathlib import Path
 
-    def run(self):
-        self.create_autodoc()
-        orig_dir = abspath(os.curdir)
-        os.chdir(self.BUILD_DIR)
-        rc = call(['make', 'html'], shell=os.name == 'nt')
-        os.chdir(orig_dir)
-        print(abspath(join(self.BUILD_DIR, '_build', 'html', 'index.html')))
-        exit(rc)
+import mkdocs_gen_files
 
-    def create_autodoc(self):
-        print('Generating autodoc')
-        self._clean_directory(self.AUTODOC_DIR)
-        command = ['sphinx-apidoc',
-                   '--output-dir', self.AUTODOC_DIR,
-                   '--force',
-                   '--no-toc',
-                   '--maxdepth', '2',
-                   '--module-first',
-                   self.ROBOT_DIR]
-        print(' '.join(command))
-        call(command)
-
-    def _clean_directory(self, dirname):
-        if os.path.exists(dirname):
-            print('Cleaning', dirname)
-            shutil.rmtree(dirname)
+ROOT = Path(__file__).parent.parent.parent
+SRC = ROOT / "src"
 
 
-class GeneratorOptions:
-    usage = '''
-    generate.py [options]
-
-    This script creates API documentation from Python source code
-    included in `src/python. Python autodocs are
-    created in `doc/api/autodoc`.
-
-    API documentation entry point is create using Sphinx's `make html`.
-
-    Sphinx and sphinx-apidoc commands need to be in $PATH.
-    '''
-
-    def __init__(self):
-        self._parser = OptionParser(self.usage)
-        self._options, _ = self._parser.parse_args()
+def is_package(directory: Path) -> bool:
+    """Return `True` if `directory` and all its parents up to `SRC` are packages."""
+    while directory != SRC:
+        if not (directory / "__init__.py").exists():
+            return False
+        directory = directory.parent
+    return True
 
 
-if __name__ == '__main__':
-    GenerateApiDocs().run()
+def generate_api_docs(nav: mkdocs_gen_files.Nav):
+    """Generate a page and a navigation entry for each public module."""
+    for path in sorted(SRC.rglob("*.py")):
+        module = path.relative_to(SRC).with_suffix("").parts
+        doc_path = path.relative_to(SRC).with_suffix(".md")
+        if module[-1] == "__init__":
+            module = module[:-1]
+            doc_path = doc_path.with_name("index.md")
+        elif module[-1].startswith("_"):
+            continue
+        if not is_package(path.parent):
+            continue
+        nav[module] = doc_path.as_posix()
+        with mkdocs_gen_files.open(doc_path, "w") as file:
+            ident = ".".join(module)
+            file.write(f"---\ntitle: {ident}\n---\n\n# ::: {ident}\n")
+        mkdocs_gen_files.set_edit_path(doc_path, path.relative_to(ROOT))
+
+
+nav = mkdocs_gen_files.Nav()
+nav["Introduction"] = "index.md"
+generate_api_docs(nav)
+with mkdocs_gen_files.open("nav.md", "w") as file:
+    file.writelines(nav.build_literate_nav())
