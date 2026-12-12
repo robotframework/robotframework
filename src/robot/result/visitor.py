@@ -15,9 +15,9 @@
 
 """Visitors can be used to easily traverse result structures.
 
-This module contains :class:`ResultVisitor` for traversing the whole
-:class:`~robot.result.executionresult.Result` object. It extends
-:class:`~robot.model.visitor.SuiteVisitor` that contains visiting logic
+This module contains [ResultVisitor][robot.result.visitor.ResultVisitor] for traversing the whole
+[Result][robot.result.executionresult.Result] object. It extends
+[SuiteVisitor][robot.model.visitor.SuiteVisitor] that contains visiting logic
 for the test suite structure.
 """
 
@@ -25,19 +25,19 @@ from robot.model import SuiteVisitor
 
 
 class ResultVisitor(SuiteVisitor):
-    """Abstract class to conveniently travel :class:`~robot.result.executionresult.Result` objects.
+    """Abstract class to conveniently travel [Result][robot.result.executionresult.Result] objects.
 
-    A visitor implementation can be given to the :meth:`visit` method of a
+    A visitor implementation can be given to the [visit][robot.result.executionresult.Result.visit] method of a
     result object. This will cause the result object to be traversed and the
-    visitor's :meth:`visit_x`, :meth:`start_x`, and :meth:`end_x` methods to
+    visitor's `visit_x`, `start_x`, and `end_x` methods to
     be called for each suite, test, keyword and message, as well as for errors,
     statistics, and other information in the result object. See methods below
     for a full list of available visitor methods.
 
-    See the :mod:`result package level <robot.result>` documentation for
+    See the [result package level][robot.result] documentation for
     more information about handling results and a concrete visitor example.
     For more information about the visitor algorithm see documentation in
-    :mod:`robot.model.visitor` module.
+    [robot.model.visitor][] module.
     """
 
     def visit_result(self, result):

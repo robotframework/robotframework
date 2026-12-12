@@ -54,9 +54,9 @@ class Result:
     """Test execution results.
 
     Can be created based on XML output files using the
-    :func:`~.resultbuilder.ExecutionResult`
+    [ExecutionResult][robot.result.resultbuilder.ExecutionResult]
     factory method. Also returned by the
-    :meth:`robot.running.TestSuite.run <robot.running.model.TestSuite.run>`
+    [robot.running.TestSuite.run][robot.running.model.TestSuite.run]
     method.
     """
 
@@ -101,22 +101,24 @@ class Result:
     def statistics(self) -> Statistics:
         """Execution statistics.
 
-        Statistics are created based on the contained ``suite`` and possible
-        :func:`configuration <configure>`.
+        Statistics are created based on the contained `suite` and possible
+        [configuration][robot.result.executionresult.Result.configure].
 
         Statistics are created every time this property is accessed. Saving
         them to a variable is thus often a good idea to avoid re-creating
-        them unnecessarily::
+        them unnecessarily:
 
-            from robot.api import ExecutionResult
+        ```python
+        from robot.api import ExecutionResult
 
-            result = ExecutionResult('output.xml')
-            result.configure(stat_config={'suite_stat_level': 2,
-                                          'tag_stat_combine': 'tagANDanother'})
-            stats = result.statistics
-            print(stats.total.failed)
-            print(stats.total.passed)
-            print(stats.tags.combined[0].total)
+        result = ExecutionResult('output.xml')
+        result.configure(stat_config={'suite_stat_level': 2,
+                                      'tag_stat_combine': 'tagANDanother'})
+        stats = result.statistics
+        print(stats.total.failed)
+        print(stats.total.passed)
+        print(stats.tags.combined[0].total)
+        ```
         """
         return Statistics(self.suite, rpa=self.rpa, **self._stat_config)
 
@@ -125,7 +127,7 @@ class Result:
         """Execution return code.
 
         By default, returns the number of failed tests or tasks (max 250),
-        but can be :func:`configured <configure>` to always return 0.
+        but can be [configured][robot.result.executionresult.Result.configure] to always return 0.
         """
         if self._status_rc:
             return min(self.suite.statistics.failed, 250)
@@ -138,13 +140,14 @@ class Result:
     def configure(self, status_rc=True, suite_config=None, stat_config=None):
         """Configures the result object and objects it contains.
 
-        :param status_rc: If set to ``False``, :attr:`return_code` always
-            returns 0.
-        :param suite_config: A dictionary of configuration options passed
-            to :meth:`~.result.testsuite.TestSuite.configure` method of
-            the contained ``suite``.
-        :param stat_config: A dictionary of configuration options used when
-            creating :attr:`statistics`.
+        Args:
+            status_rc: If set to `False`, [return_code][robot.result.executionresult.Result.return_code] always
+                returns 0.
+            suite_config: A dictionary of configuration options passed
+                to [configure][robot.result.model.TestSuite.configure] method of
+                the contained `suite`.
+            stat_config: A dictionary of configuration options used when
+                creating [statistics][robot.result.executionresult.Result.statistics].
         """
         if suite_config:
             self.suite.configure(**suite_config)
@@ -161,28 +164,31 @@ class Result:
     ) -> "Result":
         """Construct a result object from JSON data.
 
-        :param source: JSON data as a string or bytes containing the data
-            directly, an open file object where to read the data from, or a path
-            (``pathlib.Path`` or string) to a UTF-8 encoded file to read.
-        :param include_keywords: When ``False``, keyword and control structure
-            information is not parsed. This can save considerable amount of time
-            and memory. New in RF 7.3.2.
-        :param flattened_keywords: List of patterns controlling what keywords
-            and control structures to flatten. See the documentation of
-            the ``--flattenkeywords`` option for more details. New in RF 7.3.2.
-        :param rpa: Setting ``rpa`` either to ``True`` (RPA mode) or ``False``
-            (test automation) sets the execution mode explicitly. By default,
-            the mode is got from the parsed data.
-        :returns: :class:`Result` instance.
+        Args:
+            source: JSON data as a string or bytes containing the data
+                directly, an open file object where to read the data from, or a path
+                (`pathlib.Path` or string) to a UTF-8 encoded file to read.
+            include_keywords: When `False`, keyword and control structure
+                information is not parsed. This can save considerable amount of time
+                and memory. New in RF 7.3.2.
+            flattened_keywords: List of patterns controlling what keywords
+                and control structures to flatten. See the documentation of
+                the `--flattenkeywords` option for more details. New in RF 7.3.2.
+            rpa: Setting `rpa` either to `True` (RPA mode) or `False`
+                (test automation) sets the execution mode explicitly. By default,
+                the mode is got from the parsed data.
+
+        Returns:
+            [Result][robot.result.executionresult.Result] instance.
 
         The data can contain either:
 
         - full result data (contains suite information, execution errors, etc.)
-          got, for example, from the :meth:`to_json` method, or
+          got, for example, from the [to_json][robot.result.executionresult.Result.to_json] method, or
         - only suite information got, for example, from
-          :meth:`result.testsuite.TestSuite.to_json <TestSuite.to_json>`.
+          [TestSuite.to_json][robot.result.model.TestSuite.to_json].
 
-        :attr:`statistics` are populated automatically based on suite information
+        [statistics][robot.result.executionresult.Result.statistics] are populated automatically based on suite information
         and thus ignored if they are present in the data.
 
         New in Robot Framework 7.2.
@@ -268,26 +274,24 @@ class Result:
     ) -> "str | None":
         """Serialize results into JSON.
 
-        The ``file`` parameter controls what to do with the resulting JSON data.
+        The `file` parameter controls what to do with the resulting JSON data.
         It can be:
 
-        - ``None`` (default) to return the data as a string,
+        - `None` (default) to return the data as a string,
         - an open file object where to write the data to, or
-        - a path (``pathlib.Path`` or string) to a file where to write
+        - a path (`pathlib.Path` or string) to a file where to write
           the data using UTF-8 encoding.
 
-        The ``include_statistics`` controls including statistics information
+        The `include_statistics` controls including statistics information
         in the resulting JSON data. Statistics are not needed if the serialized
-        JSON data is converted back to a ``Result`` object, but they can be
+        JSON data is converted back to a `Result` object, but they can be
         useful for external tools.
 
         The remaining optional parameters are used for JSON formatting.
-        They are passed directly to the underlying json__ module, but
-        the defaults differ from what ``json`` uses.
+        They are passed directly to the underlying [json](https://docs.python.org/3/library/json.html) module, but
+        the defaults differ from what `json` uses.
 
         New in Robot Framework 7.2.
-
-        __ https://docs.python.org/3/library/json.html
         """
         data = {
             "generator": get_full_version("Rebot"),
@@ -307,17 +311,18 @@ class Result:
     def save(self, target=None, legacy_output=False):
         """Save results as XML or JSON file.
 
-        :param target: Target where to save results to. Can be a path
-            (``pathlib.Path`` or ``str``) or an open file object. If omitted,
-            uses the :attr:`source` which overwrites the original file.
-        :param legacy_output: Save XML results in Robot Framework 6.x compatible
-            format. New in Robot Framework 7.0.
+        Args:
+            target: Target where to save results to. Can be a path
+                (`pathlib.Path` or `str`) or an open file object. If omitted,
+                uses the `source` which overwrites the original file.
+            legacy_output: Save XML results in Robot Framework 6.x compatible
+                format. New in Robot Framework 7.0.
 
-        File type is got based on the ``target``. The type is JSON if the ``target``
-        is a path that has a ``.json`` suffix or if it is an open file that has
-        a ``name`` attribute with a ``.json`` suffix. Otherwise, the type is XML.
+        File type is got based on the `target`. The type is JSON if the `target`
+        is a path that has a `.json` suffix or if it is an open file that has
+        a `name` attribute with a `.json` suffix. Otherwise, the type is XML.
 
-        It is also possible to use :meth:`to_json` for JSON serialization. Compared
+        It is also possible to use [to_json][robot.result.executionresult.Result.to_json] for JSON serialization. Compared
         to this method, it allows returning the JSON in addition to writing it
         into a file, and it also supports customizing JSON formatting.
 
@@ -340,14 +345,15 @@ class Result:
     def visit(self, visitor):
         """An entry point to visit the whole result object.
 
-        :param visitor: An instance of :class:`~.visitor.ResultVisitor`.
+        Args:
+            visitor: An instance of [ResultVisitor][robot.result.visitor.ResultVisitor].
 
         Visitors can gather information, modify results, etc. See
-        :mod:`~robot.result` package for a simple usage example.
+        [result][robot.result] package for a simple usage example.
 
-        Notice that it is also possible to call :meth:`result.suite.visit
-        <robot.result.testsuite.TestSuite.visit>` if there is no need to
-        visit the contained ``statistics`` or ``errors``.
+        Notice that it is also possible to call
+        [result.suite.visit][robot.result.model.TestSuite.visit] if there is no need to
+        visit the contained `statistics` or `errors`.
         """
         visitor.visit_result(self)
 

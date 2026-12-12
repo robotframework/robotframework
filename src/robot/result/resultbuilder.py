@@ -34,30 +34,34 @@ def ExecutionResult(
     flattened_keywords: Sequence[str] = (),
     rpa: "bool | None" = None,
 ):
-    """Factory method to constructs :class:`~.executionresult.Result` objects.
+    """Factory method to construct [Result][robot.result.executionresult.Result] objects.
 
-    :param sources: XML or JSON source(s) containing execution results.
-        Can be specified as paths (``pathlib.Path`` or ``str``), opened file
-        objects, or strings/bytes containing XML/JSON directly.
-    :param merge: When ``True`` and multiple sources are given, results are merged
-        instead of combined.
-    :param include_keywords: When ``False``, keyword and control structure information
-        is not parsed. This can save considerable amount of time and memory.
-    :param flattened_keywords: List of patterns controlling what keywords
-        and control structures to flatten. See the documentation of
-        the ``--flattenkeywords`` option for more details.
-    :param rpa: Setting ``rpa`` either to ``True`` (RPA mode) or ``False`` (test
-        automation) sets the execution mode explicitly. By default, the mode is got
-        from processed output files and conflicting modes cause an error.
-    :returns: :class:`~.executionresult.Result` instance.
+    Args:
+        sources: XML or JSON source(s) containing execution results.
+            Can be specified as paths (`pathlib.Path` or `str`), opened file
+            objects, or strings/bytes containing XML/JSON directly.
+        merge: When `True` and multiple sources are given, results are merged
+            instead of combined.
+        include_keywords: When `False`, keyword and control structure information
+            is not parsed. This can save considerable amount of time and memory.
+        flattened_keywords: List of patterns controlling what keywords
+            and control structures to flatten. See the documentation of
+            the `--flattenkeywords` option for more details.
+        rpa: Setting `rpa` either to `True` (RPA mode) or `False` (test
+            automation) sets the execution mode explicitly. By default, the mode is got
+            from processed output files and conflicting modes cause an error.
+
+    Returns:
+        [Result][robot.result.executionresult.Result] instance.
 
     A source is considered to be JSON in these cases:
-    - It is a path with a ``.json`` suffix.
-    - It is an open file that has a ``name`` attribute with a ``.json`` suffix.
-    - It is string or bytes starting with ``{`` and ending with ``}``.
 
-    This method should be imported by external code via the :mod:`robot.api`
-    package. See the :mod:`robot.result` package for a usage example.
+    - It is a path with a `.json` suffix.
+    - It is an open file that has a `name` attribute with a `.json` suffix.
+    - It is string or bytes starting with `{` and ending with `}`.
+
+    This method should be imported by external code via the [robot.api][]
+    package. See the [robot.result][] package for a usage example.
     """
     if not sources:
         raise DataError("One or more data source needed.")
@@ -119,22 +123,23 @@ def _xml_result(source, include_keywords, flattened_keywords, rpa):
 # - Rename e.g. to XmlExecutionResultBuilder. Probably best done in a major release.
 # - Add Result.from_xml as a more convenient API. Could be done in RF 7.4.
 class ExecutionResultBuilder:
-    """Builds :class:`~.executionresult.Result` objects based on XML output files.
+    """Builds [Result][robot.result.executionresult.Result] objects based on XML output files.
 
     Instead of using this builder directly, it is recommended to use the
-    :func:`ExecutionResult` factory method.
+    [ExecutionResult][robot.result.resultbuilder.ExecutionResult] factory method.
     """
 
     def __init__(self, source, include_keywords=True, flattened_keywords=()):
         """
-        :param source: Path to the XML output file to build
-            :class:`~.executionresult.Result` objects from.
-        :param include_keywords: Controls whether to include keywords and control
-            structures like FOR and IF in the result or not. They are not needed
-            when generating only a report.
-        :param flattened_keywords: List of patterns controlling what keywords
-            and control structures to flatten. See the documentation of
-            the ``--flattenkeywords`` option for more details.
+        Args:
+            source: Path to the XML output file to build
+                [Result][robot.result.executionresult.Result] objects from.
+            include_keywords: Controls whether to include keywords and control
+                structures like FOR and IF in the result or not. They are not needed
+                when generating only a report.
+            flattened_keywords: List of patterns controlling what keywords
+                and control structures to flatten. See the documentation of
+                the `--flattenkeywords` option for more details.
         """
         self._source = source if isinstance(source, ETSource) else ETSource(source)
         self._include_keywords = include_keywords

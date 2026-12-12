@@ -21,12 +21,12 @@ class SuiteConfigurer(model.SuiteConfigurer):
     """Result suite configured.
 
     Calls suite's
-    :meth:`~robot.result.testsuite.TestSuite.remove_keywords` and
-    :meth:`~robot.result.testsuite.TestSuite.filter_messages` methods
+    [remove_keywords][robot.result.model.TestSuite.remove_keywords] and
+    [filter_messages][robot.result.model.TestSuite.filter_messages] methods
     and sets its start and end time based on the given named parameters.
 
-    ``base_config`` is forwarded to
-    :class:`robot.model.SuiteConfigurer <robot.model.configurer.SuiteConfigurer>`
+    `base_config` is forwarded to
+    [robot.model.SuiteConfigurer][robot.model.configurer.SuiteConfigurer]
     that will do further configuration based on them.
     """
 
