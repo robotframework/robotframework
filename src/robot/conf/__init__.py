@@ -15,8 +15,8 @@
 
 """Implements settings for both test execution and output processing.
 
-This package implements :class:`~robot.conf.settings.RobotSettings` and
-:class:`~robot.conf.settings.RebotSettings` classes used internally by
+This package implements [RobotSettings][robot.conf.settings.RobotSettings] and
+[RebotSettings][robot.conf.settings.RebotSettings] classes used internally by
 the framework. There should be no need to use these classes externally.
 
 This package can be considered relatively stable. Aforementioned classes

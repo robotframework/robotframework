@@ -29,13 +29,15 @@ LanguagesLike = Union["Languages", LanguageLike, Iterable[LanguageLike], None]
 class Languages:
     """Stores languages and unifies translations.
 
-    Example::
+    Example:
 
-        languages = Languages('de', add_english=False)
-        print(languages.settings)
-        languages = Languages(['pt-BR', 'Finnish', 'MyLang.py'])
-        for lang in languages:
-            print(lang.name, lang.code)
+    ```python
+    languages = Languages('de', add_english=False)
+    print(languages.settings)
+    languages = Languages(['pt-BR', 'Finnish', 'MyLang.py'])
+    for lang in languages:
+        print(lang.name, lang.code)
+    ```
     """
 
     def __init__(
@@ -44,13 +46,16 @@ class Languages:
         add_english: bool = True,
     ):
         """
-        :param languages: Initial language or list of languages.
-            Languages can be given as language codes or names, paths or names of
-            language modules to load, or as :class:`Language` instances.
-        :param add_english: If True, English is added automatically.
-        :raises: :class:`~robot.errors.DataError` if a given language is not found.
+        Args:
+            languages: Initial language or list of languages.
+                Languages can be given as language codes or names, paths or names of
+                language modules to load, or as [Language][robot.conf.languages.Language] instances.
+            add_english: If True, English is added automatically.
 
-        :meth:`add_language` can be used to add languages after initialization.
+        Raises:
+            [DataError][robot.errors.DataError]: if a given language is not found.
+
+        [add_language][robot.conf.languages.Languages.add_language] can be used to add languages after initialization.
         """
         self.languages: list[Language] = []
         self.headers: dict[str, str] = {}
@@ -78,12 +83,15 @@ class Languages:
     def add_language(self, lang: LanguageLike):
         """Add new language.
 
-        :param lang: Language to add. Can be a language code or name, name or
-            path of a language module to load, or a :class:`Language` instance.
-        :raises: :class:`~robot.errors.DataError` if the language is not found.
+        Args:
+            lang: Language to add. Can be a language code or name, name or
+                path of a language module to load, or a [Language][robot.conf.languages.Language] instance.
 
-        Language codes and names are passed to by :meth:`Language.from_name`.
-        Language modules are imported and :class:`Language` subclasses in them
+        Raises:
+            [DataError][robot.errors.DataError]: if the language is not found.
+
+        Language codes and names are passed to [Language.from_name][robot.conf.languages.Language.from_name].
+        Language modules are imported and [Language][robot.conf.languages.Language] subclasses in them
         loaded.
         """
         if isinstance(lang, Language):
@@ -227,29 +235,31 @@ class Language:
     New translations can be added by extending this class and setting class
     attributes listed below.
 
-    Language :attr:`code` is got based on the class name and :attr:`name` based
+    Language [code][robot.conf.languages.Language.code] is got based on the class name and [name][robot.conf.languages.Language.name] based
     on the docstring. Built-in languages must have both of them set properly,
     and new built-in languages must also have a note telling when they have been
     added. See existing languages for examples.
 
-    Section headers and settings can be deprecated by using the :attr:`deprecations`
+    Section headers and settings can be deprecated by using the [deprecations][robot.conf.languages.Language.deprecations]
     dictionary. Keys must be deprecated terms and values must be tuples containing
     new terms and versions when terms were deprecated in format 'X.Y'. For example,
     the following deprecates French section header "Unités de test" in favor of
-    "Cas de test" in Robot Framework 7.5::
+    "Cas de test" in Robot Framework 7.5:
 
-        deprecations = {"Unités de test": ("Cas de test", "7.5")}
+    ```python
+    deprecations = {"Unités de test": ("Cas de test", "7.5")}
+    ```
 
     When a term is deprecated, the original term must also be replaced with the new
     term. Deprecated terms continue to work until they are removed from the
-    ``deprecations`` dictionary.
+    `deprecations` dictionary.
 
     Deprecation warnings are emitted starting from the next non-bugfix release after
     deprecation. For example, if a term is deprecated in version 7.5, there are
     no deprecation warnings in 7.5.1 or in other 7.5.x releases, but warnings start
     automatically in 7.6 (or in 8.0 if that is the next release). If deprecation is
     needed with custom language files not tied to Robot Framework versions, version
-    in the ``deprecation`` dictionary can be set to ``None``. In that case deprecation
+    in the `deprecation` dictionary can be set to `None`. In that case deprecation
     warnings are emitted immediately.
 
     Deprecation support is new in Robot Framework 7.5. In that version there are
