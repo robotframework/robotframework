@@ -65,16 +65,16 @@ class BodyItem(ModelObject):
 
     @property
     def id(self) -> "str | None":
-        """Item id in format like ``s1-t3-k1``.
+        """Item id in format like `s1-t3-k1`.
 
-        See :attr:`TestSuite.id <robot.model.testsuite.TestSuite.id>` for
+        See [TestSuite.id][robot.model.testsuite.TestSuite.id] for
         more information.
 
-        ``id`` is ``None`` only in these special cases:
+        `id` is `None` only in these special cases:
 
-        - Keyword uses a placeholder for ``setup`` or ``teardown`` when
-          a ``setup`` or ``teardown`` is not actually used.
-        - With :class:`~robot.model.control.If` and :class:`~robot.model.control.Try`
+        - Keyword uses a placeholder for `setup` or `teardown` when
+          a `setup` or `teardown` is not actually used.
+        - With [If][robot.model.control.If] and [Try][robot.model.control.Try]
           instances representing IF/TRY structure roots.
         """
         return self._get_id(self.parent)
@@ -221,14 +221,14 @@ class BaseBody(ItemList[BodyItem], Generic[KW, F, W, G, I, T, V, R, C, B, M, E])
         """Filter body items based on type and/or custom predicate.
 
         To include or exclude items based on types, give matching arguments
-        ``True`` or ``False`` values. For example, to include only keywords,
-        use ``body.filter(keywords=True)`` and to exclude messages use
-        ``body.filter(messages=False)``. Including and excluding by types
-        at the same time is not supported and filtering my ``messages``
-        is supported only if the ``Body`` object actually supports messages.
+        `True` or `False` values. For example, to include only keywords,
+        use `body.filter(keywords=True)` and to exclude messages use
+        `body.filter(messages=False)`. Including and excluding by types
+        at the same time is not supported and filtering by `messages`
+        is supported only if the `Body` object actually supports messages.
 
-        Custom ``predicate`` is a callable getting each body item as an argument
-        that must return ``True/False`` depending on should the item be included
+        Custom `predicate` is a callable getting each body item as an argument
+        that must return `True/False` depending on should the item be included
         or not.
 
         Selected items are returned as a list and the original body is not modified.
@@ -237,9 +237,9 @@ class BaseBody(ItemList[BodyItem], Generic[KW, F, W, G, I, T, V, R, C, B, M, E])
         That support was removed in RF 5.0 because it was not considered useful
         in general and because adding support for all new control structures
         would have required extra work. To exclude all control structures, use
-        ``body.filter(keywords=True, messages=True)`` and to only include them
-        use ``body.filter(keywords=False``, messages=False)``. For more detailed
-        filtering it is possible to use ``predicate``.
+        `body.filter(keywords=True, messages=True)` and to only include them
+        use `body.filter(keywords=False, messages=False)`. For more detailed
+        filtering it is possible to use `predicate`.
         """
         by_type = [(self.keyword_class, keywords), (self.message_class, messages)]
         include = tuple(cls for cls, activated in by_type if activated is True and cls)
@@ -261,7 +261,7 @@ class BaseBody(ItemList[BodyItem], Generic[KW, F, W, G, I, T, V, R, C, B, M, E])
         Basically the IF/ELSE and TRY/EXCEPT root elements are replaced
         with their branches. This is how they are shown in the log file.
 
-        ``filter_config`` can be used to filter steps using the :meth:`filter`
+        `filter_config` can be used to filter steps using the [filter][robot.model.body.BaseBody.filter]
         method before flattening. New in Robot Framework 7.2.
         """
         roots = BodyItem.IF_ELSE_ROOT, BodyItem.TRY_EXCEPT_ROOT

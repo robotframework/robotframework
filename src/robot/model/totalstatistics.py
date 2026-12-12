@@ -58,8 +58,11 @@ class TotalStatistics:
     def message(self) -> str:
         """String representation of the statistics.
 
-        For example::
-            2 tests, 1 passed, 1 failed
+        For example:
+
+        ```text
+        2 tests, 1 passed, 1 failed
+        ```
         """
         kind = test_or_task("test", self._rpa) + plural_or_not(self.total)
         msg = f"{self.total} {kind}, {self.passed} passed, {self.failed} failed"

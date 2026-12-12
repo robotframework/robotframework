@@ -26,8 +26,8 @@ if TYPE_CHECKING:
 class Keyword(BodyItem):
     """Base model for a single keyword.
 
-    Extended by :class:`robot.running.model.Keyword` and
-    :class:`robot.result.model.Keyword`.
+    Extended by [robot.running.model.Keyword][] and
+    [robot.result.model.Keyword][].
     """
 
     repr_args = ("name", "args", "assign")
@@ -54,7 +54,7 @@ class Keyword(BodyItem):
         return super().id
 
     def visit(self, visitor: "SuiteVisitor"):
-        """:mod:`Visitor interface <robot.model.visitor>` entry-point."""
+        """[Visitor interface][robot.model.visitor] entry-point."""
         if self:
             visitor.visit_keyword(self)
 

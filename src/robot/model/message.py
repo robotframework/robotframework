@@ -29,8 +29,8 @@ class Message(BodyItem):
     Can be a log message triggered by a keyword, or a warning or an error
     that occurred during parsing or test execution.
 
-    ``message`` is ``None`` only if explicitly set by listeners to remove messages
-    altogether. When working with results after execution, ``mesasage`` is always
+    `message` is `None` only if explicitly set by listeners to remove messages
+    altogether. When working with results after execution, `message` is always
     a string.
     """
 
@@ -75,7 +75,7 @@ class Message(BodyItem):
         return f"{self.parent.id}-m{index + 1}"
 
     def visit(self, visitor):
-        """:mod:`Visitor interface <robot.model.visitor>` entry-point."""
+        """[Visitor interface][robot.model.visitor] entry-point."""
         visitor.visit_message(self)
 
     def to_dict(self):

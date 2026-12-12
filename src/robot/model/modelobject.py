@@ -58,10 +58,10 @@ class ModelObject(metaclass=SetterAwareType):
     def from_dict(cls: Type[T], data: DataDict) -> T:
         """Create this object based on data in a dictionary.
 
-        Data can be got from the :meth:`to_dict` method or created externally.
+        Data can be got from the [to_dict][robot.model.modelobject.ModelObject.to_dict] method or created externally.
 
-        With ``robot.running`` model objects new in Robot Framework 6.1,
-        with ``robot.result`` new in Robot Framework 7.0.
+        With `robot.running` model objects new in Robot Framework 6.1,
+        with `robot.result` new in Robot Framework 7.0.
         """
         try:
             return cls().config(**data)
@@ -74,21 +74,21 @@ class ModelObject(metaclass=SetterAwareType):
     def from_json(cls: Type[T], source: "str | bytes | TextIO | Path") -> T:
         """Create this object based on JSON data.
 
-        The data is given as the ``source`` parameter. It can be:
+        The data is given as the `source` parameter. It can be:
 
         - a string (or bytes) containing the data directly,
         - an open file object where to read the data from, or
-        - a path (``pathlib.Path`` or string) to a UTF-8 encoded file to read.
+        - a path (`pathlib.Path` or string) to a UTF-8 encoded file to read.
 
         The JSON data is first converted to a Python dictionary and the object
-        created using the :meth:`from_dict` method.
+        created using the [from_dict][robot.model.modelobject.ModelObject.from_dict] method.
 
-        Notice that the ``source`` is considered to be JSON data if it is
-        a string and contains ``{``. If you need to use ``{`` in a file system
-        path, pass it in as a ``pathlib.Path`` instance.
+        Notice that the `source` is considered to be JSON data if it is
+        a string and contains `{`. If you need to use `{` in a file system
+        path, pass it in as a `pathlib.Path` instance.
 
-        With ``robot.running`` model objects new in Robot Framework 6.1,
-        with ``robot.result`` new in Robot Framework 7.0.
+        With `robot.running` model objects new in Robot Framework 6.1,
+        with `robot.result` new in Robot Framework 7.0.
         """
         try:
             data = JsonLoader().load(source)
@@ -99,10 +99,10 @@ class ModelObject(metaclass=SetterAwareType):
     def to_dict(self) -> DataDict:
         """Serialize this object into a dictionary.
 
-        The object can be later restored by using the :meth:`from_dict` method.
+        The object can be later restored by using the [from_dict][robot.model.modelobject.ModelObject.from_dict] method.
 
-        With ``robot.running`` model objects new in Robot Framework 6.1,
-        with ``robot.result`` new in Robot Framework 7.0.
+        With `robot.running` model objects new in Robot Framework 6.1,
+        with `robot.result` new in Robot Framework 7.0.
         """
         raise NotImplementedError
 
@@ -137,24 +137,22 @@ class ModelObject(metaclass=SetterAwareType):
         """Serialize this object into JSON.
 
         The object is first converted to a Python dictionary using the
-        :meth:`to_dict` method and then the dictionary is converted to JSON.
+        [to_dict][robot.model.modelobject.ModelObject.to_dict] method and then the dictionary is converted to JSON.
 
-        The ``file`` parameter controls what to do with the resulting JSON data.
+        The `file` parameter controls what to do with the resulting JSON data.
         It can be:
 
-        - ``None`` (default) to return the data as a string,
+        - `None` (default) to return the data as a string,
         - an open file object where to write the data to, or
-        - a path (``pathlib.Path`` or string) to a file where to write
+        - a path (`pathlib.Path` or string) to a file where to write
           the data using UTF-8 encoding.
 
         JSON formatting can be configured using optional parameters that
-        are passed directly to the underlying json__ module. Notice that
-        the defaults differ from what ``json`` uses.
+        are passed directly to the underlying [json](https://docs.python.org/3/library/json.html) module. Notice that
+        the defaults differ from what `json` uses.
 
-        With ``robot.running`` model objects new in Robot Framework 6.1,
-        with ``robot.result`` new in Robot Framework 7.0.
-
-        __ https://docs.python.org/3/library/json.html
+        With `robot.running` model objects new in Robot Framework 6.1,
+        with `robot.result` new in Robot Framework 7.0.
         """
         return JsonDumper(
             ensure_ascii=ensure_ascii,
@@ -165,8 +163,8 @@ class ModelObject(metaclass=SetterAwareType):
     def config(self: T, **attributes) -> T:
         """Configure model object with given attributes.
 
-        ``obj.config(name='Example', doc='Something')`` is equivalent to setting
-        ``obj.name = 'Example'`` and ``obj.doc = 'Something'``.
+        `obj.config(name='Example', doc='Something')` is equivalent to setting
+        `obj.name = 'Example'` and `obj.doc = 'Something'`.
 
         New in Robot Framework 4.0.
         """
@@ -199,28 +197,26 @@ class ModelObject(metaclass=SetterAwareType):
     def copy(self: T, **attributes) -> T:
         """Return a shallow copy of this object.
 
-        :param attributes: Attributes to be set to the returned copy.
-            For example, ``obj.copy(name='New name')``.
+        Args:
+            attributes: Attributes to be set to the returned copy.
+                For example, `obj.copy(name='New name')`.
 
-        See also :meth:`deepcopy`. The difference between ``copy`` and
-        ``deepcopy`` is the same as with the methods having same names in
-        the copy__ module.
-
-        __ https://docs.python.org/3/library/copy.html
+        See also [deepcopy][robot.model.modelobject.ModelObject.deepcopy]. The difference between `copy` and
+        `deepcopy` is the same as with the methods having same names in
+        the [copy](https://docs.python.org/3/library/copy.html) module.
         """
         return copy.copy(self).config(**attributes)
 
     def deepcopy(self: T, **attributes) -> T:
         """Return a deep copy of this object.
 
-        :param attributes: Attributes to be set to the returned copy.
-            For example, ``obj.deepcopy(name='New name')``.
+        Args:
+            attributes: Attributes to be set to the returned copy.
+                For example, `obj.deepcopy(name='New name')`.
 
-        See also :meth:`copy`. The difference between ``deepcopy`` and
-        ``copy`` is the same as with the methods having same names in
-        the copy__ module.
-
-        __ https://docs.python.org/3/library/copy.html
+        See also [copy][robot.model.modelobject.ModelObject.copy]. The difference between `deepcopy` and
+        `copy` is the same as with the methods having same names in
+        the [copy](https://docs.python.org/3/library/copy.html) module.
         """
         return copy.deepcopy(self).config(**attributes)
 
