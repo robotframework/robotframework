@@ -91,7 +91,7 @@ class OperatingSystem:
     ## Regular expressions
 
     Some keywords, for example [Grep File], support
-    [regular expressions](https//en.wikipedia.org/wiki/Regular_expression "Wikipedia")
+    [regular expressions](https://en.wikipedia.org/wiki/Regular_expression "Wikipedia")
     that are more powerful but also more complicated than glob patterns.
     The regular expression support is implemented using Python's
     [re](https://docs.python.org/library/re.html) module and its documentation
@@ -342,7 +342,7 @@ class OperatingSystem:
             encoding: File encoding to use.
             encoding_errors: Error handler to use if decoding fails.
             regexp: When true, the `pattern` is considered to be a regular
-              expression instead of a glob pattern.
+                expression instead of a glob pattern.
 
         Returns:
             Matching lines joined with newlines, without a trailing newline.
@@ -1030,7 +1030,7 @@ class OperatingSystem:
 
         Args:
             *sources_and_destination: Source paths or glob patterns followed by
-              the destination directory as the final argument.
+                the destination directory as the final argument.
 
         Source files can be given as exact paths and as glob patterns (see
         [Glob patterns]). At least one source must be given, but it is
@@ -1073,7 +1073,7 @@ class OperatingSystem:
 
         Args:
             *sources_and_destination: Source paths or glob patterns followed by
-              the destination directory as the final argument.
+                the destination directory as the final argument.
 
         Arguments have exactly same semantics as with [Copy Files] keyword.
         See also [Move File], [Copy File], and [Copy Files].
@@ -1570,7 +1570,7 @@ class OperatingSystem:
            formats are `YYYY-MM-DD hh:mm:ss` and `YYYYMMDD hhmmss`.
         3. If `mtime` is equal to `NOW`, the current local time is used.
         4. If `mtime` is equal to `UTC`, the current time in
-           [UTC](https//en.wikipedia.org/wiki/Coordinated_Universal_Time) is used.
+           [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) is used.
         5. If `mtime` is in the format like `NOW - 1 day` or `UTC + 1 hour 30 min`,
            the current local/UTC time plus/minus the time specified with the time
            string is used. The time string format is described in an appendix of
