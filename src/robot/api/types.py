@@ -15,10 +15,10 @@
 
 """Types that libraries and other extensions can utilize.
 
-- The :class:`~robot.utils.secret.Secret` class is used for encapsulating
+- The [Secret][robot.utils.secret.Secret] class is used for encapsulating
   passwords, tokens and other such secret information.
 
-- :class:`KeywordName` and :class:`KeywordArguments` are used in type hints
+- [KeywordName][robot.api.types.KeywordName] and [KeywordArgument][robot.api.types.KeywordArgument] are used in type hints
   with keywords executing other keywords. External tools can recognize special
   arguments using these types and handle them adequately.
 

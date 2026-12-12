@@ -15,8 +15,8 @@
 
 """Exceptions that libraries can use for communicating failures and other events.
 
-These exceptions can be imported also via the top level :mod:`robot.api` package like
-``from robot.api import SkipExecution``.
+These exceptions can be imported also via the top level [robot.api][] package like
+`from robot.api import SkipExecution`.
 
 This module and all exceptions are new in Robot Framework 4.0.
 """
@@ -26,7 +26,7 @@ class Failure(AssertionError):
     """Report failed validation.
 
     There is no practical difference in using this exception compared to using
-    the standard ``AssertionError``. The main benefits are HTML support and that
+    the standard `AssertionError`. The main benefits are HTML support and that
     the name of this exception is consistent with other exceptions in this module.
     """
 
@@ -34,8 +34,9 @@ class Failure(AssertionError):
 
     def __init__(self, message: str, html: bool = False):
         """
-        :param message: Exception message.
-        :param html: When ``True``, message is considered to be HTML and not escaped.
+        Args:
+            message: Exception message.
+            html: When `True`, message is considered to be HTML and not escaped.
         """
         super().__init__(message if not html else "*HTML* " + message)
 
@@ -50,11 +51,11 @@ class Error(RuntimeError):
     """Report error in execution.
 
     Failures related to the system not behaving as expected should typically be
-    reported using the :class:`Failure` exception or the standard ``AssertionError``.
+    reported using the [Failure][robot.api.exceptions.Failure] exception or the standard `AssertionError`.
     This exception can be used, for example, if the keyword is used incorrectly.
 
     There is no practical difference in using this exception compared to using
-    the standard ``RuntimeError``. The main benefits are HTML support and that
+    the standard `RuntimeError`. The main benefits are HTML support and that
     the name of this exception is consistent with other exceptions in this module.
     """
 
@@ -62,8 +63,9 @@ class Error(RuntimeError):
 
     def __init__(self, message: str, html: bool = False):
         """
-        :param message: Exception message.
-        :param html: When ``True``, message is considered to be HTML and not escaped.
+        Args:
+            message: Exception message.
+            html: When `True`, message is considered to be HTML and not escaped.
         """
         super().__init__(message if not html else "*HTML* " + message)
 
@@ -83,7 +85,8 @@ class SkipExecution(Exception):
 
     def __init__(self, message: str, html: bool = False):
         """
-        :param message: Exception message.
-        :param html: When ``True``, message is considered to be HTML and not escaped.
+        Args:
+            message: Exception message.
+            html: When `True`, message is considered to be HTML and not escaped.
         """
         super().__init__(message if not html else "*HTML* " + message)
