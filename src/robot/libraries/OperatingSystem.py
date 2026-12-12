@@ -357,13 +357,13 @@ class OperatingSystem:
         A line matches if it contains the `pattern` anywhere in it i.e. it does
         not need to match the pattern fully. There are two supported pattern types:
 
-        - By default the pattern is considered a [glob pattern] where, for example,
-          `*` and `?` can be used as wildcards.
+        - By default the pattern is considered a glob pattern (see [Glob patterns])
+          where, for example, `*` and `?` can be used as wildcards.
         - If the `regexp` argument is given a true value, the pattern is
-          considered to be a [regular expression]. These patterns are more
-          powerful but also more complicated than glob patterns. They often use
-          the backslash character, and it needs to be escaped in Robot Framework
-          data like `\\`.
+          considered to be a regular expression (see [Regular expressions]).
+          These patterns are more powerful but also more complicated than glob
+          patterns. They often use the backslash character, and it needs to be
+          escaped in Robot Framework data like `\\`.
 
         For more information about glob and regular expression syntax, see
         the [Pattern matching] section. With this keyword matching is always
