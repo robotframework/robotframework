@@ -17,11 +17,11 @@
 class Secret:
     """Encapsulates secrets to avoid them being shown in Robot Framework logs.
 
-    The typical usage is using this class in `library keyword type hints`__ to
-    indicate that only :class:`Secret` values are accepted. How to create these
-    objects in the data and elsewhere is explained in the `User Guide`__.
+    The typical usage is using this class in [library keyword type hints](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#secret-type) to
+    indicate that only [Secret][robot.utils.secret.Secret] values are accepted. How to create these
+    objects in the data and elsewhere is explained in the [User Guide](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#secret-variables).
 
-    The encapsulated value is available in the :attr:`value` attribute, and it
+    The encapsulated value is available in the [value][robot.utils.secret.Secret.value] attribute, and it
     is mainly meant to be accessed by library keywords. Values are not hidden
     or encrypted, so they are available for all code that can access these
     objects directly or indirectly via Robot Framework APIs.
@@ -31,21 +31,18 @@ class Secret:
     are logged. Notice, though, that if a keyword passes the actual value
     further, it may be logged or otherwise disclosed later.
 
-    This class should be imported via the :mod:`robot.api.types` module.
+    This class should be imported via the [robot.api.types][] module.
 
-    .. sourcecode:: python
+    ```python
+    from robot.api.types import Secret
 
-       from robot.api.types import Secret
 
-
-       def example(username: str, password: Secret):
-           user = authenticate(username, password.value)
-           ...
+    def example(username: str, password: Secret):
+        user = authenticate(username, password.value)
+        ...
+    ```
 
     New in Robot Framework 7.4.
-
-    __ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#secret-type
-    __ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#secret-variables
     """
 
     def __init__(self, value: str):

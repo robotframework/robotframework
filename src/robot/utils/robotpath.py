@@ -41,7 +41,7 @@ def normpath(path, case_normalize=False):
     2. NFC normalize Unicode paths (affects mainly OSX).
     3. Optionally lower-case paths on case-insensitive file systems.
        That includes Windows and also OSX in default configuration.
-    4. Turn ``c:`` into ``c:\\`` on Windows instead of keeping it as ``c:``.
+    4. Turn `c:` into `c:\\` on Windows instead of keeping it as `c:`.
     """
     if isinstance(path, Path):
         path = str(path)
@@ -62,20 +62,20 @@ def abspath(path, case_normalize=False):
     1. Non-Unicode paths are converted to Unicode using file system encoding.
     2. Optionally lower-case paths on case-insensitive file systems.
        That includes Windows and also OSX in default configuration.
-    3. Turn ``c:`` into ``c:\\`` on Windows instead of ``c:\\current\\path``.
+    3. Turn `c:` into `c:\\` on Windows instead of `c:\\current\\path`.
     """
     path = normpath(path, case_normalize)
     return normpath(os.path.abspath(path), case_normalize)
 
 
 def get_link_path(target, base):
-    """Returns a relative path to ``target`` from ``base``.
+    """Returns a relative path to `target` from `base`.
 
-    If ``base`` is an existing file, then its parent directory is considered to
-    be the base. Otherwise ``base`` is assumed to be a directory.
+    If `base` is an existing file, then its parent directory is considered to
+    be the base. Otherwise `base` is assumed to be a directory.
 
     The returned path is URL encoded. On Windows returns an absolute path with
-    ``file:`` prefix if the target is on a different drive.
+    `file:` prefix if the target is on a different drive.
     """
     path = _get_link_path(target, base)
     url = path_to_url(path)

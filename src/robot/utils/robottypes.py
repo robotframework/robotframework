@@ -127,10 +127,10 @@ def _get_type_name(typ, try_origin=True):
 
 # TODO: Remove has_args in RF 8.
 def has_args(type):
-    """Helper to check has type valid ``__args__``.
+    """Helper to check has type valid `__args__`.
 
     Deprecated in Robot Framework 7.3 and will be removed in Robot Framework 8.0.
-    ``typing.get_args`` can be used instead.
+    `typing.get_args` can be used instead.
     """
     warnings.warn(
         "'robot.utils.has_args' is deprecated and will be removed in "
@@ -151,7 +151,7 @@ def is_truthy(item):
 
     Designed to be used also by external test libraries that want to handle
     Boolean values similarly as Robot Framework itself. See also
-    :func:`is_falsy`.
+    [is_falsy][robot.utils.robottypes.is_falsy].
     """
     if isinstance(item, str):
         return item.upper() not in FALSE_STRINGS
@@ -159,5 +159,5 @@ def is_truthy(item):
 
 
 def is_falsy(item):
-    """Opposite of :func:`is_truthy`."""
+    """Opposite of [is_truthy][robot.utils.robottypes.is_truthy]."""
     return not is_truthy(item)

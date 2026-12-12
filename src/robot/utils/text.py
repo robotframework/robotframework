@@ -128,9 +128,9 @@ def _lose_width(text, diff):
 
 
 def split_args_from_name_or_path(name):
-    """Split arguments embedded to name or path like ``Example:arg1:arg2``.
+    """Split arguments embedded to name or path like `Example:arg1:arg2`.
 
-    The separator can be either colon ``:`` or semicolon ``;``. If both are used,
+    The separator can be either colon `:` or semicolon `;`. If both are used,
     the first one is considered to be the separator.
     """
     if os.path.exists(name):
@@ -179,18 +179,18 @@ def getshortdoc(doc_or_item, linesep="\n"):
 
 
 def expand_variables(string, mapping=None):
-    """Expands variables in the ``string`` based on the ``mapping``.
+    """Expands variables in the `string` based on the `mapping`.
 
-    If ``mapping`` is not given, defaults to using ``os.environ``. Variable names
+    If `mapping` is not given, defaults to using `os.environ`. Variable names
     are limited to ASCII letters, numbers and underscores, and they cannot start
     with a number.
 
-    This is similar to ``os.path.expandvars``, but there are certain differences:
+    This is similar to `os.path.expandvars`, but there are certain differences:
 
-    - Only ``$NAME`` and ``${NAME}`` styles are supported, ``%NAME%`` is not.
-    - Non-existing variables cause a ``ValueError``.
-    - Escaping is possible by doubling the dollar sign like ``$$XXX``.
-    - Default values are supported with syntax ``${NAME=default}``.
+    - Only `$NAME` and `${NAME}` styles are supported, `%NAME%` is not.
+    - Non-existing variables cause a `ValueError`.
+    - Escaping is possible by doubling the dollar sign like `$$XXX`.
+    - Default values are supported with syntax `${NAME=default}`.
 
     New in Robot Framework 7.4.
     """

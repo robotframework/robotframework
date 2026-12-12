@@ -23,10 +23,11 @@ class _MarkupWriter:
 
     def __init__(self, output, write_empty=True, usage=None, preamble=True):
         """
-        :param output: Either an opened, file like object, or a path to the
-            desired output file. In the latter case, the file is created
-            and clients should use :py:meth:`close` method to close it.
-        :param write_empty: Whether to write empty elements and attributes.
+        Args:
+            output: Either an opened, file like object, or a path to the
+                desired output file. In the latter case, the file is created
+                and clients should use `close` method to close it.
+            write_empty: Whether to write empty elements and attributes.
         """
         if isinstance(output, (str, PathLike)):
             output = file_writer(output, usage=usage)

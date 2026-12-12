@@ -15,7 +15,7 @@
 
 
 def frange(*args):
-    """Like ``range()`` but accepts float arguments."""
+    """Like `range()` but accepts float arguments."""
     if all(isinstance(arg, int) for arg in args):
         return list(range(*args))
     start, stop, step = _get_start_stop_step(args)
