@@ -15,7 +15,7 @@
 
 """Implements the `Libdoc` tool.
 
-The public Libdoc API is exposed via the :mod:`robot.libdoc` module.
+The public Libdoc API is exposed via the [robot.libdoc][] module.
 """
 
 from .builder import LibraryDocumentation as LibraryDocumentation

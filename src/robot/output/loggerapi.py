@@ -206,43 +206,43 @@ class LoggerApi:
     def output_file(self, path: Path):
         """Called when XML output file is closed.
 
-        Calls :meth:`result_file` by default.
+        Calls [result_file][robot.output.loggerapi.LoggerApi.result_file] by default.
         """
         self.result_file("OUTPUT", path)
 
     def report_file(self, path: Path):
         """Called when report file is closed.
 
-        Calls :meth:`result_file` by default.
+        Calls [result_file][robot.output.loggerapi.LoggerApi.result_file] by default.
         """
         self.result_file("REPORT", path)
 
     def log_file(self, path: Path):
         """Called when log file is closed.
 
-        Calls :meth:`result_file` by default.
+        Calls [result_file][robot.output.loggerapi.LoggerApi.result_file] by default.
         """
         self.result_file("LOG", path)
 
     def xunit_file(self, path: Path):
         """Called when xunit file is closed.
 
-        Calls :meth:`result_file` by default.
+        Calls [result_file][robot.output.loggerapi.LoggerApi.result_file] by default.
         """
         self.result_file("XUNIT", path)
 
     def debug_file(self, path: Path):
         """Called when debug file is closed.
 
-        Calls :meth:`result_file` by default.
+        Calls [result_file][robot.output.loggerapi.LoggerApi.result_file] by default.
         """
         self.result_file("DEBUG", path)
 
     def result_file(self, kind: ResultFile, path: Path):
         """Called when any result file is closed by default.
 
-        ``kind`` specifies the file type. This method is not called if a result
-        file specific method like :meth:`output_file` is implemented.
+        `kind` specifies the file type. This method is not called if a result
+        file specific method like [output_file][robot.output.loggerapi.LoggerApi.output_file] is implemented.
         """
 
     def imported(self, import_type: str, name: str, attrs):

@@ -93,9 +93,9 @@ class Message(BaseMessage):
     Listeners can remove messages by setting the `message` attribute to `None`.
     These messages are not written to the output.xml at all.
 
-    The ``console`` parameter controls writing the message to the console in
-    addition to the log file. By default, messages with the ``WARN`` and
-    ``ERROR`` level are logged to the console and others are not.
+    The `console` parameter controls writing the message to the console in
+    addition to the log file. By default, messages with the `WARN` and
+    `ERROR` level are logged to the console and others are not.
     This parameter is new in Robot Framework 7.4.
     """
 

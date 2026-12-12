@@ -27,29 +27,33 @@ from .xunitwriter import XUnitWriter
 class ResultWriter:
     """A class to create log, report, output XML and xUnit files.
 
-    :param sources: Either one :class:`~robot.result.executionresult.Result`
-        object, or one or more paths to existing output XML files.
+    Args:
+        sources: Either one [Result][robot.result.executionresult.Result]
+            object, or one or more paths to existing output XML files.
 
-    By default writes ``report.html`` and ``log.html``, but no output XML
+    By default writes `report.html` and `log.html`, but no output XML
     or xUnit files. Custom file names can be given and results disabled
-    or enabled using ``settings`` or ``options`` passed to the
-    :meth:`write_results` method. The latter is typically more convenient::
+    or enabled using `settings` or `options` passed to the
+    [write_results][robot.reporting.resultwriter.ResultWriter.write_results] method. The latter is typically more convenient:
 
-        writer = ResultWriter(result)
-        writer.write_results(report='custom.html', log=None, xunit='xunit.xml')
+    ```python
+    writer = ResultWriter(result)
+    writer.write_results(report='custom.html', log=None, xunit='xunit.xml')
+    ```
     """
 
     def __init__(self, *sources):
         self._sources = sources
 
     def write_results(self, settings=None, **options):
-        """Writes results based on the given ``settings``  or ``options``.
+        """Writes results based on the given `settings`  or `options`.
 
-        :param settings: :class:`~robot.conf.settings.RebotSettings` object
-            to configure result writing.
-        :param options: Used to construct new
-            :class:`~robot.conf.settings.RebotSettings` object if ``settings``
-            are not given.
+        Args:
+            settings: [RebotSettings][robot.conf.settings.RebotSettings] object
+                to configure result writing.
+            options: Used to construct new
+                [RebotSettings][robot.conf.settings.RebotSettings] object if `settings`
+                are not given.
         """
         settings = settings or RebotSettings(options)
         results = Results(settings, *self._sources)

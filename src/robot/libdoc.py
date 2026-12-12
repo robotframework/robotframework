@@ -18,19 +18,21 @@
 """Module implementing the command line entry point for the Libdoc tool.
 
 This module can be executed from the command line using the following
-approaches::
+approaches:
 
-    python -m robot.libdoc
-    python path/to/robot/libdoc.py
+```console
+python -m robot.libdoc
+python path/to/robot/libdoc.py
+```
 
 This module also exposes the following public API:
 
-- :func:`libdoc_cli` function for simple command line tools.
-- :func:`libdoc` function as a high level programmatic API.
-- :func:`~robot.libdocpkg.builder.LibraryDocumentation` as the API to generate
-  :class:`~robot.libdocpkg.model.LibraryDoc` instances.
+- [libdoc_cli][robot.libdoc.libdoc_cli] function for simple command line tools.
+- [libdoc][robot.libdoc.libdoc] function as a high level programmatic API.
+- [LibraryDocumentation][robot.libdocpkg.builder.LibraryDocumentation] as the API to generate
+  [LibraryDoc][robot.libdocpkg.model.LibraryDoc] instances.
 
-Libdoc itself is implemented in the :mod:`~robot.libdocpkg` package.
+Libdoc itself is implemented in the [libdocpkg][robot.libdocpkg] package.
 """
 
 import sys
@@ -300,17 +302,20 @@ class LibDoc(Application):
 def libdoc_cli(arguments=None, exit=True):
     """Executes Libdoc similarly as from the command line.
 
-    :param arguments: Command line options and arguments as a list of strings.
-        Defaults to ``sys.argv[1:]`` if not given.
-    :param exit: If ``True``, call ``sys.exit`` automatically.
+    Args:
+        arguments: Command line options and arguments as a list of strings.
+            Defaults to `sys.argv[1:]` if not given.
+        exit: If `True`, call `sys.exit` automatically.
 
-    The :func:`libdoc` function may work better in programmatic usage.
+    The [libdoc][robot.libdoc.libdoc] function may work better in programmatic usage.
 
-    Example::
+    Example:
 
-        from robot.libdoc import libdoc_cli
+    ```python
+    from robot.libdoc import libdoc_cli
 
-        libdoc_cli(['--version', '1.0', 'MyLibrary.py', 'MyLibrary.html'])
+    libdoc_cli(['--version', '1.0', 'MyLibrary.py', 'MyLibrary.html'])
+    ```
     """
     if arguments is None:
         arguments = sys.argv[1:]
@@ -329,35 +334,38 @@ def libdoc(
 ):
     """Executes Libdoc.
 
-    :param library_or_resource: Name or path of the library or resource
-        file to be documented.
-    :param outfile: Path to the file where to write outputs.
-    :param name: Custom name to give to the documented library or resource.
-    :param version: Version to give to the documented library or resource.
-    :param format: Specifies whether to generate HTML, XML or JSON output.
-        If this options is not used, the format is got from the extension of
-        the output file. Possible values are ``'HTML'``, ``'XML'``, ``'JSON'``
-        and ``'LIBSPEC'``.
-    :param docformat: Documentation source format. Possible values are
-        ``'ROBOT'``, ``'reST'``, ``'HTML'`` and ``'TEXT'``. The default value
-        can be specified in library source code and the initial default
-        is ``'ROBOT'``.
-    :param specdocformat: Specifies whether the keyword documentation in spec
-        files is converted to HTML regardless of the original documentation
-        format. Possible values are ``'HTML'`` (convert to HTML) and ``'RAW'``
-        (use original format). The default depends on the output format.
-    :param quiet: When true, the path of the generated output file is not
-        printed the console.
+    Args:
+        library_or_resource: Name or path of the library or resource
+            file to be documented.
+        outfile: Path to the file where to write outputs.
+        name: Custom name to give to the documented library or resource.
+        version: Version to give to the documented library or resource.
+        format: Specifies whether to generate HTML, XML or JSON output.
+            If this option is not used, the format is taken from the extension of
+            the output file. Possible values are `'HTML'`, `'XML'`, `'JSON'`
+            and `'LIBSPEC'`.
+        docformat: Documentation source format. Possible values are
+            `'ROBOT'`, `'reST'`, `'HTML'` and `'TEXT'`. The default value
+            can be specified in library source code and the initial default
+            is `'ROBOT'`.
+        specdocformat: Specifies whether the keyword documentation in spec
+            files is converted to HTML regardless of the original documentation
+            format. Possible values are `'HTML'` (convert to HTML) and `'RAW'`
+            (use original format). The default depends on the output format.
+        quiet: When true, the path of the generated output file is not
+            printed to the console.
 
     Arguments have same semantics as Libdoc command line options with same names.
-    Run ``libdoc --help`` or consult the Libdoc section in the Robot Framework
+    Run `libdoc --help` or consult the Libdoc section in the Robot Framework
     User Guide for more details.
 
-    Example::
+    Example:
 
-        from robot.libdoc import libdoc
+    ```python
+    from robot.libdoc import libdoc
 
-        libdoc('MyLibrary.py', 'MyLibrary.html', version='1.0')
+    libdoc('MyLibrary.py', 'MyLibrary.html', version='1.0')
+    ```
     """
     return LibDoc().execute(
         library_or_resource,

@@ -90,20 +90,20 @@ class KeywordError(DataError):
 class TimeoutExceeded(BaseException):
     """Used when a test or keyword timeout occurs.
 
-    This exception cannot be caught be TRY/EXCEPT or by keywords executing other
-    keywords such as ``Wait Until Keyword Succeeds``. It is based on Python's
-    ``BaseException``, so Python code like ``except Exception`` does not catch
+    This exception cannot be caught by TRY/EXCEPT or by keywords executing other
+    keywords such as `Wait Until Keyword Succeeds`. It is based on Python's
+    `BaseException`, so Python code like `except Exception` does not catch
     it either.
 
-    Library keywords can use ``finally`` or catch this exception explicitly to
-    handle cleanup activities if a timeout occurs. Attributes :attr:`test_timeout`
-    and :attr:`keyword_timeout` are not part of the public API and should not be
+    Library keywords can use `finally` or catch this exception explicitly to
+    handle cleanup activities if a timeout occurs. Attributes [test_timeout][robot.errors.TimeoutExceeded.test_timeout]
+    and [keyword_timeout][robot.errors.TimeoutExceeded.keyword_timeout] are not part of the public API and should not be
     used by libraries.
 
-    Prior to Robot Framework 7.5, this exception was based on ``Exception``,
-    not ``BaseException``.
+    Prior to Robot Framework 7.5, this exception was based on `Exception`,
+    not `BaseException`.
 
-    Prior to Robot Framework 7.3, this exception was named ``TimeoutError``.
+    Prior to Robot Framework 7.3, this exception was named `TimeoutError`.
     It was renamed to not conflict with Python's standard exception with
     the same name. The old name still exists as a backwards compatible alias.
     """

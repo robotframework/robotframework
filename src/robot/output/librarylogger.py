@@ -15,7 +15,7 @@
 
 """Implementation of the public logging API for libraries.
 
-This is exposed via :py:mod:`robot.api.logger`. Implementation must reside
+This is exposed via [robot.api.logger][]. Implementation must reside
 here to avoid cyclic imports.
 """
 
