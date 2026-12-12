@@ -30,20 +30,18 @@ DocFormat = Literal["ROBOT", "MARKDOWN", "HTML", "TEXT", "REST"]
 def not_keyword(func: F) -> F:
     """Decorator to disable exposing functions or methods as keywords.
 
-    Examples::
+    Examples:
 
         @not_keyword
         def not_exposed_as_keyword():
-            # ...
+            ...
 
         def exposed_as_keyword():
-            # ...
+            ...
 
-    Alternatively the automatic keyword discovery can be disabled with
-    the :func:`library` decorator or by setting the ``ROBOT_AUTO_KEYWORDS``
-    attribute to a false value.
-
-    New in Robot Framework 3.2.
+    Alternatively, the automatic keyword discovery can be disabled with
+    the [library][robot.api.deco.library] decorator or by setting
+    the `ROBOT_AUTO_KEYWORDS` attribute to a false value.
     """
     func.robot_not_keyword = True
     return func
@@ -72,44 +70,55 @@ def keyword(
 ) -> "K | KeywordDecorator":
     """Decorator to set custom name, tags and argument types to keywords.
 
-    This decorator creates ``robot_name``, ``robot_tags`` and ``robot_types``
-    attributes on the decorated keyword function or method based on the
-    provided arguments. Robot Framework checks them to determine the keyword's
-    name, tags, and argument types, respectively.
+    Args:
+        name: Custom keyword name. Required if keyword accepts embedded
+            arguments. Keyword name is generated based on function/method
+            name by default. Sets `robot_name` attribute to the decorated
+            method of function.
+        tags: Keyword tags. Sets `robot_tags` attribute.
+        types: Argument types. Sets `robot_types` attribute.
 
-    Name must be given as a string, tags as a list of strings, and types
-    either as a dictionary mapping argument names to types or as a list
-    of types mapped to arguments based on position. It is OK to specify types
-    only to some arguments, and setting ``types`` to ``None`` disables type
-    conversion altogether.
+            Value can be:
+
+            - a dictionary mapping argument names to types,
+            - a list of types mapped to arguments based on position, or
+            - `None` to disable argument conversion altogether.
+
+            It is OK to specify types only to some arguments. In normal usage
+            it is recommended to specify types using type hints.
 
     If the automatic keyword discovery has been disabled with the
-    :func:`library` decorator or by setting the ``ROBOT_AUTO_KEYWORDS``
-    attribute to a false value, this decorator is needed to mark functions
-    or methods keywords.
+    [library][robot.api.deco.library] decorator or by setting the
+    `ROBOT_AUTO_KEYWORDS` attribute to a false value, this decorator is
+    needed to mark functions or methods keywords. In such usage this decorator
+    is typically used without any arguments like `@keyword`.
 
-    Examples::
+    Examples:
 
         @keyword
         def example():
-            # ...
+            ...
 
         @keyword('Login as user "${user}" with password "${password}"',
                  tags=['custom name', 'embedded arguments', 'tags'])
         def login(user, password):
-            # ...
+            ...
 
         @keyword(types={'length': int, 'case_insensitive': bool})
         def types_as_dict(length, case_insensitive):
-            # ...
+            ...
 
         @keyword(types=[int, bool])
         def types_as_list(length, case_insensitive):
-            # ...
+            ...
+
+        @keyword
+        def types_using_type_hints(length: int, case_insensitive: bool):
+            ...
 
         @keyword(types=None)
         def no_conversion(length, case_insensitive=False):
-            # ...
+            ...
     """
     if callable(name):
         return keyword()(name)
@@ -149,39 +158,47 @@ def library(
 ) -> "L | LibraryDecorator":
     """Class decorator to control keyword discovery and other library settings.
 
-    Disables automatic keyword detection by setting class attribute
-    ``ROBOT_AUTO_KEYWORDS = False`` to the decorated library by default. In that
-    mode only methods decorated explicitly with the :func:`keyword` decorator
-    become keywords. If that is not desired, automatic keyword discovery can be
-    enabled by using ``auto_keywords=True``.
+    Args:
+        scope: Library scope.
+            Sets class attribute `ROBOT_LIBRARY_SCOPE`.
+        version: Library version.
+            Sets class attribute `ROBOT_LIBRARY_VERSION`.
+        converters: Custom argument converters.
+            Sets class attribute `ROBOT_LIBRARY_CONVERTERS`.
+        doc_format: Library documentation format.
+            Sets class attribute `ROBOT_LIBRARY_DOC_FORMAT`.
+        listener: Library listener or listeners.
+            Sets class attribute `ROBOT_LIBRARY_LISTENER`.
+        auto_keywords: Controls keyword discovery. When `False` (default), keywords
+            need to be explicitly decorated with the [keyword][robot.api.deco.keyword]
+            decorator. When `True`, all public methods become keywords.
+            Sets class attribute `ROBOT_AUTO_KEYWORDS`.
 
-    Arguments ``scope``, ``version``, ``converters``, ``doc_format`` and ``listener``
-    set library's scope, version, converters, documentation format and listener by
-    using class attributes ``ROBOT_LIBRARY_SCOPE``, ``ROBOT_LIBRARY_VERSION``,
-    ``ROBOT_LIBRARY_CONVERTERS``, ``ROBOT_LIBRARY_DOC_FORMAT`` and
-    ``ROBOT_LIBRARY_LISTENER``, respectively. These attributes are only set if
-    the related arguments are given, and they override possible existing attributes
-    in the decorated class.
+    The `ROBOT_AUTO_KEYWORDS` class attribute is always set, but other class
+    attributes are set only if parameters controlling them are used. All
+    class attributes that are set override possible existing class attributes.
 
-    Examples::
+    This decorator can be used simply like `@library` to enable keyword discovery
+    if there is no need to use any parameters.
+
+    Examples:
 
         @library
         class KeywordDiscovery:
 
             @keyword
             def do_something(self):
-                # ...
+                ...
 
             def not_keyword(self):
-                # ...
+                ...
 
 
-        @library(scope='GLOBAL', version='3.2')
+        @library(scope='GLOBAL', version='3.2', auto_keywords=True)
         class LibraryConfiguration:
-            # ...
+            ...
 
-    The ``@library`` decorator is new in Robot Framework 3.2.
-    The ``converters`` argument is new in Robot Framework 5.0.
+    The `converters` argument is new in Robot Framework 5.0.
     """
     if isinstance(scope, type):
         return library()(scope)
