@@ -891,6 +891,7 @@ class _Verify(_BuiltInBase):
         values before comparison.
 
         The `type` and `types` arguments control optional type conversion:
+
         - If `type` is used, the argument `first` is validated to match that type.
           In addition to that, the argument `second` is converted to that type
           before comparing values for equality.
@@ -4941,7 +4942,7 @@ class _Misc(_BuiltInBase):
 
         Args:
             name: The name of the library to get. If the library has been
-                given a custom name using the ´AS` syntax, this name must be
+                given a custom name using the `AS` syntax, this name must be
                 the custom name, not the original library name.
             all: If true, a dictionary mapping all library names to instances
                 is returned
@@ -5354,7 +5355,6 @@ def register_run_keyword(library, keyword, args_to_process=0, deprecation_warnin
      https://github.com/robotframework/robotframework/issues/2190.
 
      Args:
-
          library: Name of the library the keyword belongs to.
          keyword: Name of the keyword itself.
          args_to_process: How many arguments to process normally before

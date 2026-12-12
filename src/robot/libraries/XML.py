@@ -2027,6 +2027,7 @@ class XML:
         the XML declaration.
 
         The resulting XML file may not be exactly the same as the original:
+
         - Comments and processing instructions are always stripped.
         - Possible doctype and namespace prefixes are only preserved when
           [using lxml].
