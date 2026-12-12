@@ -90,6 +90,8 @@ markdown_extensions:
   - pymdownx.highlight:
       default_lang: python
   - pymdownx.inlinehilite
+  # Links bare URLs like Sphinx did.
+  - pymdownx.magiclink
   - pymdownx.snippets:
       base_path: ["."]
       check_paths: true
