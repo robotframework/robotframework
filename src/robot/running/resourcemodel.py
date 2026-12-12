@@ -70,8 +70,8 @@ class ResourceFile(ModelObject):
     def name(self) -> "str | None":
         """Resource file name.
 
-        ``None`` if resource file is part of a suite or if it does not have
-        :attr:`source`, name of the source file without the extension otherwise.
+        `None` if resource file is part of a suite or if it does not have
+        [source][robot.running.resourcemodel.ResourceFile.source], name of the source file without the extension otherwise.
         """
         if self.owner or not self.source:
             return None
@@ -91,13 +91,14 @@ class ResourceFile(ModelObject):
 
     @classmethod
     def from_file_system(cls, path: "Path | str", **config) -> "ResourceFile":
-        """Create a :class:`ResourceFile` object based on the give ``path``.
+        """Create a [ResourceFile][robot.running.resourcemodel.ResourceFile] object based on the given `path`.
 
-        :param path: File path where to read the data from.
-        :param config: Configuration parameters for :class:`~.builders.ResourceFileBuilder`
-            class that is used internally for building the suite.
+        Args:
+            path: File path where to read the data from.
+            config: Configuration parameters for [ResourceFileBuilder][robot.running.builder.builders.ResourceFileBuilder]
+                class that is used internally for building the suite.
 
-        New in Robot Framework 6.1. See also :meth:`from_string` and :meth:`from_model`.
+        New in Robot Framework 6.1. See also [from_string][robot.running.resourcemodel.ResourceFile.from_string] and [from_model][robot.running.resourcemodel.ResourceFile.from_model].
         """
         from .builder import ResourceFileBuilder
 
@@ -105,14 +106,15 @@ class ResourceFile(ModelObject):
 
     @classmethod
     def from_string(cls, string: str, **config) -> "ResourceFile":
-        """Create a :class:`ResourceFile` object based on the given ``string``.
+        """Create a [ResourceFile][robot.running.resourcemodel.ResourceFile] object based on the given `string`.
 
-        :param string: String to create the resource file from.
-        :param config: Configuration parameters for
-             :func:`~robot.parsing.parser.parser.get_resource_model` used internally.
+        Args:
+            string: String to create the resource file from.
+            config: Configuration parameters for
+                [get_resource_model][robot.parsing.parser.parser.get_resource_model] used internally.
 
-        New in Robot Framework 6.1. See also :meth:`from_file_system` and
-        :meth:`from_model`.
+        New in Robot Framework 6.1. See also [from_file_system][robot.running.resourcemodel.ResourceFile.from_file_system] and
+        [from_model][robot.running.resourcemodel.ResourceFile.from_model].
         """
         from robot.parsing import get_resource_model
 
@@ -121,16 +123,17 @@ class ResourceFile(ModelObject):
 
     @classmethod
     def from_model(cls, model: "File") -> "ResourceFile":
-        """Create a :class:`ResourceFile` object based on the given ``model``.
+        """Create a [ResourceFile][robot.running.resourcemodel.ResourceFile] object based on the given `model`.
 
-        :param model: Model to create the suite from.
+        Args:
+            model: Model to create the suite from.
 
         The model can be created by using the
-        :func:`~robot.parsing.parser.parser.get_resource_model` function and possibly
-        modified by other tooling in the :mod:`robot.parsing` module.
+        [get_resource_model][robot.parsing.parser.parser.get_resource_model] function and possibly
+        modified by other tooling in the [robot.parsing][] module.
 
-        New in Robot Framework 6.1. See also :meth:`from_file_system` and
-        :meth:`from_string`.
+        New in Robot Framework 6.1. See also [from_file_system][robot.running.resourcemodel.ResourceFile.from_file_system] and
+        [from_string][robot.running.resourcemodel.ResourceFile.from_string].
         """
         from .builder import RobotParser
 
@@ -156,8 +159,9 @@ class ResourceFile(ModelObject):
     def update_docs(self, unescape: bool = False):
         """Parse information from keyword docstring and update it accordingly.
 
-        :param unescape: When true, remove backslash escapes from resource file
-            and keyword documentation.
+        Args:
+            unescape: When true, remove backslash escapes from resource file
+                and keyword documentation.
 
         Updates argument, return value and exception documentation as well
         as tags. The information is defined in appropriate sections using
@@ -225,7 +229,7 @@ class UserKeyword(KeywordImplementation):
 
     @property
     def setup(self) -> Keyword:
-        """User keyword setup as a :class:`Keyword` object.
+        """User keyword setup as a [Keyword][robot.running.model.Keyword] object.
 
         New in Robot Framework 7.0.
         """
@@ -241,13 +245,13 @@ class UserKeyword(KeywordImplementation):
     def has_setup(self) -> bool:
         """Check does a keyword have a setup without creating a setup object.
 
-        See :attr:`has_teardown` for more information. New in Robot Framework 7.0.
+        See [has_teardown][robot.running.resourcemodel.UserKeyword.has_teardown] for more information. New in Robot Framework 7.0.
         """
         return bool(self._setup)
 
     @property
     def teardown(self) -> Keyword:
-        """User keyword teardown as a :class:`Keyword` object."""
+        """User keyword teardown as a [Keyword][robot.running.model.Keyword] object."""
         if self._teardown is None:
             self.teardown = None
         return self._teardown
@@ -265,8 +269,8 @@ class UserKeyword(KeywordImplementation):
     def has_teardown(self) -> bool:
         """Check does a keyword have a teardown without creating a teardown object.
 
-        A difference between using ``if kw.has_teardown:`` and ``if kw.teardown:``
-        is that accessing the :attr:`teardown` attribute creates a :class:`Keyword`
+        A difference between using `if kw.has_teardown:` and `if kw.teardown:`
+        is that accessing the [teardown][robot.running.resourcemodel.UserKeyword.teardown] attribute creates a [Keyword][robot.running.model.Keyword]
         object representing the teardown even when the user keyword actually does
         not have one. This can have an effect on memory usage.
 
@@ -484,8 +488,8 @@ class Imports(model.ItemList):
     def create(self, *args, **kwargs) -> Import:
         """Generic method for creating imports.
 
-        Import type specific methods :meth:`library`, :meth:`resource` and
-        :meth:`variables` are recommended over this method.
+        Import type specific methods [library][robot.running.resourcemodel.Imports.library], [resource][robot.running.resourcemodel.Imports.resource] and
+        [variables][robot.running.resourcemodel.Imports.variables] are recommended over this method.
         """
         # RF 6.1 changed types to upper case. Code below adds backwards compatibility.
         if args:

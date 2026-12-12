@@ -15,23 +15,21 @@
 
 """Module implementing test execution related model objects.
 
-When tests are executed by Robot Framework, a :class:`TestSuite` structure using
+When tests are executed by Robot Framework, a [TestSuite][robot.running.model.TestSuite] structure using
 classes defined in this module is created by
-:class:`~robot.running.builder.builders.TestSuiteBuilder`
+[TestSuiteBuilder][robot.running.builder.builders.TestSuiteBuilder]
 based on data on a file system. In addition to that, external tools can
 create executable suite structures programmatically.
 
-Regardless the approach to construct it, a :class:`TestSuite` object is executed
-by calling its :meth:`~TestSuite.run` method as shown in the example in
-the :mod:`robot.running` package level documentation. When a suite is run,
+Regardless of the approach to construct it, a [TestSuite][robot.running.model.TestSuite] object is executed
+by calling its [run][robot.running.model.TestSuite.run] method as shown in the example in
+the [robot.running][] package level documentation. When a suite is run,
 test, keywords, and other objects it contains can be inspected and modified
-by using `pre-run modifiers`__ and `listeners`__.
+by using [pre-run modifiers](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#programmatic-modification-of-results)
+and [listeners](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#listener-interface).
 
-The :class:`TestSuite` class is exposed via the :mod:`robot.api` package. If other
-classes are needed, they can be imported from :mod:`robot.running`.
-
-__ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#programmatic-modification-of-results
-__ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#listener-interface
+The [TestSuite][robot.running.model.TestSuite] class is exposed via the [robot.api][] package. If other
+classes are needed, they can be imported from [robot.running][].
 """
 
 import warnings
@@ -111,8 +109,9 @@ class Argument:
 
     def __init__(self, name: "str | None", value: Any):
         """
-        :param name: Argument name. If ``None``, argument is considered positional.
-        :param value: Argument value.
+        Args:
+            name: Argument name. If `None`, argument is considered positional.
+            value: Argument value.
         """
         self.name = name
         self.value = value
@@ -126,21 +125,23 @@ class Keyword(model.Keyword, WithSource):
     """Represents an executable keyword call.
 
     A keyword call consists only of a keyword name, arguments and possible
-    assignment in the data::
+    assignment in the data:
 
-        Keyword    arg
-        ${result} =    Another Keyword    arg1    arg2
+    ```robotframework
+    Keyword    arg
+    ${result} =    Another Keyword    arg1    arg2
+    ```
 
     The actual keyword that is executed depends on the context where this model
     is executed.
 
     Arguments originating from normal Robot Framework data are stored in the
-    :attr:`args` attribute as a tuple of strings in the exact same format as in
+    [args][robot.model.keyword.Keyword.args] attribute as a tuple of strings in the exact same format as in
     the data. This means that arguments can have variables and escape characters,
-    and that named arguments are specified using the ``name=value`` syntax.
+    and that named arguments are specified using the `name=value` syntax.
 
-    When creating keywords programmatically, it is possible to set :attr:`named_args`
-    separately and use :attr:`args` only for positional arguments. Argument values
+    When creating keywords programmatically, it is possible to set [named_args][robot.running.model.Keyword.named_args]
+    separately and use `args` only for positional arguments. Argument values
     do not need to be strings, but also in this case strings can contain variables
     and normal Robot Framework escaping rules must be taken into account.
     """
@@ -680,7 +681,7 @@ class TestCase(model.TestCase[Keyword]):
 
     @setter
     def body(self, body: "Sequence[BodyItem | DataDict]") -> Body:
-        """Test body as a :class:`~robot.running.Body` object."""
+        """Test body as a [Body][robot.running.model.Body] object."""
         return self.body_class(self, body)
 
 
@@ -722,13 +723,14 @@ class TestSuite(model.TestSuite[Keyword, TestCase]):
 
     @classmethod
     def from_file_system(cls, *paths: "Path | str", **config) -> "TestSuite":
-        """Create a :class:`TestSuite` object based on the given ``paths``.
+        """Create a [TestSuite][robot.running.model.TestSuite] object based on the given `paths`.
 
-        :param paths: File or directory paths where to read the data from.
-        :param config: Configuration parameters for :class:`~.builders.TestSuiteBuilder`
-            class that is used internally for building the suite.
+        Args:
+            paths: File or directory paths where to read the data from.
+            config: Configuration parameters for [TestSuiteBuilder][robot.running.builder.builders.TestSuiteBuilder]
+                class that is used internally for building the suite.
 
-        See also :meth:`from_model` and :meth:`from_string`.
+        See also [from_model][robot.running.model.TestSuite.from_model] and [from_string][robot.running.model.TestSuite.from_string].
         """
         from .builder import TestSuiteBuilder
 
@@ -742,24 +744,27 @@ class TestSuite(model.TestSuite[Keyword, TestCase]):
         *,
         defaults: "TestDefaults | None" = None,
     ) -> "TestSuite":
-        """Create a :class:`TestSuite` object based on the given ``model``.
+        """Create a [TestSuite][robot.running.model.TestSuite] object based on the given `model`.
 
-        :param model: Model to create the suite from.
-        :param name: Deprecated since Robot Framework 6.1.
-        :param defaults: Possible test specific defaults from suite
-            initialization files. New in Robot Framework 6.1.
+        Args:
+            model: Model to create the suite from.
+            name: Deprecated since Robot Framework 6.1.
+            defaults: Possible test specific defaults from suite
+                initialization files. New in Robot Framework 6.1.
 
         The model can be created by using the
-        :func:`~robot.parsing.parser.parser.get_model` function and possibly
-        modified by other tooling in the :mod:`robot.parsing` module.
+        [get_model][robot.parsing.parser.parser.get_model] function and possibly
+        modified by other tooling in the [robot.parsing][] module.
 
         Giving suite name is deprecated and users should set it and possible
         other attributes to the returned suite separately. One easy way is using
-        the :meth:`config` method like this::
+        the [config][robot.model.modelobject.ModelObject.config] method like this:
 
-            suite = TestSuite.from_model(model).config(name='X', doc='Example')
+        ```python
+        suite = TestSuite.from_model(model).config(name='X', doc='Example')
+        ```
 
-        See also :meth:`from_file_system` and :meth:`from_string`.
+        See also [from_file_system][robot.running.model.TestSuite.from_file_system] and [from_string][robot.running.model.TestSuite.from_string].
         """
         from .builder import RobotParser
 
@@ -781,21 +786,24 @@ class TestSuite(model.TestSuite[Keyword, TestCase]):
         defaults: "TestDefaults | None" = None,
         **config,
     ) -> "TestSuite":
-        """Create a :class:`TestSuite` object based on the given ``string``.
+        """Create a [TestSuite][robot.running.model.TestSuite] object based on the given `string`.
 
-        :param string: String to create the suite from.
-        :param defaults: Possible test specific defaults from suite
-            initialization files.
-        :param config: Configuration parameters for
-             :func:`~robot.parsing.parser.parser.get_model` used internally.
+        Args:
+            string: String to create the suite from.
+            defaults: Possible test specific defaults from suite
+                initialization files.
+            config: Configuration parameters for
+                [get_model][robot.parsing.parser.parser.get_model] used internally.
 
         If suite name or other attributes need to be set, an easy way is using
-        the :meth:`config` method like this::
+        the [config][robot.model.modelobject.ModelObject.config] method like this:
 
-            suite = TestSuite.from_string(string).config(name='X', doc='Example')
+        ```python
+        suite = TestSuite.from_string(string).config(name='X', doc='Example')
+        ```
 
-        New in Robot Framework 6.1. See also :meth:`from_model` and
-        :meth:`from_file_system`.
+        New in Robot Framework 6.1. See also [from_model][robot.running.model.TestSuite.from_model] and
+        [from_file_system][robot.running.model.TestSuite.from_file_system].
         """
         from robot.parsing import get_model
 
@@ -813,17 +821,22 @@ class TestSuite(model.TestSuite[Keyword, TestCase]):
 
         Can only be used with the root test suite.
 
-        :param randomize_xxx: Passed to :meth:`randomize`.
-        :param options: Passed to
-            :class:`~robot.model.configurer.SuiteConfigurer` that will then
-            set suite attributes, call :meth:`filter`, etc. as needed.
+        Args:
+            randomize_suites: Passed to [randomize][robot.running.model.TestSuite.randomize].
+            randomize_tests: Passed to [randomize][robot.running.model.TestSuite.randomize].
+            randomize_seed: Passed to [randomize][robot.running.model.TestSuite.randomize].
+            options: Passed to
+                [SuiteConfigurer][robot.model.configurer.SuiteConfigurer] that will then
+                set suite attributes, call [filter][robot.model.testsuite.TestSuite.filter], etc. as needed.
 
-        Example::
+        Example:
 
-            suite.configure(include_tags=['smoke'],
-                            doc='Smoke test results.')
+        ```python
+        suite.configure(include_tags=['smoke'],
+                        doc='Smoke test results.')
+        ```
 
-        Not to be confused with :meth:`config` method that suites, tests,
+        Not to be confused with [config][robot.model.modelobject.ModelObject.config] method that suites, tests,
         and keywords have to make it possible to set multiple attributes in
         one call.
         """
@@ -838,10 +851,11 @@ class TestSuite(model.TestSuite[Keyword, TestCase]):
     ):
         """Randomizes the order of suites and/or tests, recursively.
 
-        :param suites: Boolean controlling should suites be randomized.
-        :param tests: Boolean controlling should tests be randomized.
-        :param seed: Random seed. Can be given if previous random order needs
-            to be re-created. Seed value is always shown in logs and reports.
+        Args:
+            suites: Boolean controlling should suites be randomized.
+            tests: Boolean controlling should tests be randomized.
+            seed: Random seed. Can be given if previous random order needs
+                to be re-created. Seed value is always shown in logs and reports.
         """
         self.visit(Randomizer(suites, tests, seed))
 
@@ -852,57 +866,62 @@ class TestSuite(model.TestSuite[Keyword, TestCase]):
         return TestSuites["TestSuite"](self.__class__, self, suites)
 
     def run(self, settings=None, **options) -> Result:
-        """Executes the suite based on the given ``settings`` or ``options``.
+        """Executes the suite based on the given `settings` or `options`.
 
-        :param settings: :class:`~robot.conf.settings.RobotSettings` object
-            to configure test execution.
-        :param options: Used to construct new
-            :class:`~robot.conf.settings.RobotSettings` object if ``settings``
-            are not given.
-        :return: :class:`~robot.result.executionresult.Result` object with
-            information about executed suites and tests.
+        Args:
+            settings: [RobotSettings][robot.conf.settings.RobotSettings] object
+                to configure test execution.
+            options: Used to construct new
+                [RobotSettings][robot.conf.settings.RobotSettings] object if `settings`
+                are not given.
 
-        If ``options`` are used, their names are the same as long command line
+        Returns:
+            [Result][robot.result.executionresult.Result] object with
+                information about executed suites and tests.
+
+        If `options` are used, their names are the same as long command line
         options except without hyphens. Some options are ignored (see below),
         but otherwise they have the same semantics as on the command line.
         Options that can be given on the command line multiple times can be
-        passed as lists like ``variable=['VAR1:value1', 'VAR2:value2']``.
+        passed as lists like `variable=['VAR1:value1', 'VAR2:value2']`.
         If such an option is used only once, it can be given also as a single
-        string like ``variable='VAR:value'``.
+        string like `variable='VAR:value'`.
 
         Additionally, listener option allows passing object directly instead of
-        listener name, e.g. ``run('tests.robot', listener=Listener())``.
+        listener name, e.g. `run('tests.robot', listener=Listener())`.
 
         To capture stdout and/or stderr streams, pass open file objects in as
-        special keyword arguments ``stdout`` and ``stderr``, respectively.
+        special keyword arguments `stdout` and `stderr`, respectively.
 
         Only options related to the actual test execution have an effect.
         For example, options related to selecting or modifying test cases or
-        suites (e.g. ``--include``, ``--name``, ``--prerunmodifier``) or
+        suites (e.g. `--include`, `--name`, `--prerunmodifier`) or
         creating logs and reports are silently ignored. The output XML
         generated as part of the execution can be configured, though. This
-        includes disabling it with ``output=None``.
+        includes disabling it with `output=None`.
 
-        Example::
+        Example:
 
-            stdout = StringIO()
-            result = suite.run(variable='EXAMPLE:value',
-                               output='example.xml',
-                               exitonfailure=True,
-                               stdout=stdout)
-            print(result.return_code)
+        ```python
+        stdout = StringIO()
+        result = suite.run(variable='EXAMPLE:value',
+                           output='example.xml',
+                           exitonfailure=True,
+                           stdout=stdout)
+        print(result.return_code)
+        ```
 
         To save memory, the returned
-        :class:`~robot.result.executionresult.Result` object does not
+        [Result][robot.result.executionresult.Result] object does not
         have any information about the executed keywords. If that information
         is needed, the created output XML file needs to be read  using the
-        :class:`~robot.result.resultbuilder.ExecutionResult` factory method.
+        [ExecutionResult][robot.result.resultbuilder.ExecutionResult] factory method.
 
-        See the :mod:`package level <robot.running>` documentation for
+        See the [package level][robot.running] documentation for
         more examples, including how to construct executable test suites and
         how to create logs and reports based on the execution results.
 
-        See the :func:`robot.run <robot.run.run>` function for a higher-level
+        See the [robot.run][robot.run.run] function for a higher-level
         API for executing tests in files or directories.
         """
         from .namespace import IMPORTER

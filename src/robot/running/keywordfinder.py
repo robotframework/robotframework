@@ -40,7 +40,7 @@ class KeywordFinder(Generic[K]):
     def find(self, name: str, count: "int | None" = None) -> "list[K]": ...
 
     def find(self, name: str, count: "int | None" = None) -> "list[K] | K":
-        """Find keywords based on the given ``name``.
+        """Find keywords based on the given `name`.
 
         With normal keywords matching is a case, space and underscore insensitive
         string comparison and there cannot be more than one match. With keywords
@@ -48,9 +48,9 @@ class KeywordFinder(Generic[K]):
         there can be multiple matches.
 
         Returns matching keywords as a list, possibly as an empty list, without
-        any validation by default. If the optional ``count`` is used, raises
-        a ``ValueError`` if the number of found keywords does not match. If
-        ``count`` is ``1`` and exactly one keyword is found, returns that keyword
+        any validation by default. If the optional `count` is used, raises
+        a `ValueError` if the number of found keywords does not match. If
+        `count` is `1` and exactly one keyword is found, returns that keyword
         directly and not as a list.
         """
         if self.cache is None:

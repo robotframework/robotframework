@@ -35,7 +35,7 @@ class _RunKeywordRegister:
 
         Registered keywords are handled specially by Robot so that:
 
-        - Their arguments are not resolved normally (use ``args_to_process``
+        - Their arguments are not resolved normally (use `args_to_process`
           to control that). This mainly means replacing variables and handling
           escapes.
         - They are not stopped by timeouts.
@@ -53,14 +53,15 @@ class _RunKeywordRegister:
         For more details see the following issues and issues linked from it:
         https://github.com/robotframework/robotframework/issues/2190
 
-        :param libname: Name of the library the keyword belongs to.
-        :param keyword: Name of the keyword itself.
-        :param args_to_process: How many arguments to process normally before
-            passing them to the keyword. Other arguments are not touched at all.
-        :param dry_run: When true, this keyword is executed in dry run. Keywords
-            to actually run are got based on the ``name`` argument these
-            keywords must have.
-        :param deprecation_warning: Set to ``False```to avoid the warning.
+        Args:
+            libname: Name of the library the keyword belongs to.
+            keyword: Name of the keyword itself.
+            args_to_process: How many arguments to process normally before
+                passing them to the keyword. Other arguments are not touched at all.
+            dry_run: When true, this keyword is executed in dry run. Keywords
+                to actually run are got based on the `name` argument these
+                keywords must have.
+            deprecation_warning: Set to `False` to avoid the warning.
         """
         if deprecation_warning:
             warnings.warn(

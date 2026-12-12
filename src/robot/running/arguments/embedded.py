@@ -57,12 +57,12 @@ class EmbeddedArguments:
         return self.name.fullmatch(name)
 
     def matches(self, name: str) -> bool:
-        """Return ``True`` if ``name`` matches these embedded arguments."""
+        """Return `True` if `name` matches these embedded arguments."""
         args, _ = self._parse_args(name)
         return bool(args)
 
     def parse_args(self, name: str) -> "tuple[str, ...]":
-        """Parse arguments matching these embedded arguments from ``name``."""
+        """Parse arguments matching these embedded arguments from `name`."""
         args, placeholders = self._parse_args(name)
         if not placeholders:
             return args
@@ -101,7 +101,7 @@ class EmbeddedArguments:
         validation makes sure arguments match also if they are given as variables.
 
         Currently, argument not matching only causes a deprecation warning, but
-        that will be changed to ``ValueError`` in RF 8.0:
+        that will be changed to `ValueError` in RF 8.0:
         https://github.com/robotframework/robotframework/issues/4069
         """
         if not self.custom_patterns:
