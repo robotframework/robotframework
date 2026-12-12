@@ -26,19 +26,19 @@ class Token:
     """Token representing piece of Robot Framework data.
 
     Each token has type, value, line number, column offset and end column
-    offset in :attr:`type`, :attr:`value`, :attr:`lineno`, :attr:`col_offset`
-    and :attr:`end_col_offset` attributes, respectively. Tokens representing
-    error also have their error message in :attr:`error` attribute.
+    offset in [type][robot.parsing.lexer.tokens.Token.type], [value][robot.parsing.lexer.tokens.Token.value], [lineno][robot.parsing.lexer.tokens.Token.lineno], [col_offset][robot.parsing.lexer.tokens.Token.col_offset]
+    and [end_col_offset][robot.parsing.lexer.tokens.Token.end_col_offset] attributes, respectively. Tokens representing
+    error also have their error message in [error][robot.parsing.lexer.tokens.Token.error] attribute.
 
-    Token types are declared as class attributes such as :attr:`SETTING_HEADER`
-    and :attr:`EOL`. Values of these constants have changed slightly in Robot
+    Token types are declared as class attributes such as [SETTING_HEADER][robot.parsing.lexer.tokens.Token.SETTING_HEADER]
+    and [EOL][robot.parsing.lexer.tokens.Token.EOL]. Values of these constants have changed slightly in Robot
     Framework 4.0, and they may change again in the future. It is thus safer
     to use the constants, not their values, when types are needed. For example,
-    use ``Token(Token.EOL)`` instead of ``Token('EOL')`` and
-    ``token.type == Token.EOL`` instead of ``token.type == 'EOL'``.
+    use `Token(Token.EOL)` instead of `Token('EOL')` and
+    `token.type == Token.EOL` instead of `token.type == 'EOL'`.
 
-    If :attr:`value` is not given and :attr:`type` is a special marker like
-    :attr:`IF` or `:attr:`EOL`, the value is set automatically.
+    If [value][robot.parsing.lexer.tokens.Token.value] is not given and [type][robot.parsing.lexer.tokens.Token.type] is a special marker like
+    [IF][robot.parsing.lexer.tokens.Token.IF] or [EOL][robot.parsing.lexer.tokens.Token.EOL], the value is set automatically.
     """
 
     SETTING_HEADER = "SETTING HEADER"
@@ -222,7 +222,7 @@ class Token:
         """Tokenizes possible variables in token value.
 
         Yields the token itself if the token does not allow variables (see
-        :attr:`Token.ALLOW_VARIABLES`) or its value does not contain
+        [Token.ALLOW_VARIABLES][robot.parsing.lexer.tokens.Token.ALLOW_VARIABLES]) or its value does not contain
         variables. Otherwise, yields variable tokens as well as tokens
         before, after, or between variables so that they have the same
         type as the original token.

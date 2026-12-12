@@ -92,7 +92,7 @@ class Statement(Node, ABC):
 
         Statement type is got automatically from token types.
 
-        This classmethod should be called from :class:`Statement`, not from
+        This classmethod should be called from [Statement][robot.parsing.model.statements.Statement], not from
         its subclasses. If you know the subclass to use, simply create an
         instance of it directly.
         """
@@ -114,12 +114,12 @@ class Statement(Node, ABC):
 
         Most implementations support following general properties:
 
-        - ``separator`` whitespace inserted between each token. Default is four spaces.
-        - ``indent`` whitespace inserted before first token. Default is four spaces.
-        - ``eol`` end of line sign. Default is ``'\\n'``.
+        - `separator` whitespace inserted between each token. Default is four spaces.
+        - `indent` whitespace inserted before first token. Default is four spaces.
+        - `eol` end of line sign. Default is `'\\n'`.
 
-        This classmethod should be called from the :class:`Statement` subclass
-        to create, not from the :class:`Statement` class itself.
+        This classmethod should be called from the [Statement][robot.parsing.model.statements.Statement] subclass
+        to create, not from the [Statement][robot.parsing.model.statements.Statement] class itself.
         """
         raise NotImplementedError
 
@@ -128,9 +128,9 @@ class Statement(Node, ABC):
         return [t for t in self.tokens if t.type not in Token.NON_DATA_TOKENS]
 
     def get_token(self, *types: str) -> "Token | None":
-        """Return a token with any of the given ``types``.
+        """Return a token with any of the given `types`.
 
-        If there are no matches, return ``None``. If there are multiple
+        If there are no matches, return `None`. If there are multiple
         matches, return the first match.
         """
         for token in self.tokens:
@@ -139,7 +139,7 @@ class Statement(Node, ABC):
         return None
 
     def get_tokens(self, *types: str) -> "list[Token]":
-        """Return tokens having any of the given ``types``."""
+        """Return tokens having any of the given `types`."""
         return [t for t in self.tokens if t.type in types]
 
     @overload
@@ -149,22 +149,22 @@ class Statement(Node, ABC):
     def get_value(self, type: str, default: None = None) -> "str | None": ...
 
     def get_value(self, type: str, default: "str | None" = None) -> "str | None":
-        """Return value of a token with the given ``type``.
+        """Return value of a token with the given `type`.
 
-        If there are no matches, return ``default``. If there are multiple
+        If there are no matches, return `default`. If there are multiple
         matches, return the value of the first match.
         """
         token = self.get_token(type)
         return token.value if token else default
 
     def get_values(self, *types: str) -> "tuple[str, ...]":
-        """Return values of tokens having any of the given ``types``."""
+        """Return values of tokens having any of the given `types`."""
         return tuple(t.value for t in self.tokens if t.type in types)
 
     def get_option(self, name: str, default: "str | None" = None) -> "str | None":
-        """Return value of a configuration option with the given ``name``.
+        """Return value of a configuration option with the given `name`.
 
-        If the option has not been used, return ``default``.
+        If the option has not been used, return `default`.
 
         If the option has been used multiple times, values are joined together.
         This is typically an error situation and validated elsewhere.
@@ -1007,10 +1007,10 @@ class Arguments(MultiValue):
 
 @Statement.register
 class ReturnSetting(MultiValue):
-    """Represents the deprecated ``[Return]`` setting.
+    """Represents the deprecated `[Return]` setting.
 
-    This class was named ``Return`` prior to Robot Framework 7.0. A forward
-    compatible ``ReturnSetting`` alias existed already in Robot Framework 6.1.
+    This class was named `Return` prior to Robot Framework 7.0. A forward
+    compatible `ReturnSetting` alias existed already in Robot Framework 6.1.
     """
 
     type = Token.RETURN
@@ -1596,7 +1596,7 @@ class Var(Statement):
 class Return(Statement):
     """Represents the RETURN statement.
 
-    This class named ``ReturnStatement`` prior to Robot Framework 7.0.
+    This class was named `ReturnStatement` prior to Robot Framework 7.0.
     The old name still exists as a backwards compatible alias.
     """
 
@@ -1725,7 +1725,7 @@ class Error(Statement):
 
     @property
     def errors(self) -> "tuple[str, ...]":
-        """Errors got from the underlying ``ERROR``token.
+        """Errors got from the underlying `ERROR` token.
 
         Errors can be set also explicitly. When accessing errors, they are returned
         along with errors got from tokens.

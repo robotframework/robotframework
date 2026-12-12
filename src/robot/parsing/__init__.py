@@ -15,10 +15,10 @@
 
 """Module implementing test data parsing.
 
-Public API is exposed via the :mod:`robot.api.parsing` module. See its documentation
+Public API is exposed via the [robot.api.parsing][] module. See its documentation
 for more information and examples. If external code needs to import something from
 this module directly, issue should be submitted about exposing it explicitly via
-:mod:`robot.api.parsing`.
+[robot.api.parsing][].
 """
 
 from .lexer import (

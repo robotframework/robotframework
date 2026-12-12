@@ -79,10 +79,10 @@ class File(Container):
         self.languages = list(languages)
 
     def save(self, output: "Path | str | TextIO | None" = None):
-        """Save model to the given ``output`` or to the original source file.
+        """Save model to the given `output` or to the original source file.
 
-        The ``output`` can be a path to a file or an already opened file
-        object. If ``output`` is not given, the original source file will
+        The `output` can be a path to a file or an already opened file
+        object. If `output` is not given, the original source file will
         be overwritten.
         """
         output = output or self.source
@@ -211,7 +211,7 @@ class NestedBlock(Block):
 class If(NestedBlock):
     """Represents IF structures in the model.
 
-    Used with IF, Inline IF, ELSE IF and ELSE nodes. The :attr:`type` attribute
+    Used with IF, Inline IF, ELSE IF and ELSE nodes. The [type][robot.parsing.model.blocks.If.type] attribute
     specifies the type.
     """
 
