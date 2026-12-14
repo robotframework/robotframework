@@ -185,6 +185,20 @@ class TestLibdocJsonWriter(unittest.TestCase):
     def test_DocFormat(self):
         run_libdoc_and_validate_json("DocFormat.py")
 
+    def test_empty_return_and_argument_docs_remain_empty_in_html(self):
+        for doc_format in ("REST", "TEXT"):
+            with self.subTest(doc_format=doc_format):
+                library = LibraryDocumentation(
+                    DATADIR / "NewStyleNoInit.py", doc_format=doc_format
+                )
+                library.convert_docs_to_html()
+                keyword = json.loads(library.to_json())["keywords"][0]
+                self.assertEqual(
+                    (keyword["returnDoc"], [arg["doc"] for arg in keyword["args"]]),
+                    ("", ["", ""]),
+                )
+                self.assertIn("The only lonely keyword.", keyword["doc"])
+
     def test_DynamicLibrary(self):
         run_libdoc_and_validate_json("DynamicLibrary.py::required")
 
