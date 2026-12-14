@@ -108,7 +108,7 @@ class DocFormatter:
             yield from self._get_markdown_toc_tokens(token["children"])
 
     def html(self, doc: str) -> str:
-        return self._doc_to_html(doc)
+        return self._doc_to_html(doc) if doc else ""
 
     def reset(self):
         self._doc_to_html.reset()
