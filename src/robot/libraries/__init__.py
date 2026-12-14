@@ -17,7 +17,7 @@
 
 Libraries are mainly used externally in the test data, but they can be
 also used by custom test libraries if there is a need. Especially
-the :class:`~robot.libraries.BuiltIn.BuiltIn` library is often useful
+the [BuiltIn][robot.libraries.BuiltIn.BuiltIn] library is often useful
 when there is a need to interact with the framework.
 
 Because libraries are documented using Robot Framework's own documentation

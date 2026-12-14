@@ -29,11 +29,11 @@ def normalize(
     caseless: bool = True,
     spaceless: bool = True,
 ) -> str:
-    """Normalize the ``string`` according to the given spec.
+    """Normalize the `string` according to the given spec.
 
     By default, string is turned to lower case (actually case-folded) and all
     whitespace is removed. Additional characters can be removed by giving them
-    in ``ignore`` list.
+    in `ignore` list.
     """
     if spaceless:
         string = "".join(string.split())
@@ -67,7 +67,7 @@ class NormalizedDict(MutableMapping[str, V]):
         Initial values can be either a dictionary or an iterable of name/value
         pairs.
 
-        Normalizing spec has exact same semantics as with the :func:`normalize`
+        Normalizing spec has exact same semantics as with the [normalize][robot.utils.normalizing.normalize]
         function.
         """
         self._data: dict[str, V] = {}
@@ -89,7 +89,7 @@ class NormalizedDict(MutableMapping[str, V]):
     ) -> "NormalizedDict[V | None]":
         """Convenience method to create a NormalizedDict from keys.
 
-        This matches ``dict.fromkeys`` but is not part of the Mapping API.
+        This matches `dict.fromkeys` but is not part of the Mapping API.
 
         New in Robot Framework 7.4.1.
         """

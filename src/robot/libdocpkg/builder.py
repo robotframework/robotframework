@@ -30,28 +30,29 @@ XML_EXTENSIONS = ("xml", "libspec")
 def LibraryDocumentation(library_or_resource, name=None, version=None, doc_format=None):
     """Generate keyword documentation for the given library, resource or suite file.
 
-    :param library_or_resource:
-        Name or path of the library, or path of a resource or a suite file.
-    :param name:
-        Set name with the given value.
-    :param version:
-        Set version to the given value.
-    :param doc_format:
-        Set documentation format to the given value.
-    :return:
-        :class:`~.model.LibraryDoc` instance.
+    Args:
+        library_or_resource: Name or path of the library, or path of a resource
+            or a suite file.
+        name: Set name with the given value.
+        version: Set version to the given value.
+        doc_format: Set documentation format to the given value.
+
+    Returns:
+        [LibraryDoc][robot.libdocpkg.model.LibraryDoc] instance.
 
     This factory method is the recommended API to generate keyword documentation
-    programmatically. It should be imported via the :mod:`robot.libdoc` module.
+    programmatically. It should be imported via the [robot.libdoc][] module.
 
-    Example::
+    Example:
 
-        from robot.libdoc import LibraryDocumentation
+    ```python
+    from robot.libdoc import LibraryDocumentation
 
-        lib = LibraryDocumentation('OperatingSystem')
-        print(lib.name, lib.version)
-        for kw in lib.keywords:
-            print(kw.name)
+    lib = LibraryDocumentation('OperatingSystem')
+    print(lib.name, lib.version)
+    for kw in lib.keywords:
+        print(kw.name)
+    ```
     """
     libdoc = DocumentationBuilder().build(library_or_resource, doc_format)
     if name:
@@ -64,7 +65,7 @@ def LibraryDocumentation(library_or_resource, name=None, version=None, doc_forma
 class DocumentationBuilder:
     """Keyword documentation builder.
 
-    This is not part of Libdoc's public API. Use :func:`LibraryDocumentation`
+    This is not part of Libdoc's public API. Use [LibraryDocumentation][robot.libdocpkg.builder.LibraryDocumentation]
     instead.
     """
 

@@ -72,8 +72,8 @@ class TestLibrary:
         cleared automatically during execution based on their scope. Accessing this
         property creates a new instance if needed.
 
-        :attr:`code` contains the original library code. With module based libraries
-        it is the same as :attr:`instance`. With class based libraries it is
+        [code][robot.running.testlibraries.TestLibrary.code] contains the original library code. With module based libraries
+        it is the same as [instance][robot.running.testlibraries.TestLibrary.instance]. With class based libraries it is
         the library class.
         """
         instance = self.code if self._instance is None else self._instance

@@ -31,7 +31,7 @@ class Tags(Sequence[str]):
         """Check do tags contain a reserved tag in format `robot:<name>`.
 
         `tags.robot('<name>')` is same as `'robot:<name>' in tags`, but using
-        this method is considerably faster. This method requires the ``name``
+        this method is considerably faster. This method requires the `name`
         to be in lowercase, though, while checking with `in` is case-insensitive.
         """
         return name in self._reserved
@@ -114,10 +114,10 @@ class Tags(Sequence[str]):
 
 
 class TagPatterns(Sequence["TagPattern"]):
-    """Represents a list of tag patterns like ``tag``, ``t*`` or ``x OR y``.
+    """Represents a list of tag patterns like `tag`, `t*` or `x OR y`.
 
-    The ``usage`` parameter should only be used internally by Robot Framework
-    itself. See ``TagPattern.from_string`` for more details if needed.
+    The `usage` parameter should only be used internally by Robot Framework
+    itself. See `TagPattern.from_string` for more details if needed.
     """
 
     def __init__(self, patterns: Iterable[str] = (), usage: "str | None" = None):
@@ -155,13 +155,13 @@ class TagPattern(ABC):
 
     @classmethod
     def from_string(cls, pattern: str, usage: "str | None" = None) -> "TagPattern":
-        """Create ``TagPattern`` object from string like ``tag``, ``t*`` or ``x OR y``.
+        """Create `TagPattern` object from string like `tag`, `t*` or `x OR y`.
 
-        ``usage`` is used in a deprecation warning if a pattern uses Boolean operators
-        in deprecated format like ``XORY``. It should only be used internally by
+        `usage` is used in a deprecation warning if a pattern uses Boolean operators
+        in deprecated format like `XORY`. It should only be used internally by
         Robot Framework itself for giving context where the pattern was used. When
-        a usage is given, warning is logged using Robot's own global ``LOGGER`` and
-        otherwise the warning is logged using Python's ``logging`` module.
+        a usage is given, warning is logged using Robot's own global `LOGGER` and
+        otherwise the warning is logged using Python's `logging` module.
         """
         if "NOT" in pattern:
             must_match, *must_not_match = cls._split(pattern, "NOT", usage)

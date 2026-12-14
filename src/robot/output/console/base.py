@@ -62,7 +62,7 @@ class BaseConsole:
         """Hook method to handle output files.
 
         Called when the output file is finished, even if the output file would
-        be disabled. Calls :meth:`result_file` by default.
+        be disabled. Calls [result_file][robot.output.console.base.BaseConsole.result_file] by default.
         """
         self.result_file("OUTPUT", path)
 
@@ -79,9 +79,10 @@ class BaseConsole:
     def write(self, text: str, stderr: bool = False, flush: bool = True):
         """Write given text to stdout or stderr.
 
-        :param text: Text to write to stdout/stderr.
-        :param stderr: When true, write to stderr instead of stdout.
-        :param flush: When true, stream is flushed after writing to it.
+        Args:
+            text: Text to write to stdout/stderr.
+            stderr: When true, write to stderr instead of stdout.
+            flush: When true, stream is flushed after writing to it.
         """
         stream = self._stderr if stderr else self._stdout
         stream.write(text, flush)
@@ -95,10 +96,11 @@ class BaseConsole:
     ):
         """Highlight given status or text.
 
-        :param status: Status marker.
-        :param text: Text to highlight. If not given, highlights the status text.
-        :param stderr: When true, write to stderr instead of stdout.
-        :param flush: When true, stream is flushed after writing to it.
+        Args:
+            status: Status marker.
+            text: Text to highlight. If not given, highlights the status text.
+            stderr: When true, write to stderr instead of stdout.
+            flush: When true, stream is flushed after writing to it.
         """
         stream = self._stderr if stderr else self._stdout
         stream.highlight(status, text, flush)

@@ -15,11 +15,11 @@
 
 """Package with generic, reusable and extensible model classes.
 
-This package contains, for example, :class:`~robot.model.testsuite.TestSuite`,
-:class:`~robot.model.testcase.TestCase`, :class:`~robot.model.keyword.Keyword`
-and :class:`~robot.model.visitor.SuiteVisitor` base classes.
-These classes are extended both by :mod:`execution <robot.running.model>`
-and :mod:`result <robot.result.model>` related model objects and used also
+This package contains, for example, [TestSuite][robot.model.testsuite.TestSuite],
+[TestCase][robot.model.testcase.TestCase], [Keyword][robot.model.keyword.Keyword]
+and [SuiteVisitor][robot.model.visitor.SuiteVisitor] base classes.
+These classes are extended both by [execution][robot.running.model]
+and [result][robot.result.model] related model objects and used also
 elsewhere.
 
 This package is considered stable.

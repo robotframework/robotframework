@@ -18,14 +18,16 @@
 """Module implementing the command line entry point for the `Testdoc` tool.
 
 This module can be executed from the command line using the following
-approaches::
+approaches:
 
-    python -m robot.testdoc
-    python path/to/robot/testdoc.py
+```console
+python -m robot.testdoc
+python path/to/robot/testdoc.py
+```
 
-Instead of ``python`` it is possible to use also other Python interpreters.
+Instead of `python` it is possible to use also other Python interpreters.
 
-This module also provides :func:`testdoc` and :func:`testdoc_cli` functions
+This module also provides [testdoc][robot.testdoc.testdoc] and [testdoc_cli][robot.testdoc.testdoc_cli] functions
 that can be used programmatically. Other code is for internal usage.
 """
 
@@ -306,17 +308,20 @@ class JsonConverter:
 def testdoc_cli(arguments):
     """Executes `Testdoc` similarly as from the command line.
 
-    :param arguments: command line arguments as a list of strings.
+    Args:
+        arguments: command line arguments as a list of strings.
 
-    For programmatic usage the :func:`testdoc` function is typically better. It
-    has a better API for that and does not call :func:`sys.exit` like
+    For programmatic usage the [testdoc][robot.testdoc.testdoc] function is typically better. It
+    has a better API for that and does not call [sys.exit][] like
     this function.
 
-    Example::
+    Example:
 
-        from robot.testdoc import testdoc_cli
+    ```python
+    from robot.testdoc import testdoc_cli
 
-        testdoc_cli(['--title', 'Test Plan', 'mytests', 'plan.html'])
+    testdoc_cli(['--title', 'Test Plan', 'mytests', 'plan.html'])
+    ```
     """
     TestDoc().execute_cli(arguments)
 
@@ -327,11 +332,13 @@ def testdoc(*arguments, **options):
     Arguments and options have same semantics, and options have same names,
     as arguments and options to Testdoc.
 
-    Example::
+    Example:
 
-        from robot.testdoc import testdoc
+    ```python
+    from robot.testdoc import testdoc
 
-        testdoc('mytests', 'plan.html', title='Test Plan')
+    testdoc('mytests', 'plan.html', title='Test Plan')
+    ```
     """
     TestDoc().execute(*arguments, **options)
 

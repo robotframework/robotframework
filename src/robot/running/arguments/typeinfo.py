@@ -113,14 +113,14 @@ LITERAL_TYPES = (int, str, bytes, bool, Enum, type(None))
 class TypeInfo(metaclass=SetterAwareType):
     """Represents an argument type.
 
-    Normally created using the :meth:`from_type_hint` classmethod.
-    With unions and parametrized types, :attr:`nested` contains nested types.
+    Normally created using the [from_type_hint][robot.running.arguments.typeinfo.TypeInfo.from_type_hint] classmethod.
+    With unions and parametrized types, [nested][robot.running.arguments.typeinfo.TypeInfo.nested] contains nested types.
 
     Values can be converted according to this type info by using the
-    :meth:`convert` method.
+    [convert][robot.running.arguments.typeinfo.TypeInfo.convert] method.
 
     Part of the public API starting from Robot Framework 7.0. In such usage
-    should be imported via the :mod:`robot.api` package.
+    should be imported via the [robot.api][] package.
     """
 
     is_typed_dict = False
@@ -144,7 +144,7 @@ class TypeInfo(metaclass=SetterAwareType):
     def nested(
         self, nested: "Sequence[TypeInfo] | None"
     ) -> "tuple[TypeInfo, ...] | None":
-        """Nested types as a tuple of ``TypeInfo`` objects.
+        """Nested types as a tuple of `TypeInfo` objects.
 
         Used with parameterized types and unions.
         """
@@ -218,24 +218,24 @@ class TypeInfo(metaclass=SetterAwareType):
 
     @classmethod
     def from_type_hint(cls, hint: Any, sequence_is_union: bool = False) -> "TypeInfo":
-        """Construct a ``TypeInfo`` based on a type hint.
+        """Construct a `TypeInfo` based on a type hint.
 
         The type hint can be in various different formats:
 
-        - an actual type such as ``int``
-        - a parameterized type such as ``list[int]``
-        - a union such as ``int | float``
-        - a string such as ``'int'``, ``'list[int]'`` or ``'int | float'``
-        - a ``TypedDict`` (represented as a :class:`TypedDictInfo`)
-        - if ``sequence_is_union`` is ``True``, a sequence of type hints like
-          ``[int, float]`` or ``('int', 'list[int]')`` creates a union
+        - an actual type such as `int`
+        - a parameterized type such as `list[int]`
+        - a union such as `int | float`
+        - a string such as `'int'`, `'list[int]'` or `'int | float'`
+        - a `TypedDict` (represented as a [TypedDictInfo][robot.running.arguments.typeinfo.TypedDictInfo])
+        - if `sequence_is_union` is `True`, a sequence of type hints like
+          `[int, float]` or `('int', 'list[int]')` creates a union
 
-        In special cases using a more specialized method like :meth:`from_type`
+        In special cases using a more specialized method like [from_type][robot.running.arguments.typeinfo.TypeInfo.from_type]
         may be more appropriate than using this generic method.
 
         Prior to Robot Framework 7.4, sequences always created a union. If you
         need to handle sequences as unions, it is recommended to call
-        :meth:`from_sequence` explicitly.
+        [from_sequence][robot.running.arguments.typeinfo.TypeInfo.from_sequence] explicitly.
         """
         alias = None
         if hint is NOT_SET:
@@ -315,22 +315,22 @@ class TypeInfo(metaclass=SetterAwareType):
 
     @classmethod
     def from_type(cls, hint: type) -> "TypeInfo":
-        """Construct a ``TypeInfo`` based on an actual type.
+        """Construct a `TypeInfo` based on an actual type.
 
-        Use :meth:`from_type_hint` if the type hint can also be something else
+        Use [from_type_hint][robot.running.arguments.typeinfo.TypeInfo.from_type_hint] if the type hint can also be something else
         than a concrete type such as a string or a type expression.
         """
         return cls(type_repr(hint), hint)
 
     @classmethod
     def from_string(cls, hint: str) -> "TypeInfo":
-        """Construct a ``TypeInfo`` based on a string.
+        """Construct a `TypeInfo` based on a string.
 
-        In addition to just types names or their aliases like ``int`` or ``integer``,
-        supports also parameterized types like ``list[int]`` as well as unions like
-        ``int | float``.
+        In addition to just type names or their aliases like `int` or `integer`,
+        supports also parameterized types like `list[int]` as well as unions like
+        `int | float`.
 
-        Use :meth:`from_type_hint` if the type hint can also be something else
+        Use [from_type_hint][robot.running.arguments.typeinfo.TypeInfo.from_type_hint] if the type hint can also be something else
         than a string such as an actual type.
         """
         # Needs to be imported here due to cyclic dependency.
@@ -343,16 +343,16 @@ class TypeInfo(metaclass=SetterAwareType):
 
     @classmethod
     def from_sequence(cls, sequence: Sequence) -> "TypeInfo":
-        """Construct a ``TypeInfo`` based on a sequence of types.
+        """Construct a `TypeInfo` based on a sequence of types.
 
         Types can be actual types, strings, or anything else accepted by
-        :meth:`from_type_hint`. If the sequence contains just one type,
-        a ``TypeInfo`` created based on it is returned. If there are more
-        types, the returned ``TypeInfo`` represents a union. Using an empty
+        [from_type_hint][robot.running.arguments.typeinfo.TypeInfo.from_type_hint]. If the sequence contains just one type,
+        a `TypeInfo` created based on it is returned. If there are more
+        types, the returned `TypeInfo` represents a union. Using an empty
         sequence is an error.
 
-        Use :meth:`from_type_hint` if other types than sequences need to
-        supported.
+        Use [from_type_hint][robot.running.arguments.typeinfo.TypeInfo.from_type_hint] if other types than sequences need to
+        be supported.
         """
         infos = []
         for typ in sequence:
@@ -371,19 +371,22 @@ class TypeInfo(metaclass=SetterAwareType):
         variable: "str | VariableMatch",
         handle_list_and_dict: bool = True,
     ) -> "TypeInfo":
-        """Construct a ``TypeInfo`` based on a variable.
+        """Construct a `TypeInfo` based on a variable.
 
-        Type can be specified using syntax like ``${x: int}``.
+        Type can be specified using syntax like `${x: int}`.
 
-        :param variable: Variable as a string or as an already parsed
-            ``VariableMatch`` object.
-        :param handle_list_and_dict: When ``True``, types in list and dictionary
-            variables get ``list[]`` and ``dict[]`` decoration implicitly.
-            For example, ``@{x: int}``, ``&{x: int}`` and ``&{x: str=int}``
-            yield types ``list[int]``, ``dict[Any, int]`` and ``dict[str, int]``,
-            respectively.
-        :raises: ``DataError`` if variable has an unrecognized type. Variable
-            not having a type is not an error.
+        Args:
+            variable: Variable as a string or as an already parsed
+                `VariableMatch` object.
+            handle_list_and_dict: When `True`, types in list and dictionary
+                variables get `list[]` and `dict[]` decoration implicitly.
+                For example, `@{x: int}`, `&{x: int}` and `&{x: str=int}`
+                yield types `list[int]`, `dict[Any, int]` and `dict[str, int]`,
+                respectively.
+
+        Raises:
+            DataError: if variable has an unrecognized type. Variable
+                not having a type is not an error.
 
         New in Robot Framework 7.3.
         """
@@ -422,22 +425,27 @@ class TypeInfo(metaclass=SetterAwareType):
         kind: str = "Argument",
         allow_unknown: bool = False,
     ) -> object:
-        """Convert ``value`` based on type information this ``TypeInfo`` contains.
+        """Convert `value` based on type information this `TypeInfo` contains.
 
-        :param value: Value to convert.
-        :param name: Name of the argument or other thing to convert.
-            Used only for error reporting.
-        :param custom_converters: Custom argument converters.
-        :param languages: Language configuration. During execution, uses the
-            current language configuration by default.
-        :param kind: Type of the thing to be converted.
-            Used only for error reporting.
-        :param allow_unknown: If ``False``, a ``TypeError`` is raised if there
-            is no converter for this type or to its nested types. If ``True``,
-            conversion returns the original value instead.
-        :raises: ``ValueError`` if conversion fails and ``TypeError`` if there is
-            no converter for this type and unknown converters are not accepted.
-        :return: Converted value.
+        Args:
+            value: Value to convert.
+            name: Name of the argument or other thing to convert.
+                Used only for error reporting.
+            custom_converters: Custom argument converters.
+            languages: Language configuration. During execution, uses the
+                current language configuration by default.
+            kind: Type of the thing to be converted.
+                Used only for error reporting.
+            allow_unknown: If `False`, a `TypeError` is raised if there
+                is no converter for this type or to its nested types. If `True`,
+                conversion returns the original value instead.
+
+        Raises:
+            ValueError: if conversion fails and `TypeError` if there is
+                no converter for this type and unknown converters are not accepted.
+
+        Returns:
+            Converted value.
         """
         converter = self.get_converter(custom_converters, languages, allow_unknown)
         return converter.convert(value, name, kind)
@@ -448,20 +456,25 @@ class TypeInfo(metaclass=SetterAwareType):
         languages: "LanguagesLike" = None,
         allow_unknown: bool = False,
     ) -> TypeConverter:
-        """Get argument converter for this ``TypeInfo``.
+        """Get argument converter for this `TypeInfo`.
 
-        :param custom_converters: Custom argument converters.
-        :param languages: Language configuration. During execution, uses the
-            current language configuration by default.
-        :param allow_unknown: If ``False``, a ``TypeError`` is raised if there
-            is no converter for this type or to its nested types. If ``True``,
-            a special ``UnknownConverter`` is returned instead.
-        :raises: ``TypeError`` if there is no converter and unknown converters
-            are not accepted.
-        :return: ``TypeConverter``.
+        Args:
+            custom_converters: Custom argument converters.
+            languages: Language configuration. During execution, uses the
+                current language configuration by default.
+            allow_unknown: If `False`, a `TypeError` is raised if there
+                is no converter for this type or to its nested types. If `True`,
+                a special `UnknownConverter` is returned instead.
 
-        The :meth:`convert` method handles the common conversion case, but this
-        method can be used if the converter is needed multiple times or its
+        Raises:
+            TypeError: if there is no converter and unknown converters
+                are not accepted.
+
+        Returns:
+            `TypeConverter`.
+
+        The [convert][robot.running.arguments.typeinfo.TypeInfo.convert] method handles the common conversion case, but this
+        method can be used if the converter is needed multiple times or it's
         needed also for other purposes than conversion.
 
         New in Robot Framework 7.2.
@@ -493,7 +506,7 @@ class TypeInfo(metaclass=SetterAwareType):
 
 
 class TypedDictInfo(TypeInfo):
-    """Represents ``TypedDict`` used as an argument."""
+    """Represents `TypedDict` used as an argument."""
 
     is_typed_dict = True
     __slots__ = ("annotations", "required")

@@ -62,12 +62,14 @@ class RecommendationFinder:
     def format(self, message: str, recommendations: "Sequence[str]") -> str:
         """Add recommendations to the given message.
 
-        The recommendation string looks like::
+        The recommendation string looks like:
 
-            <message> Did you mean:
-                <recommendations[0]>
-                <recommendations[1]>
-                <recommendations[2]>
+        ```text
+        <message> Did you mean:
+            <recommendations[0]>
+            <recommendations[1]>
+            <recommendations[2]>
+        ```
         """
         if recommendations:
             message += " Did you mean:"

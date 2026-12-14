@@ -41,8 +41,8 @@ TC = TypeVar("TC", bound=TestCase, covariant=True)
 class TestSuite(ModelObject, Generic[KW, TC]):
     """Base model for single suite.
 
-    Extended by :class:`robot.running.model.TestSuite` and
-    :class:`robot.result.model.TestSuite`.
+    Extended by [robot.running.model.TestSuite][] and
+    [robot.result.model.TestSuite][].
     """
 
     type = "SUITE"
@@ -82,35 +82,35 @@ class TestSuite(ModelObject, Generic[KW, TC]):
         source: "Path | str | None",
         extension: Sequence[str] = (),
     ) -> str:
-        """Create suite name based on the given ``source``.
+        """Create suite name based on the given `source`.
 
         This method is used by Robot Framework itself when it builds suites.
         External parsers and other tools that want to produce suites with
         names matching names created by Robot Framework can use this method as
-        well. This method is also used if :attr:`name` is not set and someone
+        well. This method is also used if [name][robot.model.testsuite.TestSuite.name] is not set and someone
         accesses it.
 
         The algorithm is as follows:
 
-        - If the source is ``None`` or empty, return an empty string.
+        - If the source is `None` or empty, return an empty string.
         - Get the base name of the source. Read more below.
-        - Remove possible prefix separated with ``__``.
+        - Remove possible prefix separated with `__`.
         - Convert underscores to spaces.
         - If the name is all lower case, title case it.
 
-        The base name of files is got by calling `Path.stem`__ that drops
+        The base name of files is got by calling [`Path.stem`](https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.stem) that drops
         the file extension. It typically works fine, but gives wrong result
-        if the extension has multiple parts like in ``tests.robot.zip``.
+        if the extension has multiple parts like in `tests.robot.zip`.
         That problem can be avoided by giving valid file extension or extensions
-        as the optional ``extension`` argument.
+        as the optional `extension` argument.
 
-        Examples::
+        Examples:
 
-            TestSuite.name_from_source(source)
-            TestSuite.name_from_source(source, extension='.robot.zip')
-            TestSuite.name_from_source(source, ('.robot', '.robot.zip'))
-
-        __ https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.stem
+        ```python
+        TestSuite.name_from_source(source)
+        TestSuite.name_from_source(source, extension='.robot.zip')
+        TestSuite.name_from_source(source, ('.robot', '.robot.zip'))
+        ```
         """
         if not source:
             return ""
@@ -148,7 +148,7 @@ class TestSuite(ModelObject, Generic[KW, TC]):
 
         If name is not set, it is constructed from source. If source is not set,
         name is constructed from child suite names by concatenating them with
-        `` & ``. If there are no child suites, name is an empty string.
+        ` & `. If there are no child suites, name is an empty string.
         """
         return (
             self._name
@@ -171,28 +171,29 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     ):
         """Adjust suite source and child suite sources, recursively.
 
-        :param relative_to: Make suite source relative to the given path. Calls
-            `pathlib.Path.relative_to()`__ internally. Raises ``ValueError``
-            if creating a relative path is not possible.
-        :param root: Make given path a new root directory for the source. Raises
-            ``ValueError`` if suite source is absolute.
+        Args:
+            relative_to: Make suite source relative to the given path. Calls
+                [`pathlib.Path.relative_to()`](https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.relative_to) internally. Raises `ValueError`
+                if creating a relative path is not possible.
+            root: Make given path a new root directory for the source. Raises
+                `ValueError` if suite source is absolute.
 
-        Adjusting the source is especially useful when moving data around as JSON::
+        Adjusting the source is especially useful when moving data around as JSON:
 
-            from robot.api import TestSuite
+        ```python
+        from robot.api import TestSuite
 
-            # Create a suite, adjust source and convert to JSON.
-            suite = TestSuite.from_file_system('/path/to/data')
-            suite.adjust_source(relative_to='/path/to')
-            suite.to_json('data.rbt')
+        # Create a suite, adjust source and convert to JSON.
+        suite = TestSuite.from_file_system('/path/to/data')
+        suite.adjust_source(relative_to='/path/to')
+        suite.to_json('data.rbt')
 
-            # Recreate suite elsewhere and adjust source accordingly.
-            suite = TestSuite.from_json('data.rbt')
-            suite.adjust_source(root='/new/path/to')
+        # Recreate suite elsewhere and adjust source accordingly.
+        suite = TestSuite.from_json('data.rbt')
+        suite.adjust_source(root='/new/path/to')
+        ```
 
         New in Robot Framework 6.1.
-
-        __ https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.relative_to
         """
         if not self.source:
             raise ValueError("Suite has no source.")
@@ -211,7 +212,7 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     def full_name(self) -> str:
         """Suite name prefixed with the full name of the possible parent suite.
 
-        Just :attr:`name` of the suite if it has no :attr:`parent`.
+        Just [name][robot.model.testsuite.TestSuite.name] of the suite if it has no [parent][robot.model.testsuite.TestSuite.parent].
         """
         if not self.parent:
             return self.name
@@ -219,19 +220,19 @@ class TestSuite(ModelObject, Generic[KW, TC]):
 
     @property
     def longname(self) -> str:
-        """Deprecated since Robot Framework 7.0. Use :attr:`full_name` instead."""
+        """Deprecated since Robot Framework 7.0. Use [full_name][robot.model.testsuite.TestSuite.full_name] instead."""
         return self.full_name
 
     @setter
     def metadata(self, metadata: "Mapping[str, str] | None") -> Metadata:
-        """Free suite metadata as a :class:`~.metadata.Metadata` object."""
+        """Free suite metadata as a [Metadata][robot.model.metadata.Metadata] object."""
         return Metadata(metadata)
 
     def validate_execution_mode(self) -> "bool | None":
         """Validate that suite execution mode is set consistently.
 
-        Raise an exception if the execution mode is not set (i.e. the :attr:`rpa`
-        attribute is ``None``) and child suites have conflicting execution modes.
+        Raise an exception if the execution mode is not set (i.e. the [rpa][robot.model.testsuite.TestSuite.rpa]
+        attribute is `None`) and child suites have conflicting execution modes.
 
         The execution mode is returned. New in RF 6.1.1.
         """
@@ -268,27 +269,33 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     def setup(self) -> KW:
         """Suite setup.
 
-        This attribute is a ``Keyword`` object also when a suite has no setup
-        but in that case its truth value is ``False``. The preferred way to
-        check does a suite have a setup is using :attr:`has_setup`.
+        This attribute is a `Keyword` object also when a suite has no setup
+        but in that case its truth value is `False`. The preferred way to
+        check does a suite have a setup is using [has_setup][robot.model.testsuite.TestSuite.has_setup].
 
-        Setup can be modified by setting attributes directly::
+        Setup can be modified by setting attributes directly:
 
-            suite.setup.name = 'Example'
-            suite.setup.args = ('First', 'Second')
+        ```python
+        suite.setup.name = 'Example'
+        suite.setup.args = ('First', 'Second')
+        ```
 
-        Alternatively the :meth:`config` method can be used to set multiple
-        attributes in one call::
+        Alternatively the [config][robot.model.modelobject.ModelObject.config] method can be used to set multiple
+        attributes in one call:
 
-            suite.setup.config(name='Example', args=('First', 'Second'))
+        ```python
+        suite.setup.config(name='Example', args=('First', 'Second'))
+        ```
 
-        The easiest way to reset the whole setup is setting it to ``None``.
-        It will automatically recreate the underlying ``Keyword`` object::
+        The easiest way to reset the whole setup is setting it to `None`.
+        It will automatically recreate the underlying `Keyword` object:
 
-            suite.setup = None
+        ```python
+        suite.setup = None
+        ```
 
         New in Robot Framework 4.0. Earlier setup was accessed like
-        ``suite.keywords.setup``.
+        `suite.keywords.setup`.
         """
         if self._setup is None:
             self._setup = create_fixture(
@@ -312,8 +319,8 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     def has_setup(self) -> bool:
         """Check does a suite have a setup without creating a setup object.
 
-        A difference between using ``if suite.has_setup:`` and ``if suite.setup:``
-        is that accessing the :attr:`setup` attribute creates a :class:`Keyword`
+        A difference between using `if suite.has_setup:` and `if suite.setup:`
+        is that accessing the [setup][robot.model.testsuite.TestSuite.setup] attribute creates a [Keyword][robot.model.keyword.Keyword]
         object representing the setup even when the suite actually does not have
         one. This typically does not matter, but with bigger suite structures
         it can have some effect on memory usage.
@@ -326,7 +333,7 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     def teardown(self) -> KW:
         """Suite teardown.
 
-        See :attr:`setup` for more information.
+        See [setup][robot.model.testsuite.TestSuite.setup] for more information.
         """
         if self._teardown is None:
             self._teardown = create_fixture(
@@ -350,7 +357,7 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     def has_teardown(self) -> bool:
         """Check does a suite have a teardown without creating a teardown object.
 
-        See :attr:`has_setup` for more information.
+        See [has_setup][robot.model.testsuite.TestSuite.has_setup] for more information.
 
         New in Robot Framework 5.0.
         """
@@ -360,13 +367,13 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     def id(self) -> str:
         """An automatically generated unique id.
 
-        The root suite has id ``s1``, its child suites have ids ``s1-s1``,
-        ``s1-s2``, ..., their child suites get ids ``s1-s1-s1``, ``s1-s1-s2``,
-        ..., ``s1-s2-s1``, ..., and so on.
+        The root suite has id `s1`, its child suites have ids `s1-s1`,
+        `s1-s2`, ..., their child suites get ids `s1-s1-s1`, `s1-s1-s2`,
+        ..., `s1-s2-s1`, ..., and so on.
 
-        The first test in a suite has an id like ``s1-t1``, the second has an
-        id ``s1-t2``, and so on. Similarly, keywords in suites (setup/teardown)
-        and in tests get ids like ``s1-k1``, ``s1-t1-k1``, and ``s1-s4-t2-k5``.
+        The first test in a suite has an id like `s1-t1`, the second has an
+        id `s1-t2`, and so on. Similarly, keywords in suites (setup/teardown)
+        and in tests get ids like `s1-k1`, `s1-t1-k1`, and `s1-s4-t2-k5`.
         """
         if not self.parent:
             return "s1"
@@ -404,12 +411,13 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     ):
         """Add and/or remove specified tags to the tests in this suite.
 
-        :param add: Tags to add as a list or, if adding only one,
-            as a single string.
-        :param remove: Tags to remove as a list or as a single string.
-            Can be given as patterns where ``*`` and ``?`` work as wildcards.
-        :param persist: Add/remove specified tags also to new tests added
-            to this suite in the future.
+        Args:
+            add: Tags to add as a list or, if adding only one,
+                as a single string.
+            remove: Tags to remove as a list or as a single string.
+                Can be given as patterns where `*` and `?` work as wildcards.
+            persist: Add/remove specified tags also to new tests added
+                to this suite in the future.
         """
         setter = TagSetter(add, remove)
         self.visit(setter)
@@ -425,18 +433,20 @@ class TestSuite(ModelObject, Generic[KW, TC]):
     ):
         """Select test cases and remove others from this suite.
 
-        Parameters have the same semantics as ``--suite``, ``--test``,
-        ``--include``, and ``--exclude`` command line options. All of them
+        Parameters have the same semantics as `--suite`, `--test`,
+        `--include`, and `--exclude` command line options. All of them
         can be given as a list of strings, or when selecting only one, as
         a single string.
 
         Child suites that contain no tests after filtering are automatically
         removed.
 
-        Example::
+        Example:
 
-            suite.filter(included_tests=['Test 1', '* Example'],
-                         included_tags='priority-1')
+        ```python
+        suite.filter(included_tests=['Test 1', '* Example'],
+                     included_tags='priority-1')
+        ```
         """
         self.visit(
             Filter(included_suites, included_tests, included_tags, excluded_tags)
@@ -447,11 +457,12 @@ class TestSuite(ModelObject, Generic[KW, TC]):
 
         Can only be used with the root test suite.
 
-        :param options: Passed to
-            :class:`~robot.model.configurer.SuiteConfigurer` that will then
-            set suite attributes, call :meth:`filter`, etc. as needed.
+        Args:
+            options: Passed to
+                [SuiteConfigurer][robot.model.configurer.SuiteConfigurer] that will then
+                set suite attributes, call [filter][robot.model.testsuite.TestSuite.filter], etc. as needed.
 
-        Not to be confused with :meth:`config` method that suites, tests,
+        Not to be confused with [config][robot.model.modelobject.ModelObject.config] method that suites, tests,
         and keywords have to make it possible to set multiple attributes in
         one call.
         """
@@ -467,7 +478,7 @@ class TestSuite(ModelObject, Generic[KW, TC]):
         self.visit(EmptySuiteRemover(preserve_direct_children))
 
     def visit(self, visitor: SuiteVisitor):
-        """:mod:`Visitor interface <robot.model.visitor>` entry-point."""
+        """[Visitor interface][robot.model.visitor] entry-point."""
         visitor.visit_suite(self)
 
     def to_dict(self) -> "dict[str, Any]":

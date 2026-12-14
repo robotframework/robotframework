@@ -16,22 +16,19 @@
 """Module implementing result related model objects.
 
 During test execution these objects are created internally by various runners.
-At that time they can be inspected and modified by listeners__.
+At that time they can be inspected and modified by [listeners](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#listener-interface).
 
 When results are parsed from XML output files after execution to be able to
 create logs and reports, these objects are created by the
-:func:`~.resultbuilder.ExecutionResult` factory method.
-At that point they can be inspected and modified by `pre-Rebot modifiers`__.
+[ExecutionResult][robot.result.resultbuilder.ExecutionResult] factory method.
+At that point they can be inspected and modified by [pre-Rebot modifiers](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#programmatic-modification-of-results).
 
-The :func:`~.resultbuilder.ExecutionResult` factory method can also be used
+The [ExecutionResult][robot.result.resultbuilder.ExecutionResult] factory method can also be used
 by custom scripts and tools. In such usage it is often easiest to inspect and
-modify these objects using the :mod:`visitor interface <robot.model.visitor>`.
+modify these objects using the [visitor interface][robot.model.visitor].
 
 If classes defined here are needed, for example, as type hints, they can
-be imported via the :mod:`robot.running` module.
-
-__ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#listener-interface
-__ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#programmatic-modification-of-results
+be imported via the [robot.running][] module.
 """
 
 from datetime import datetime, timedelta
@@ -104,12 +101,12 @@ class StatusMixin:
 
     @property
     def start_time(self) -> "datetime | None":
-        """Execution start time as a ``datetime`` or as a ``None`` if not set.
+        """Execution start time as a `datetime` or as a `None` if not set.
 
-        If start time is not set, it is calculated based :attr:`end_time`
-        and :attr:`elapsed_time` if possible.
+        If start time is not set, it is calculated based on [end_time][robot.result.model.StatusMixin.end_time]
+        and [elapsed_time][robot.result.model.StatusMixin.elapsed_time] if possible.
 
-        Can be set either directly as a ``datetime`` or as a string in ISO 8601
+        Can be set either directly as a `datetime` or as a string in ISO 8601
         format.
 
         New in Robot Framework 6.1. Heavily enhanced in Robot Framework 7.0.
@@ -128,12 +125,12 @@ class StatusMixin:
 
     @property
     def end_time(self) -> "datetime | None":
-        """Execution end time as a ``datetime`` or as a ``None`` if not set.
+        """Execution end time as a `datetime` or as a `None` if not set.
 
-        If end time is not set, it is calculated based :attr:`start_time`
-        and :attr:`elapsed_time` if possible.
+        If end time is not set, it is calculated based on [start_time][robot.result.model.StatusMixin.start_time]
+        and [elapsed_time][robot.result.model.StatusMixin.elapsed_time] if possible.
 
-        Can be set either directly as a ``datetime`` or as a string in ISO 8601
+        Can be set either directly as a `datetime` or as a string in ISO 8601
         format.
 
         New in Robot Framework 6.1. Heavily enhanced in Robot Framework 7.0.
@@ -152,13 +149,13 @@ class StatusMixin:
 
     @property
     def elapsed_time(self) -> timedelta:
-        """Total execution time as a ``timedelta``.
+        """Total execution time as a `timedelta`.
 
-        If not set, calculated based on :attr:`start_time` and :attr:`end_time`
+        If not set, calculated based on [start_time][robot.result.model.StatusMixin.start_time] and [end_time][robot.result.model.StatusMixin.end_time]
         if possible. If that fails, calculated based on the elapsed time of
         child items.
 
-        Can be set either directly as a ``timedelta`` or as an integer or a float
+        Can be set either directly as a `timedelta` or as an integer or a float
         representing seconds.
 
         New in Robot Framework 6.1. Heavily enhanced in Robot Framework 7.0.
@@ -188,12 +185,12 @@ class StatusMixin:
 
     @property
     def starttime(self) -> "str | None":
-        """Execution start time as a string or as a ``None`` if not set.
+        """Execution start time as a string or as a `None` if not set.
 
-        The string format is ``%Y%m%d %H:%M:%S.%f``.
+        The string format is `%Y%m%d %H:%M:%S.%f`.
 
         Considered deprecated starting from Robot Framework 7.0.
-        :attr:`start_time` should be used instead.
+        [start_time][robot.result.model.StatusMixin.start_time] should be used instead.
         """
         return self._datetime_to_timestr(self.start_time)
 
@@ -203,12 +200,12 @@ class StatusMixin:
 
     @property
     def endtime(self) -> "str | None":
-        """Execution end time as a string or as a ``None`` if not set.
+        """Execution end time as a string or as a `None` if not set.
 
-        The string format is ``%Y%m%d %H:%M:%S.%f``.
+        The string format is `%Y%m%d %H:%M:%S.%f`.
 
         Considered deprecated starting from Robot Framework 7.0.
-        :attr:`end_time` should be used instead.
+        [end_time][robot.result.model.StatusMixin.end_time] should be used instead.
         """
         return self._datetime_to_timestr(self.end_time)
 
@@ -221,7 +218,7 @@ class StatusMixin:
         """Total execution time in milliseconds.
 
         Considered deprecated starting from Robot Framework 7.0.
-        :attr:`elapsed_time` should be used instead.
+        [elapsed_time][robot.result.model.StatusMixin.elapsed_time] should be used instead.
         """
         return round(self.elapsed_time.total_seconds() * 1000)
 
@@ -246,7 +243,7 @@ class StatusMixin:
 
     @property
     def passed(self) -> bool:
-        """``True`` when :attr:`status` is 'PASS', ``False`` otherwise."""
+        """`True` when [status][robot.result.model.StatusMixin.status] is 'PASS', `False` otherwise."""
         return self.status == self.PASS
 
     @passed.setter
@@ -255,7 +252,7 @@ class StatusMixin:
 
     @property
     def failed(self) -> bool:
-        """``True`` when :attr:`status` is 'FAIL', ``False`` otherwise."""
+        """`True` when [status][robot.result.model.StatusMixin.status] is 'FAIL', `False` otherwise."""
         return self.status == self.FAIL
 
     @failed.setter
@@ -264,9 +261,9 @@ class StatusMixin:
 
     @property
     def skipped(self) -> bool:
-        """``True`` when :attr:`status` is 'SKIP', ``False`` otherwise.
+        """`True` when [status][robot.result.model.StatusMixin.status] is 'SKIP', `False` otherwise.
 
-        Setting to ``False`` value is ambiguous and raises an exception.
+        Setting to `False` value is ambiguous and raises an exception.
         """
         return self.status == self.SKIP
 
@@ -278,9 +275,9 @@ class StatusMixin:
 
     @property
     def not_run(self) -> bool:
-        """``True`` when :attr:`status` is 'NOT RUN', ``False`` otherwise.
+        """`True` when [status][robot.result.model.StatusMixin.status] is 'NOT RUN', `False` otherwise.
 
-        Setting to ``False`` value is ambiguous and raises an exception.
+        Setting to `False` value is ambiguous and raises an exception.
         """
         return self.status == self.NOT_RUN
 
@@ -852,22 +849,22 @@ class Keyword(model.Keyword, StatusMixin):
         """Keyword's messages.
 
         Starting from Robot Framework 4.0 this is a list generated from messages
-        in :attr:`body`.
+        in [body][robot.result.model.Keyword.body].
         """
         return self.body.filter(messages=True)  # type: ignore
 
     @property
     def full_name(self) -> "str | None":
-        """Keyword name in format ``owner.name``.
+        """Keyword name in format `owner.name`.
 
-        Just ``name`` if :attr:`owner` is not set. In practice this is the
+        Just `name` if [owner][robot.result.model.Keyword.owner] is not set. In practice this is the
         case only with user keywords in the suite file.
 
-        Cannot be set directly. Set :attr:`name` and :attr:`owner` separately
+        Cannot be set directly. Set `name` and [owner][robot.result.model.Keyword.owner] separately
         instead.
 
-        Notice that prior to Robot Framework 7.0, the ``name`` attribute contained
-        the full name and keyword and owner names were in ``kwname`` and ``libname``,
+        Notice that prior to Robot Framework 7.0, the `name` attribute contained
+        the full name and keyword and owner names were in `kwname` and `libname`,
         respectively.
         """
         return f"{self.owner}.{self.name}" if self.owner else self.name
@@ -875,7 +872,7 @@ class Keyword(model.Keyword, StatusMixin):
     # TODO: Deprecate 'kwname', 'libname' and 'sourcename' loudly in RF 8.
     @property
     def kwname(self) -> "str | None":
-        """Deprecated since Robot Framework 7.0. Use :attr:`name` instead."""
+        """Deprecated since Robot Framework 7.0. Use `name` instead."""
         return self.name
 
     @kwname.setter
@@ -884,7 +881,7 @@ class Keyword(model.Keyword, StatusMixin):
 
     @property
     def libname(self) -> "str | None":
-        """Deprecated since Robot Framework 7.0. Use :attr:`owner` instead."""
+        """Deprecated since Robot Framework 7.0. Use [owner][robot.result.model.Keyword.owner] instead."""
         return self.owner
 
     @libname.setter
@@ -893,7 +890,7 @@ class Keyword(model.Keyword, StatusMixin):
 
     @property
     def sourcename(self) -> str:
-        """Deprecated since Robot Framework 7.0. Use :attr:`source_name` instead."""
+        """Deprecated since Robot Framework 7.0. Use [source_name][robot.result.model.Keyword.source_name] instead."""
         return self.source_name
 
     @sourcename.setter
@@ -904,7 +901,7 @@ class Keyword(model.Keyword, StatusMixin):
     def setup(self) -> "Keyword":
         """Keyword setup.
 
-        See :attr:`teardown` for more information. New in Robot Framework 7.0.
+        See [teardown][robot.result.model.Keyword.teardown] for more information. New in Robot Framework 7.0.
         """
         if self._setup is None:
             self.setup = None
@@ -918,7 +915,7 @@ class Keyword(model.Keyword, StatusMixin):
     def has_setup(self) -> bool:
         """Check does a keyword have a setup without creating a setup object.
 
-        See :attr:`has_teardown` for more information. New in Robot Framework 7.0.
+        See [has_teardown][robot.result.model.Keyword.has_teardown] for more information. New in Robot Framework 7.0.
         """
         return bool(self._setup)
 
@@ -926,29 +923,35 @@ class Keyword(model.Keyword, StatusMixin):
     def teardown(self) -> "Keyword":
         """Keyword teardown.
 
-        Teardown can be modified by setting attributes directly::
+        Teardown can be modified by setting attributes directly:
 
-            keyword.teardown.name = 'Example'
-            keyword.teardown.args = ('First', 'Second')
+        ```python
+        keyword.teardown.name = 'Example'
+        keyword.teardown.args = ('First', 'Second')
+        ```
 
-        Alternatively the :meth:`config` method can be used to set multiple
-        attributes in one call::
+        Alternatively the [config][robot.model.modelobject.ModelObject.config] method can be used to set multiple
+        attributes in one call:
 
-            keyword.teardown.config(name='Example', args=('First', 'Second'))
+        ```python
+        keyword.teardown.config(name='Example', args=('First', 'Second'))
+        ```
 
-        The easiest way to reset the whole teardown is setting it to ``None``.
-        It will automatically recreate the underlying ``Keyword`` object::
+        The easiest way to reset the whole teardown is setting it to `None`.
+        It will automatically recreate the underlying `Keyword` object:
 
-            keyword.teardown = None
+        ```python
+        keyword.teardown = None
+        ```
 
-        This attribute is a ``Keyword`` object also when a keyword has no teardown
-        but in that case its truth value is ``False``. If there is a need to just
-        check does a keyword have a teardown, using the :attr:`has_teardown`
-        attribute avoids creating the ``Keyword`` object and is thus more memory
+        This attribute is a `Keyword` object also when a keyword has no teardown
+        but in that case its truth value is `False`. If there is a need to just
+        check does a keyword have a teardown, using the [has_teardown][robot.result.model.Keyword.has_teardown]
+        attribute avoids creating the `Keyword` object and is thus more memory
         efficient.
 
         New in Robot Framework 4.0. Earlier teardown was accessed like
-        ``keyword.keywords.teardown``. :attr:`has_teardown` is new in Robot
+        `keyword.keywords.teardown`. [has_teardown][robot.result.model.Keyword.has_teardown] is new in Robot
         Framework 4.1.2.
         """
         if self._teardown is None:
@@ -963,8 +966,8 @@ class Keyword(model.Keyword, StatusMixin):
     def has_teardown(self) -> bool:
         """Check does a keyword have a teardown without creating a teardown object.
 
-        A difference between using ``if kw.has_teardown:`` and ``if kw.teardown:``
-        is that accessing the :attr:`teardown` attribute creates a :class:`Keyword`
+        A difference between using `if kw.has_teardown:` and `if kw.teardown:`
+        is that accessing the [teardown][robot.result.model.Keyword.teardown] attribute creates a [Keyword][robot.result.model.Keyword]
         object representing a teardown even when the keyword actually does not
         have one. This typically does not matter, but with bigger suite structures
         having lots of keywords it can have a considerable effect on memory usage.
@@ -1091,17 +1094,17 @@ class TestSuite(model.TestSuite[Keyword, TestCase], StatusMixin):
 
     @property
     def passed(self) -> bool:
-        """``True`` if no test has failed but some have passed, ``False`` otherwise."""
+        """`True` if no test has failed but some have passed, `False` otherwise."""
         return self.status == self.PASS
 
     @property
     def failed(self) -> bool:
-        """``True`` if any test has failed, ``False`` otherwise."""
+        """`True` if any test has failed, `False` otherwise."""
         return self.status == self.FAIL
 
     @property
     def skipped(self) -> bool:
-        """``True`` if there are no passed or failed tests, ``False`` otherwise."""
+        """`True` if there are no passed or failed tests, `False` otherwise."""
         return self.status == self.SKIP
 
     @property
@@ -1129,25 +1132,27 @@ class TestSuite(model.TestSuite[Keyword, TestCase], StatusMixin):
         """Suite statistics.
 
         Recreated every time this property is accessed, so saving the results
-        to a variable and inspecting it is often a good idea::
+        to a variable and inspecting it is often a good idea:
 
-            stats = suite.statistics
-            print(stats.failed)
-            print(stats.total)
-            print(stats.message)
+        ```python
+        stats = suite.statistics
+        print(stats.failed)
+        print(stats.total)
+        print(stats.message)
+        ```
         """
         return TotalStatisticsBuilder(self, bool(self.rpa)).stats
 
     @property
     def full_message(self) -> str:
-        """Combination of :attr:`message` and :attr:`stat_message`."""
+        """Combination of [message][robot.result.model.TestSuite.message] and [stat_message][robot.result.model.TestSuite.stat_message]."""
         if not self.message:
             return self.stat_message
         return f"{self.message}\n\n{self.stat_message}"
 
     @property
     def stat_message(self) -> str:
-        """String representation of the :attr:`statistics`."""
+        """String representation of the [statistics][robot.result.model.TestSuite.statistics]."""
         return self.statistics.message
 
     @setter
@@ -1159,16 +1164,17 @@ class TestSuite(model.TestSuite[Keyword, TestCase], StatusMixin):
     def remove_keywords(self, how: str):
         """Remove keywords based on the given condition.
 
-        :param how: Which approach to use when removing keywords. Either
-            ``ALL``, ``PASSED``, ``FOR``, ``WUKS``, or ``NAME:<pattern>``.
+        Args:
+            how: Which approach to use when removing keywords. Either
+                `ALL`, `PASSED`, `FOR`, `WUKS`, or `NAME:<pattern>`.
 
         For more information about the possible values see the documentation
-        of the ``--removekeywords`` command line option.
+        of the `--removekeywords` command line option.
         """
         self.visit(KeywordRemover.from_config(how))
 
     def filter_messages(self, log_level: str = "TRACE"):
-        """Remove log messages below the specified ``log_level``."""
+        """Remove log messages below the specified `log_level`."""
         self.visit(MessageFilter(log_level))
 
     def configure(self, **options):
@@ -1176,16 +1182,19 @@ class TestSuite(model.TestSuite[Keyword, TestCase], StatusMixin):
 
         Can only be used with the root test suite.
 
-        :param options: Passed to
-            :class:`~robot.result.configurer.SuiteConfigurer` that will then
-            set suite attributes, call :meth:`filter`, etc. as needed.
+        Args:
+            options: Passed to
+                [SuiteConfigurer][robot.result.configurer.SuiteConfigurer] that will then
+                set suite attributes, call [filter][robot.model.testsuite.TestSuite.filter], etc. as needed.
 
-        Example::
+        Example:
 
-            suite.configure(remove_keywords='PASSED',
-                            doc='Smoke test results.')
+        ```python
+        suite.configure(remove_keywords='PASSED',
+                        doc='Smoke test results.')
+        ```
 
-        Not to be confused with :meth:`config` method that suites, tests,
+        Not to be confused with [config][robot.model.modelobject.ModelObject.config] method that suites, tests,
         and keywords have to make it possible to set multiple attributes in
         one call.
         """
@@ -1211,8 +1220,8 @@ class TestSuite(model.TestSuite[Keyword, TestCase], StatusMixin):
     def from_dict(cls, data: DataDict) -> "TestSuite":
         """Create suite based on result data in a dictionary.
 
-        ``data`` can either contain only the suite data got, for example, from
-        the :meth:`to_dict` method, or it can contain full result data with
+        `data` can either contain only the suite data got, for example, from
+        the [to_dict][robot.result.model.TestSuite.to_dict] method, or it can contain full result data with
         execution errors and other such information in addition to the suite data.
         In the latter case only the suite data is used, though.
 
@@ -1237,17 +1246,17 @@ class TestSuite(model.TestSuite[Keyword, TestCase], StatusMixin):
     def from_json(cls, source: "str | bytes | TextIO | Path") -> "TestSuite":
         """Create suite based on results in JSON.
 
-        The data is given as the ``source`` parameter. It can be:
+        The data is given as the `source` parameter. It can be:
 
         - a string containing the data directly,
         - an open file object where to read the data from, or
-        - a path (``pathlib.Path`` or string) to a UTF-8 encoded file to read.
+        - a path (`pathlib.Path` or string) to a UTF-8 encoded file to read.
 
-        Supports JSON produced by :meth:`to_json` that contains only the suite
+        Supports JSON produced by [to_json][robot.result.model.TestSuite.to_json] that contains only the suite
         information, as well as full result JSON that contains also execution
         errors and other information. In the latter case errors and all other
         information is silently ignored, though. If that is a problem,
-        :class:`~robot.result.resultbuilder.ExecutionResult` should be used
+        [ExecutionResult][robot.result.resultbuilder.ExecutionResult] should be used
         instead.
 
         Support for full result JSON is new in Robot Framework 7.2.
@@ -1264,18 +1273,18 @@ class TestSuite(model.TestSuite[Keyword, TestCase], StatusMixin):
         """Serialize suite into XML.
 
         The format is the same that is used with normal output.xml files, but
-        the ``<robot>`` root node is omitted and the result contains only
-        the ``<suite>`` structure.
+        the `<robot>` root node is omitted and the result contains only
+        the `<suite>` structure.
 
-        The ``file`` parameter controls what to do with the resulting XML data.
+        The `file` parameter controls what to do with the resulting XML data.
         It can be:
 
-        - ``None`` (default) to return the data as a string,
+        - `None` (default) to return the data as a string,
         - an open file object where to write the data to, or
-        - a path (``pathlib.Path`` or string) to a file where to write
+        - a path (`pathlib.Path` or string) to a file where to write
           the data using UTF-8 encoding.
 
-        A serialized suite can be recreated by using the :meth:`from_xml` method.
+        A serialized suite can be recreated by using the [from_xml][robot.result.model.TestSuite.from_xml] method.
 
         New in Robot Framework 7.0.
         """
@@ -1302,17 +1311,17 @@ class TestSuite(model.TestSuite[Keyword, TestCase], StatusMixin):
     def from_xml(cls, source: "str | TextIO | Path") -> "TestSuite":
         """Create suite based on results in XML.
 
-        The data is given as the ``source`` parameter. It can be:
+        The data is given as the `source` parameter. It can be:
 
         - a string containing the data directly,
         - an open file object where to read the data from, or
-        - a path (``pathlib.Path`` or string) to a UTF-8 encoded file to read.
+        - a path (`pathlib.Path` or string) to a UTF-8 encoded file to read.
 
         Supports both normal output.xml files and files containing only the
-        ``<suite>`` structure created, for example, with the :meth:`to_xml`
+        `<suite>` structure created, for example, with the [to_xml][robot.result.model.TestSuite.to_xml]
         method. When using normal output.xml files, possible execution errors
-        listed in ``<errors>`` are silently ignored. If that is a problem,
-        :class:`~robot.result.resultbuilder.ExecutionResult` should be used
+        listed in `<errors>` are silently ignored. If that is a problem,
+        [ExecutionResult][robot.result.resultbuilder.ExecutionResult] should be used
         instead.
 
         New in Robot Framework 7.0.

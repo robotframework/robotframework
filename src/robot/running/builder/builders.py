@@ -37,26 +37,26 @@ from .settings import TestDefaults
 
 
 class TestSuiteBuilder:
-    """Builder to construct ``TestSuite`` objects based on data on the disk.
+    """Builder to construct `TestSuite` objects based on data on the disk.
 
-    The :meth:`build` method constructs executable
-    :class:`~robot.running.model.TestSuite` objects based on test data files
+    The [build][robot.running.builder.builders.TestSuiteBuilder.build] method constructs executable
+    [TestSuite][robot.running.model.TestSuite] objects based on test data files
     or directories. There are two main use cases for this API:
 
     - Execute the created suite by using its
-      :meth:`~robot.running.model.TestSuite.run` method. The suite can be
+      [run][robot.running.model.TestSuite.run] method. The suite can be
       modified before execution if needed.
 
     - Inspect the suite to see, for example, what tests it has or what tags
       tests have. This can be more convenient than using the lower level
-      :mod:`~robot.parsing` APIs.
+      [parsing][robot.parsing] APIs.
 
     Both modifying the suite and inspecting what data it contains are easiest
-    done by using the :mod:`~robot.model.visitor` interface.
+    done by using the [visitor][robot.model.visitor] interface.
 
     This class is part of the public API and should be imported via the
-    :mod:`robot.api` package. An alternative is using the
-    :meth:`TestSuite.from_file_system <robot.running.model.TestSuite.from_file_system>`
+    [robot.api][] package. An alternative is using the
+    [TestSuite.from_file_system][robot.running.model.TestSuite.from_file_system]
     classmethod that uses this class internally.
     """
 
@@ -78,39 +78,31 @@ class TestSuiteBuilder:
         process_curdir: bool = True,
     ):
         """
-        :param included_suites:
-            This argument used to be used for limiting what suite file to parse.
-            It is deprecated and has no effect starting from RF 6.1. Use the
-            new ``included_files`` argument or filter the created suite after
-            parsing instead.
-        :param included_extensions:
-            List of extensions of files to parse. Same as ``--extension``.
-        :param included_files:
-            List of names, paths or directory paths of files to parse. All files
-            are parsed by default. Same as `--parse-include`. New in RF 6.1.
-        :param custom_parsers:
-            Custom parsers as names or paths (same as ``--parser``) or as
-            parser objects. New in RF 6.1.
-        :param defaults:
-            Possible test specific defaults from suite initialization files.
-            New in RF 6.1.
-        :param rpa:
-            Explicit execution mode. ``True`` for RPA and ``False`` for test
-            automation. By default, mode is got from data file headers.
-            Same as ``--rpa`` or ``--norpa``.
-        :param lang:
-            Additional languages to be supported during parsing.
-            Can be a string matching any of the supported language codes or names,
-            an initialized :class:`~robot.conf.languages.Language` subclass,
-            a list containing such strings or instances, or a
-            :class:`~robot.conf.languages.Languages` instance.
-        :param allow_empty_suite:
-            Specify is it an error if the built suite contains no tests.
-            Same as ``--runemptysuite``.
-        :param process_curdir:
-            Control processing the special ``${CURDIR}`` variable. It is
-            resolved already at parsing time by default, but that can be
-            changed by giving this argument ``False`` value.
+        Args:
+            included_suites: This argument used to be used for limiting what suite file to parse.
+                It is deprecated and has no effect starting from RF 6.1. Use the
+                new `included_files` argument or filter the created suite after
+                parsing instead.
+            included_extensions: List of extensions of files to parse. Same as `--extension`.
+            included_files: List of names, paths or directory paths of files to parse. All files
+                are parsed by default. Same as `--parse-include`. New in RF 6.1.
+            custom_parsers: Custom parsers as names or paths (same as `--parser`) or as
+                parser objects. New in RF 6.1.
+            defaults: Possible test specific defaults from suite initialization files.
+                New in RF 6.1.
+            rpa: Explicit execution mode. `True` for RPA and `False` for test
+                automation. By default, mode is got from data file headers.
+                Same as `--rpa` or `--norpa`.
+            lang: Additional languages to be supported during parsing.
+                Can be a string matching any of the supported language codes or names,
+                an initialized [Language][robot.conf.languages.Language] subclass,
+                a list containing such strings or instances, or a
+                [Languages][robot.conf.languages.Languages] instance.
+            allow_empty_suite: Specify if it is an error if the built suite contains no tests.
+                Same as `--runemptysuite`.
+            process_curdir: Control processing the special `${CURDIR}` variable. It is
+                resolved already at parsing time by default, but that can be
+                changed by giving this argument `False` value.
         """
         self.standard_parsers = self._get_standard_parsers(lang, process_curdir)
         self.custom_parsers = self._get_custom_parsers(custom_parsers)
@@ -167,8 +159,11 @@ class TestSuiteBuilder:
 
     def build(self, *paths: "Path | str") -> TestSuite:
         """
-        :param paths: Paths to test data files or directories.
-        :return: :class:`~robot.running.model.TestSuite` instance.
+        Args:
+            paths: Paths to test data files or directories.
+
+        Returns:
+            [TestSuite][robot.running.model.TestSuite] instance.
         """
         paths = self._normalize_paths(paths)
         extensions = self.included_extensions + tuple(self.custom_parsers)

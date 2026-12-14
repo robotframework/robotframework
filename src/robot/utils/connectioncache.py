@@ -57,13 +57,13 @@ class ConnectionCache(Generic[C]):
     def register(self, connection: C, alias: "str | None" = None) -> int:
         """Registers given connection with optional alias and returns its index.
 
-        Given connection is set to be the :attr:`current` connection.
+        Given connection is set to be the [current][robot.utils.connectioncache.ConnectionCache.current] connection.
 
         If alias is given, it must be a string. Aliases are case and space
         insensitive.
 
         The index of the first connection after initialization, and after
-        :meth:`close_all` or :meth:`empty_cache`, is 1, second is 2, etc.
+        [close_all][robot.utils.connectioncache.ConnectionCache.close_all] or [empty_cache][robot.utils.connectioncache.ConnectionCache.empty_cache], is 1, second is 2, etc.
         """
         self.current = connection
         self._connections.append(connection)
@@ -73,12 +73,12 @@ class ConnectionCache(Generic[C]):
         return index
 
     def switch(self, identifier: "int | str | C") -> C:
-        """Switches to the connection specified using the ``identifier``.
+        """Switches to the connection specified using the `identifier`.
 
         Identifier can be an index, an alias, or a registered connection.
         Raises an error if no matching connection is found.
 
-        Updates :attr:`current` and also returns its new value.
+        Updates [current][robot.utils.connectioncache.ConnectionCache.current] and also returns its new value.
         """
         self.current = self.get_connection(identifier)
         return self.current
@@ -87,10 +87,10 @@ class ConnectionCache(Generic[C]):
         self,
         identifier: "int | str | C | None" = None,
     ) -> C:
-        """Returns the connection specified using the ``identifier``.
+        """Returns the connection specified using the `identifier`.
 
         Identifier can be an index (integer or string), an alias, a registered
-        connection or ``None``. If the identifier is ``None``, returns the
+        connection or `None`. If the identifier is `None`, returns the
         current connection if it is active and raises an error if it is not.
         Raises an error also if no matching connection is found.
         """
@@ -105,12 +105,12 @@ class ConnectionCache(Generic[C]):
         return self._connections[index - 1]
 
     def get_connection_index(self, identifier: "int | str | C") -> int:
-        """Returns the index of the connection specified using the ``identifier``.
+        """Returns the index of the connection specified using the `identifier`.
 
         Identifier can be an index (integer or string), an alias, or a registered
         connection.
 
-        New in Robot Framework 7.0. :meth:`resolve_alias_or_index` can be used
+        New in Robot Framework 7.0. [resolve_alias_or_index][robot.utils.connectioncache.ConnectionCache.resolve_alias_or_index] can be used
         with earlier versions.
         """
         if isinstance(identifier, str) and identifier in self._aliases:
@@ -126,7 +126,7 @@ class ConnectionCache(Generic[C]):
         raise ValueError(f"Non-existing index or alias '{identifier}'.")
 
     def resolve_alias_or_index(self, alias_or_index: "str | int") -> int:
-        """Deprecated in RF 7.0. Use :meth:`get_connection_index` instead."""
+        """Deprecated in RF 7.0. Use [get_connection_index][robot.utils.connectioncache.ConnectionCache.get_connection_index] instead."""
         # This was initially added for SeleniumLibrary in RF 3.1.2.
         # https://github.com/robotframework/robotframework/issues/3125
         # The new method was added in RF 7.0. We can loudly deprecate this
@@ -138,7 +138,7 @@ class ConnectionCache(Generic[C]):
 
         If simply calling the closer method is not adequate for closing
         connections, clients should close connections themselves and use
-        :meth:`empty_cache` afterward.
+        [empty_cache][robot.utils.connectioncache.ConnectionCache.empty_cache] afterward.
         """
         for conn in self._connections:
             getattr(conn, closer_method)()

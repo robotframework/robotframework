@@ -62,7 +62,7 @@ class Matcher:
         This only has an effect when using regular expressions. Glob patterns
         must always match fully.
 
-        `full´ is new in Robot Framework 7.5. Its default value will be changed
+        `full` is new in Robot Framework 7.5. Its default value will be changed
         to `True` in the future and the argument will eventually be removed.
         """
         if not full:

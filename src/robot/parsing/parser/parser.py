@@ -33,28 +33,29 @@ def get_model(
     """Parses the given source into a model represented as an AST.
 
     How to use the model is explained more thoroughly in the general
-    documentation of the :mod:`robot.parsing` module.
+    documentation of the [robot.parsing][] module.
 
-    :param source: The source where to read the data. Can be a path to
-        a source file as a string or as ``pathlib.Path`` object, an already
-        opened file object, or Unicode text containing the date directly.
-        Source files must be UTF-8 encoded.
-    :param data_only: When ``False`` (default), returns all tokens. When set
-        to ``True``, omits separators, comments, continuation markers, and
-        other non-data tokens. Model like this cannot be saved back to
-        file system.
-    :param curdir: Directory where the source file exists. This path is used
-        to set the value of the built-in ``${CURDIR}`` variable during parsing.
-        When not given, the variable is left as-is. Should only be given
-        only if the model will be executed afterward. If the model is saved
-        back to disk, resolving ``${CURDIR}`` is typically not a good idea.
-    :param lang: Additional languages to be supported during parsing.
-        Can be a string matching any of the supported language codes or names,
-        an initialized :class:`~robot.conf.languages.Language` subclass,
-        a list containing such strings or instances, or a
-        :class:`~robot.conf.languages.Languages` instance.
+    Args:
+        source: The source where to read the data. Can be a path to
+            a source file as a string or as `pathlib.Path` object, an already
+            opened file object, or Unicode text containing the data directly.
+            Source files must be UTF-8 encoded.
+        data_only: When `False` (default), returns all tokens. When set
+            to `True`, omits separators, comments, continuation markers, and
+            other non-data tokens. Model like this cannot be saved back to
+            file system.
+        curdir: Directory where the source file exists. This path is used
+            to set the value of the built-in `${CURDIR}` variable during parsing.
+            When not given, the variable is left as-is. Should only be given
+            if the model will be executed afterward. If the model is saved
+            back to disk, resolving `${CURDIR}` is typically not a good idea.
+        lang: Additional languages to be supported during parsing.
+            Can be a string matching any of the supported language codes or names,
+            an initialized [Language][robot.conf.languages.Language] subclass,
+            a list containing such strings or instances, or a
+            [Languages][robot.conf.languages.Languages] instance.
 
-    Use :func:`get_resource_model` or :func:`get_init_model` when parsing
+    Use [get_resource_model][robot.parsing.parser.parser.get_resource_model] or [get_init_model][robot.parsing.parser.parser.get_init_model] when parsing
     resource or suite initialization files, respectively.
     """
     return _get_model(get_tokens, source, data_only, curdir, lang)
@@ -68,7 +69,7 @@ def get_resource_model(
 ) -> File:
     """Parses the given source into a resource file model.
 
-    Same as :func:`get_model` otherwise, but the source is considered to be
+    Same as [get_model][robot.parsing.parser.parser.get_model] otherwise, but the source is considered to be
     a resource file. This affects, for example, what settings are valid.
     """
     return _get_model(get_resource_tokens, source, data_only, curdir, lang)
@@ -82,7 +83,7 @@ def get_init_model(
 ) -> File:
     """Parses the given source into an init file model.
 
-    Same as :func:`get_model` otherwise, but the source is considered to be
+    Same as [get_model][robot.parsing.parser.parser.get_model] otherwise, but the source is considered to be
     a suite initialization file. This affects, for example, what settings are
     valid.
     """

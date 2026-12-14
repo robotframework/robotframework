@@ -17,101 +17,110 @@
 
 The public API of this module consists of the following objects:
 
-* :class:`~robot.running.model.TestSuite` for creating an executable
+* [TestSuite][robot.running.model.TestSuite] for creating an executable
   test suite structure programmatically.
 
-* :class:`~robot.running.builder.builders.TestSuiteBuilder` for creating
+* [TestSuiteBuilder][robot.running.builder.builders.TestSuiteBuilder] for creating
   executable test suites based on data on a file system.
   Instead of using this class directly, it is possible to use the
-  :meth:`TestSuite.from_file_system <robot.running.model.TestSuite.from_file_system>`
+  [TestSuite.from_file_system][robot.running.model.TestSuite.from_file_system]
   classmethod that uses it internally.
 
-* Classes used by :class:`~robot.running.model.TestSuite`, such as
-  :class:`~robot.running.model.TestCase`, :class:`~robot.running.model.Keyword`
-  and :class:`~robot.running.model.If` that are defined in the
-  :mod:`robot.running.model` module. These classes are typically only needed
+* Classes used by [TestSuite][robot.running.model.TestSuite], such as
+  [TestCase][robot.running.model.TestCase], [Keyword][robot.running.model.Keyword]
+  and [If][robot.running.model.If] that are defined in the
+  [robot.running.model][] module. These classes are typically only needed
   in type hints.
 
-* Keyword implementation related classes :class:`~robot.running.resourcemodel.UserKeyword`,
-  :class:`~robot.running.librarykeyword.LibraryKeyword`,
-  :class:`~robot.running.invalidkeyword.InvalidKeyword` and their common base class
-  :class:`~robot.running.keywordimplementation.KeywordImplementation`. Also these
+* Keyword implementation related classes [UserKeyword][robot.running.resourcemodel.UserKeyword],
+  [LibraryKeyword][robot.running.librarykeyword.LibraryKeyword],
+  [InvalidKeyword][robot.running.invalidkeyword.InvalidKeyword] and their common base class
+  [KeywordImplementation][robot.running.keywordimplementation.KeywordImplementation]. Also these
   classes are mainly needed in type hints.
 
-* :class:`~robot.running.builder.settings.TestDefaults` that is part of the
-  `external parsing API`__ and also typically needed only in type hints.
+* [TestDefaults][robot.running.builder.settings.TestDefaults] that is part of the
+  [external parsing API](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#parser-interface)
+  and also typically needed only in type hints.
 
-__ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#parser-interface
+[TestSuite][robot.running.model.TestSuite] and
+[TestSuiteBuilder][robot.running.builder.builders.TestSuiteBuilder] can be imported also via
+the [robot.api][] package.
 
-:class:`~robot.running.model.TestSuite` and
-:class:`~robot.running.builder.builders.TestSuiteBuilder` can be imported also via
-the :mod:`robot.api` package.
+!!! note
 
-.. note:: Prior to Robot Framework 6.1, only some classes in
-          :mod:`robot.running.model` were exposed via :mod:`robot.running`.
-          Keyword implementation related classes are new in Robot Framework 7.0.
+    Prior to Robot Framework 6.1, only some classes in
+    [robot.running.model][] were exposed via [robot.running][].
+    Keyword implementation related classes are new in Robot Framework 7.0.
 
-Examples
---------
+## Examples
 
 First, let's assume we have the following test suite in file
-``activate_skynet.robot``::
+`activate_skynet.robot`:
 
-    *** Settings ***
-    Library    OperatingSystem
+```robotframework
+*** Settings ***
+Library    OperatingSystem
 
-    *** Test Cases ***
-    Should Activate Skynet
-        [Tags]    smoke
-        [Setup]    Set Environment Variable    SKYNET    activated
-        Environment Variable Should Be Set    SKYNET
+*** Test Cases ***
+Should Activate Skynet
+    [Tags]    smoke
+    [Setup]    Set Environment Variable    SKYNET    activated
+    Environment Variable Should Be Set    SKYNET
+```
 
-We can easily create an executable test suite based on the above file::
+We can easily create an executable test suite based on the above file:
 
-    from robot.api import TestSuite
+```python
+from robot.api import TestSuite
 
-    suite = TestSuite.from_file_system('path/to/activate_skynet.robot')
+suite = TestSuite.from_file_system('path/to/activate_skynet.robot')
+```
 
-That was easy. Let's next generate the same test suite from scratch::
+That was easy. Let's next generate the same test suite from scratch:
 
-    from robot.api import TestSuite
+```python
+from robot.api import TestSuite
 
-    suite = TestSuite('Activate Skynet')
-    suite.resource.imports.library('OperatingSystem')
-    test = suite.tests.create('Should Activate Skynet', tags=['smoke'])
-    test.setup.config(name='Set Environment Variable', args=['SKYNET', 'activated'])
-    test.body.create_keyword('Environment Variable Should Be Set', args=['SKYNET'])
+suite = TestSuite('Activate Skynet')
+suite.resource.imports.library('OperatingSystem')
+test = suite.tests.create('Should Activate Skynet', tags=['smoke'])
+test.setup.config(name='Set Environment Variable', args=['SKYNET', 'activated'])
+test.body.create_keyword('Environment Variable Should Be Set', args=['SKYNET'])
+```
 
 Not that complicated either, especially considering the flexibility. Notice
 that the suite created based on the file could also be edited further using
 the same API.
 
-Now that we have a test suite ready, let's :meth:`execute it
-<robot.running.model.TestSuite.run>` and verify that the returned
-:class:`~robot.result.executionresult.Result` object contains correct
-information::
+Now that we have a test suite ready, let's [execute it][robot.running.model.TestSuite.run] and verify that the returned
+[Result][robot.result.executionresult.Result] object contains correct
+information:
 
-    result = suite.run(output='skynet.xml')
+```python
+result = suite.run(output='skynet.xml')
 
-    assert result.return_code == 0
-    assert result.suite.name == 'Activate Skynet'
-    test = result.suite.tests[0]
-    assert test.name == 'Should Activate Skynet'
-    assert test.passed
-    stats = result.suite.statistics
-    assert stats.total == 1 and stats.passed == 1 and stats.failed == 0
+assert result.return_code == 0
+assert result.suite.name == 'Activate Skynet'
+test = result.suite.tests[0]
+assert test.name == 'Should Activate Skynet'
+assert test.passed
+stats = result.suite.statistics
+assert stats.total == 1 and stats.passed == 1 and stats.failed == 0
+```
 
 Running the suite generates a normal output XML file, unless it is disabled
-by using ``output=None``. Generating log, report, and xUnit files based on
+by using `output=None`. Generating log, report, and xUnit files based on
 the results is possible using the
-:class:`~robot.reporting.resultwriter.ResultWriter` class::
+[ResultWriter][robot.reporting.resultwriter.ResultWriter] class:
 
-    from robot.api import ResultWriter
+```python
+from robot.api import ResultWriter
 
-    # Report and xUnit files can be generated based on the result object.
-    ResultWriter(result).write_results(report='skynet.html', log=None)
-    # Generating log files requires processing the earlier generated output XML.
-    ResultWriter('skynet.xml').write_results()
+# Report and xUnit files can be generated based on the result object.
+ResultWriter(result).write_results(report='skynet.html', log=None)
+# Generating log files requires processing the earlier generated output XML.
+ResultWriter('skynet.xml').write_results()
+```
 """
 
 from .arguments import (

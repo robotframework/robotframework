@@ -138,8 +138,8 @@ class String:
         Args:
             string: The string or bytes to convert.
             exclude: Optional words to exclude from title casing. Can be a list
-              or a comma-separated string. Each word is treated as a regular
-              expression pattern.
+                or a comma-separated string. Each word is treated as a regular
+                expression pattern.
 
         Returns:
             The input converted to title case.
@@ -598,7 +598,7 @@ class String:
             string: The string or bytes to search lines from.
             pattern: The regular expression pattern to match.
             partial_match: If given a true value, lines match if the pattern
-              is found anywhere on the line.
+                is found anywhere on the line.
             flags: Optional regular expression flags.
 
         Returns:
@@ -1103,7 +1103,7 @@ class String:
 
         Args:
             length: Desired length of the generated string. Can be an integer,
-              a string representation of an integer, or a range like `5-10`.
+                a string representation of an integer, or a range like `5-10`.
             chars: Characters to use when generating the string.
 
         Returns:
@@ -1341,8 +1341,8 @@ class String:
             string: The string or bytes to verify.
             msg: Optional custom error message.
             exclude: Optional words to exclude from title case verification.
-              Can be a list or a comma-separated string. Each word is treated
-              as a regular expression pattern.
+                Can be a list or a comma-separated string. Each word is treated
+                as a regular expression pattern.
 
         `string` is a title cased string if there is at least one upper case
         letter in each word.

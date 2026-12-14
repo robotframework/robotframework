@@ -80,10 +80,15 @@ class Application:
     def parse_arguments(self, cli_args):
         """Public interface for parsing command line arguments.
 
-        :param    cli_args: Command line arguments as a list
-        :returns: options (dict), arguments (list)
-        :raises:  :class:`~robot.errors.Information` when --help or --version used
-        :raises:  :class:`~robot.errors.DataError` when parsing fails
+        Args:
+            cli_args: Command line arguments as a list
+
+        Returns:
+            options (dict), arguments (list)
+
+        Raises:
+            Information: when --help or --version used
+            DataError: when parsing fails
         """
         return self._ap.parse_args(cli_args)
 

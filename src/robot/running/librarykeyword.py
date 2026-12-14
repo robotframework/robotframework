@@ -219,7 +219,7 @@ class DynamicKeyword(LibraryKeyword):
 
     @property
     def method(self) -> Callable[..., Any]:
-        """Dynamic ``run_keyword`` method."""
+        """Dynamic `run_keyword` method."""
         return RunKeyword(
             self.owner.instance,
             self._orig_name,
@@ -292,7 +292,7 @@ class DynamicKeyword(LibraryKeyword):
 class LibraryInit(LibraryKeyword):
     """Represents a library initializer.
 
-    :attr:`positional` and :attr:`named` contain arguments used for initializing
+    [positional][robot.running.librarykeyword.LibraryInit.positional] and [named][robot.running.librarykeyword.LibraryInit.named] contain arguments used for initializing
     the library.
     """
 
@@ -331,8 +331,8 @@ class LibraryInit(LibraryKeyword):
     def method(self) -> "Callable[..., None] | None":
         """Initializer method.
 
-        ``None`` with module based libraries and when class based libraries
-        do not have ``__init__``.
+        `None` with module based libraries and when class based libraries
+        do not have `__init__`.
         """
         return getattr(self.owner.instance, "__init__", None)
 

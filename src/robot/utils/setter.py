@@ -21,37 +21,43 @@ A = TypeVar("A")
 
 
 class setter(Generic[T, V, A]):
-    """Modify instance attributes only when they are set, not when they are get.
+    """Modify instance attributes only when they are set, not when they are accessed.
 
-    Usage::
+    Usage:
 
-        @setter
-        def source(self, source: str | Path) -> Path:
-            return source if isinstance(source, Path) else Path(source)
+    ```python
+    @setter
+    def source(self, source: str | Path) -> Path:
+        return source if isinstance(source, Path) else Path(source)
+    ```
 
-    The setter method is called when the attribute is assigned like::
+    The setter method is called when the attribute is assigned like:
 
-        instance.source = 'example.txt'
+    ```python
+    instance.source = 'example.txt'
+    ```
 
     and the returned value is stored in the instance in an attribute like
-    ``_setter__source``. When the attribute is accessed, the stored value is
+    `_setter__source`. When the attribute is accessed, the stored value is
     returned.
 
-    The above example is equivalent to using the standard ``property`` as
-    follows. The main benefit of using ``setter`` is that it avoids a dummy
-    getter method::
+    The above example is equivalent to using the standard `property` as
+    follows. The main benefit of using `setter` is that it avoids a dummy
+    getter method:
 
-        @property
-        def source(self) -> Path:
-            return self._source
+    ```python
+    @property
+    def source(self) -> Path:
+        return self._source
 
-        @source.setter
-        def source(self, source: src | Path):
-            self._source = source if isinstance(source, Path) else Path(source)
+    @source.setter
+    def source(self, source: src | Path):
+        self._source = source if isinstance(source, Path) else Path(source)
+    ```
 
-    When using ``setter`` with ``__slots__``, the special ``_setter__xxx``
-    attributes needs to be added to ``__slots__`` as well. The provided
-    :class:`SetterAwareType` metaclass can take care of that automatically.
+    When using `setter` with `__slots__`, the special `_setter__xxx`
+    attributes need to be added to `__slots__` as well. The provided
+    [SetterAwareType][robot.utils.setter.SetterAwareType] metaclass can take care of that automatically.
     """
 
     def __init__(self, method: Callable[[T, V], A]):
@@ -79,7 +85,7 @@ class setter(Generic[T, V, A]):
 
 
 class SetterAwareType(type):
-    """Metaclass for adding attributes used by :class:`setter` to ``__slots__``."""
+    """Metaclass for adding attributes used by [setter][robot.utils.setter.setter] to `__slots__`."""
 
     def __new__(cls, name, bases, dct):
         if "__slots__" in dct:

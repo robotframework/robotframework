@@ -68,18 +68,19 @@ class VisitorFinder:
 class ModelVisitor(NodeVisitor, VisitorFinder):
     """NodeVisitor that supports matching nodes based on their base classes.
 
-    The biggest difference compared to the standard `ast.NodeVisitor
-    <https://docs.python.org/library/ast.html#ast.NodeVisitor>`__,
-    is that this class allows creating ``visit_ClassName`` methods so that
-    the ``ClassName`` is one of the base classes of the node. For example,
+    The biggest difference compared to the standard [ast.NodeVisitor](https://docs.python.org/library/ast.html#ast.NodeVisitor),
+    is that this class allows creating `visit_ClassName` methods so that
+    the `ClassName` is one of the base classes of the node. For example,
     the following visitor method matches all node classes that extend
-    ``Statement``::
+    `Statement`:
 
-        def visit_Statement(self, node):
-            ...
+    ```python
+    def visit_Statement(self, node):
+        ...
+    ```
 
     Another difference is that visitor methods are cached for performance
-    reasons. This means that dynamically adding ``visit_Something`` methods
+    reasons. This means that dynamically adding `visit_Something` methods
     does not work.
     """
 
@@ -91,9 +92,8 @@ class ModelVisitor(NodeVisitor, VisitorFinder):
 class ModelTransformer(NodeTransformer, VisitorFinder):
     """NodeTransformer that supports matching nodes based on their base classes.
 
-    See :class:`ModelVisitor` for explanation how this is different compared
-    to the standard `ast.NodeTransformer
-    <https://docs.python.org/library/ast.html#ast.NodeTransformer>`__.
+    See [ModelVisitor][robot.parsing.model.visitor.ModelVisitor] for explanation how this is different compared
+    to the standard [ast.NodeTransformer](https://docs.python.org/library/ast.html#ast.NodeTransformer).
     """
 
     def visit(self, node: Node) -> "None | Node | list[Node]":

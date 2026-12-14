@@ -293,7 +293,7 @@ def get_time(
 
 
 def parse_timestamp(timestamp: "str | datetime") -> datetime:
-    """Parse timestamp in ISO 8601-like formats into a ``datetime``.
+    """Parse timestamp in ISO 8601-like formats into a `datetime`.
 
     Months, days, hours, minutes and seconds must use two digits and
     year must use four. Microseconds can use up to six digits. All time
@@ -302,18 +302,20 @@ def parse_timestamp(timestamp: "str | datetime") -> datetime:
     Separators '-', '_', ' ', 'T', ':' and '.' between date and time components.
     Separators can also be omitted altogether.
 
-    Examples::
+    Examples:
 
-        2023-09-08T14:34:42.123456
-        2023-09-08 14:34:42.123
-        20230908 143442
-        2023_09_08
+    ```text
+    2023-09-08T14:34:42.123456
+    2023-09-08 14:34:42.123
+    20230908 143442
+    2023_09_08
+    ```
 
-    This is similar to ``datetime.fromisoformat``, but a little less strict.
+    This is similar to `datetime.fromisoformat`, but a little less strict.
     The standard function is recommended if the input format is known to be
     accepted.
 
-    If the input is a ``datetime``, it is returned as-is.
+    If the input is a `datetime`, it is returned as-is.
 
     New in Robot Framework 7.0.
     """
@@ -498,13 +500,13 @@ def elapsed_time_to_string(
 
     Elapsed time as an integer or as a float is currently considered to be
     milliseconds, but that will be changed to seconds in Robot Framework 8.0.
-    Use ``seconds=True`` to change the behavior already now and to avoid the
+    Use `seconds=True` to change the behavior already now and to avoid the
     deprecation warning. An alternative is giving the elapsed time as
-    a ``timedelta``.
+    a `timedelta`.
 
     If `include_millis` is True, '.mil' part is omitted.
 
-    Support for giving the elapsed time as a ``timedelta`` and the ``seconds``
+    Support for giving the elapsed time as a `timedelta` and the `seconds`
     argument are new in Robot Framework 7.0.
     """
     # TODO: Change the default input to seconds in RF 8.0.

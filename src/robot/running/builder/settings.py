@@ -27,7 +27,7 @@ class OptionalItems(TypedDict, total=False):
 class FixtureDict(OptionalItems):
     """Dictionary containing setup or teardown info.
 
-    :attr:`args` and :attr:`lineno` are optional.
+    `args` and `lineno` are optional.
     """
 
     name: str
@@ -38,14 +38,13 @@ class TestDefaults:
 
     Parsers parsing suite files can read defaults and parsers parsing init
     files can set them. The easiest way to set defaults to a test is using
-    the :meth:`set_to` method.
+    the [set_to][robot.running.builder.settings.TestDefaults.set_to] method.
 
-    This class is part of the `public parser API`__. When implementing ``parse``
-    or ``parse_init`` method so that they accept two arguments, the second is
+    This class is part of the [public parser API](http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#parser-interface).
+    When implementing `parse`
+    or `parse_init` method so that they accept two arguments, the second is
     an instance of this class. If the class is needed as a type hint, it can
-    be imported via :mod:`robot.running` or :mod:`robot.api.interfaces`.
-
-    __ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#parser-interface
+    be imported via [robot.running][] or [robot.api.interfaces][].
     """
 
     def __init__(
@@ -64,7 +63,7 @@ class TestDefaults:
 
     @property
     def setup(self) -> "FixtureDict | None":
-        """Default setup as a ``Keyword`` object or ``None`` when not set.
+        """Default setup as a `Keyword` object or `None` when not set.
 
         Can be set also using a dictionary.
         """
@@ -80,7 +79,7 @@ class TestDefaults:
 
     @property
     def teardown(self) -> "FixtureDict | None":
-        """Default teardown as a ``Keyword`` object or ``None`` when not set.
+        """Default teardown as a `Keyword` object or `None` when not set.
 
         Can be set also using a dictionary.
         """

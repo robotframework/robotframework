@@ -19,18 +19,22 @@ Utilities are mainly for internal usage, but external libraries and tools
 may find some of them useful. Utilities are generally stable, but absolute
 backwards compatibility between major versions is not guaranteed.
 
-All utilities are exposed via the :mod:`robot.utils` package, and should be
-used either like::
+All utilities are exposed via the [robot.utils][] package, and should be
+used either like:
 
-    from robot import utils
+```python
+from robot import utils
 
-    assert utils.Matcher('H?llo').match('Hillo')
+assert utils.Matcher('H?llo').match('Hillo')
+```
 
-or::
+or:
 
-    from robot.utils import Matcher
+```python
+from robot.utils import Matcher
 
-    assert Matcher('H?llo').match('Hillo')
+assert Matcher('H?llo').match('Hillo')
+```
 """
 
 import warnings

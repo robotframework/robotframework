@@ -35,27 +35,30 @@ class DocInfo:
 def parse_docstring(doc: str, name: "str | None" = None) -> DocInfo:
     """Parses information from docstring.
 
-    :param doc: Docstring to parse.
-    :param name: Name of the keyword/function keyword. Used in possible error
-        and warning messages.
+    Args:
+        doc: Docstring to parse.
+        name: Name of the keyword/function keyword. Used in possible error
+            and warning messages.
 
     Parsing is done according to the Google Python Style Guide.
     https://google.github.io/styleguide/pyguide.html#s3.8-comments-and-docstrings
 
-    Example::
+    Example:
 
-        def keyword(arg) -> str:
-            \"""Example keyword documentation.
+    ```python
+    def keyword(arg) -> str:
+        \"""Example keyword documentation.
 
-            Args:
-                arg: Doc for the argument.
+        Args:
+            arg: Doc for the argument.
 
-            Returns:
-                Argument in uppercase.
+        Returns:
+            Argument in uppercase.
 
-            This continues the documentation.
-            \"""
-            return arg.upper()
+        This continues the documentation.
+        \"""
+        return arg.upper()
+    ```
 
     Information is parsed from `Args`, `Returns` and `Raises` sections as well
     as from Robot Framework's custom `Tags` section.
@@ -74,8 +77,9 @@ class Block:
 
     def __init__(self, name: str = "", body: "Sequence[str]" = ()):
         """
-        :param name: Name of the block.
-        :param body: Block body.
+        Args:
+            name: Name of the block.
+            body: Block body.
 
         If a block has a name, body *must* contain the text on the same line as
         the name to make sure `cleandoc` works properly. This text can be empty.

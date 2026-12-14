@@ -65,7 +65,7 @@ class ForIteration(BodyItem):
 
     @property
     def variables(self) -> "Mapping[str, str]":  # TODO: Remove in RF 8.0.
-        """Deprecated since Robot Framework 7.0. Use :attr:`assign` instead."""
+        """Deprecated since Robot Framework 7.0. Use [assign][robot.model.control.ForIteration.assign] instead."""
         warnings.warn(
             "'ForIteration.variables' is deprecated and will be removed in "
             "Robot Framework 8.0. Use 'ForIteration.assign' instead."
@@ -93,7 +93,7 @@ class ForIteration(BodyItem):
 
 @Body.register
 class For(BodyItem):
-    """Represents ``FOR`` loops."""
+    """Represents `FOR` loops."""
 
     type = BodyItem.FOR
     body_class = Body
@@ -121,7 +121,7 @@ class For(BodyItem):
 
     @property
     def variables(self) -> "tuple[str, ...]":  # TODO: Remove in RF 8.0.
-        """Deprecated since Robot Framework 7.0. Use :attr:`assign` instead."""
+        """Deprecated since Robot Framework 7.0. Use [assign][robot.model.control.For.assign] instead."""
         warnings.warn(
             "'For.variables' is deprecated and will be removed in "
             "Robot Framework 8.0. Use 'For.assign' instead."
@@ -199,7 +199,7 @@ class WhileIteration(BodyItem):
 
 @Body.register
 class While(BodyItem):
-    """Represents ``WHILE`` loops."""
+    """Represents `WHILE` loops."""
 
     type = BodyItem.WHILE
     body_class = Body
@@ -259,7 +259,7 @@ class While(BodyItem):
 
 @Body.register
 class Group(BodyItem):
-    """Represents ``GROUP``."""
+    """Represents `GROUP`."""
 
     type = BodyItem.GROUP
     body_class = Body
@@ -289,7 +289,7 @@ class Group(BodyItem):
 
 
 class IfBranch(BodyItem):
-    """Represents individual ``IF``, ``ELSE IF`` or ``ELSE`` branch."""
+    """Represents individual `IF`, `ELSE IF` or `ELSE` branch."""
 
     body_class = Body
     repr_args = ("type", "condition")
@@ -339,7 +339,7 @@ class IfBranch(BodyItem):
 
 @Body.register
 class If(BodyItem):
-    """IF/ELSE structure root. Branches are stored in :attr:`body`."""
+    """IF/ELSE structure root. Branches are stored in [body][robot.model.control.If.body]."""
 
     type = BodyItem.IF_ELSE_ROOT
     branch_class = IfBranch
@@ -356,7 +356,7 @@ class If(BodyItem):
 
     @property
     def id(self) -> None:
-        """Root IF/ELSE id is always ``None``."""
+        """Root IF/ELSE id is always `None`."""
         return None
 
     def visit(self, visitor: SuiteVisitor):
@@ -367,7 +367,7 @@ class If(BodyItem):
 
 
 class TryBranch(BodyItem):
-    """Represents individual ``TRY``, ``EXCEPT``, ``ELSE`` or ``FINALLY`` branch."""
+    """Represents individual `TRY`, `EXCEPT`, `ELSE` or `FINALLY` branch."""
 
     body_class = Body
     repr_args = ("type", "patterns", "pattern_type", "assign")
@@ -392,7 +392,7 @@ class TryBranch(BodyItem):
 
     @property
     def variable(self) -> "str | None":  # TODO: Remove in RF 8.0.
-        """Deprecated since Robot Framework 7.0. Use :attr:`assign` instead."""
+        """Deprecated since Robot Framework 7.0. Use [assign][robot.model.control.TryBranch.assign] instead."""
         warnings.warn(
             "'TryBranch.variable' is deprecated and will be removed in "
             "Robot Framework 8.0. Use 'TryBranch.assign' instead."
@@ -450,7 +450,7 @@ class TryBranch(BodyItem):
 
 @Body.register
 class Try(BodyItem):
-    """TRY/EXCEPT structure root. Branches are stored in :attr:`body`."""
+    """TRY/EXCEPT structure root. Branches are stored in [body][robot.model.control.Try.body]."""
 
     type = BodyItem.TRY_EXCEPT_ROOT
     branch_class = TryBranch
@@ -494,7 +494,7 @@ class Try(BodyItem):
 
     @property
     def id(self) -> None:
-        """Root TRY/EXCEPT id is always ``None``."""
+        """Root TRY/EXCEPT id is always `None`."""
         return None
 
     def visit(self, visitor: SuiteVisitor):
@@ -506,7 +506,7 @@ class Try(BodyItem):
 
 @Body.register
 class Var(BodyItem):
-    """Represents ``VAR``."""
+    """Represents `VAR`."""
 
     type = BodyItem.VAR
     repr_args = ("name", "value", "scope", "separator")
@@ -551,7 +551,7 @@ class Var(BodyItem):
 
 @Body.register
 class Return(BodyItem):
-    """Represents ``RETURN``."""
+    """Represents `RETURN`."""
 
     type = BodyItem.RETURN
     repr_args = ("values",)
@@ -579,7 +579,7 @@ class Return(BodyItem):
 
 @Body.register
 class Continue(BodyItem):
-    """Represents ``CONTINUE``."""
+    """Represents `CONTINUE`."""
 
     type = BodyItem.CONTINUE
     __slots__ = ()
@@ -599,7 +599,7 @@ class Continue(BodyItem):
 
 @Body.register
 class Break(BodyItem):
-    """Represents ``BREAK``."""
+    """Represents `BREAK`."""
 
     type = BodyItem.BREAK
     __slots__ = ()
@@ -621,7 +621,7 @@ class Break(BodyItem):
 class Error(BodyItem):
     """Represents syntax error in data.
 
-    For example, an invalid setting like ``[Setpu]`` or ``END`` in wrong place.
+    For example, an invalid setting like `[Setpu]` or `END` in wrong place.
     """
 
     type = BodyItem.ERROR

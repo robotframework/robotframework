@@ -61,12 +61,12 @@ class LibraryDoc:
 
     @setter
     def inits(self, inits):
-        """Initializer docs as :class:`~KeywordDoc` instances."""
+        """Initializer docs as [KeywordDoc][robot.libdocpkg.model.KeywordDoc] instances."""
         return self._process_keywords(inits)
 
     @setter
     def keywords(self, kws):
-        """Keyword docs as :class:`~KeywordDoc` instances."""
+        """Keyword docs as [KeywordDoc][robot.libdocpkg.model.KeywordDoc] instances."""
         return self._process_keywords(kws)
 
     @setter

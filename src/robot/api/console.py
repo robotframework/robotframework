@@ -17,16 +17,16 @@
 
 Module contents:
 
-- :class:`~.BaseConsole` base class.
-- :class:`~.VerboseConsole` that implements ``--console verbose``.
-- :class:`~.DottedConsole` that implements ``--console dotted``.
-- :class:`~.QuietConsole` that implements ``--console quiet``.
-- :class:`~.NoneConsole` that implements ``--console none``.
-- :attr:`~.ResultFile` that can be used in type hints when overriding
-  the ``result_file`` hook method.
+- [BaseConsole][robot.output.console.base.BaseConsole] base class.
+- [VerboseConsole][robot.output.console.verbose.VerboseConsole] that implements `--console verbose`.
+- [DottedConsole][robot.output.console.dotted.DottedConsole] that implements `--console dotted`.
+- [QuietConsole][robot.output.console.quiet.QuietConsole] that implements `--console quiet`.
+- [NoneConsole][robot.output.console.quiet.NoneConsole] that implements `--console none`.
+- [ResultFile][robot.output.loggerapi.ResultFile] that can be used in type hints when overriding
+  the `result_file` hook method.
 
 These classes are implemented elsewhere, but external tools should always import
-them via :mod:`robot.api.console`.
+them via [robot.api.console][].
 
 New in Robot Framework 7.5.
 """

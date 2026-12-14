@@ -29,11 +29,9 @@ class JsonLoader:
     JSON source can be a string or bytes, a path or an open file object.
     The top level JSON item must always be a dictionary.
 
-    Supports the same configuration parameters as the underlying  `json.load`__
-    except for ``object_pairs_hook``. As a special feature, handles duplicate
+    Supports the same configuration parameters as the underlying [json.load](https://docs.python.org/3/library/json.html#json.load)
+    except for `object_pairs_hook`. As a special feature, handles duplicate
     items so that lists are merged.
-
-    __ https://docs.python.org/3/library/json.html#json.load
     """
 
     def __init__(self, **config):
@@ -86,9 +84,7 @@ class JsonDumper:
     JSON can be written to a file given as a path or as an open file object.
     If no output is given, JSON is returned as a string.
 
-    Supports the same configuration as the underlying `json.dump`__.
-
-    __ https://docs.python.org/3/library/json.html#json.load
+    Supports the same configuration as the underlying [json.dump](https://docs.python.org/3/library/json.html#json.dump).
     """
 
     def __init__(self, **config):

@@ -92,7 +92,7 @@ class KeywordImplementation(ModelObject):
 
         It would be more correct to use term *parameter* instead of
         *argument* in this context, and this attribute may be renamed
-        accordingly in the future. A forward compatible :attr:`params`
+        accordingly in the future. A forward compatible [params][robot.running.keywordimplementation.KeywordImplementation.params]
         attribute exists already now.
         """
         if spec is None:
@@ -104,7 +104,7 @@ class KeywordImplementation(ModelObject):
     def params(self) -> ArgumentSpec:
         """Keyword parameter information.
 
-        This is a forward compatible alias for :attr:`args`.
+        This is a forward compatible alias for [args][robot.running.keywordimplementation.KeywordImplementation.args].
         """
         return self.args
 
@@ -128,7 +128,7 @@ class KeywordImplementation(ModelObject):
     def all_tags(self) -> Tags:
         """Return tags taking possible tags in documentation into account.
 
-        Returned tags should not be modified. Use :attr:`tags` instead if
+        Returned tags should not be modified. Use [tags][robot.running.keywordimplementation.KeywordImplementation.tags] instead if
         that is needed.
 
         New in Robot Framework 7.5.
@@ -159,15 +159,16 @@ class KeywordImplementation(ModelObject):
     def update_docs(self, user_keyword_unescape: bool = False):
         """Parse information from docstring and update it accordingly.
 
-        :param user_keyword_unescape: When true, remove backslash
-            escapes from user keyword documentation.
+        Args:
+            user_keyword_unescape: When true, remove backslash
+                escapes from user keyword documentation.
 
         Updates argument, return value and exception documentation as well
         as tags. The information is defined in appropriate sections using
         the Google Python Style Guide docstring conventions.
 
         All this information is needed by Libdoc. During execution, we only
-        need tags, and they can be got via :attr:`all_tags`.
+        need tags, and they can be got via [all_tags][robot.running.keywordimplementation.KeywordImplementation.all_tags].
 
         New in Robot Framework 7.5.
         """
@@ -189,7 +190,7 @@ class KeywordImplementation(ModelObject):
         self.tags.add(result.tags, remove_negated=remove_negated_tags)
 
     def matches(self, name: str) -> bool:
-        """Returns true if ``name`` matches the keyword name.
+        """Returns true if `name` matches the keyword name.
 
         With normal keywords matching is a case, space and underscore insensitive
         string comparison. With keywords accepting embedded arguments, matching

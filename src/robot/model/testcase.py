@@ -39,8 +39,8 @@ KW = TypeVar("KW", bound="Keyword", covariant=True)
 class TestCase(ModelObject, Generic[KW]):
     """Base model for a single test case.
 
-    Extended by :class:`robot.running.model.TestCase` and
-    :class:`robot.result.model.TestCase`.
+    Extended by [robot.running.model.TestCase][] and
+    [robot.result.model.TestCase][].
     """
 
     type = "TEST"
@@ -73,17 +73,17 @@ class TestCase(ModelObject, Generic[KW]):
 
     @setter
     def body(self, body: "Sequence[BodyItem | DataDict]") -> Body:
-        """Test body as a :class:`~robot.model.body.Body` object."""
+        """Test body as a [Body][robot.model.body.Body] object."""
         return self.body_class(self, body)
 
     @setter
     def tags(self, tags: "Tags | Sequence[str]") -> Tags:
-        """Test tags as a :class:`~.model.tags.Tags` object."""
+        """Test tags as a [Tags][robot.model.tags.Tags] object."""
         return Tags(tags)
 
     @setter
     def metadata(self, metadata: "Mapping[str, str] | None") -> Metadata:
-        """Test metadata as a :class:`~.model.metadata.Metadata` object.
+        """Test metadata as a [Metadata][robot.model.metadata.Metadata] object.
 
         New in Robot Framework 7.5.
         """
@@ -91,28 +91,34 @@ class TestCase(ModelObject, Generic[KW]):
 
     @property
     def setup(self) -> KW:
-        """Test setup as a :class:`~.model.keyword.Keyword` object.
+        """Test setup as a [Keyword][robot.model.keyword.Keyword] object.
 
-        This attribute is a ``Keyword`` object also when a test has no setup
-        but in that case its truth value is ``False``.
+        This attribute is a `Keyword` object also when a test has no setup
+        but in that case its truth value is `False`.
 
-        Setup can be modified by setting attributes directly::
+        Setup can be modified by setting attributes directly:
 
-            test.setup.name = 'Example'
-            test.setup.args = ('First', 'Second')
+        ```python
+        test.setup.name = 'Example'
+        test.setup.args = ('First', 'Second')
+        ```
 
-        Alternatively the :meth:`config` method can be used to set multiple
-        attributes in one call::
+        Alternatively the [config][robot.model.modelobject.ModelObject.config] method can be used to set multiple
+        attributes in one call:
 
-            test.setup.config(name='Example', args=('First', 'Second'))
+        ```python
+        test.setup.config(name='Example', args=('First', 'Second'))
+        ```
 
-        The easiest way to reset the whole setup is setting it to ``None``.
-        It will automatically recreate the underlying ``Keyword`` object::
+        The easiest way to reset the whole setup is setting it to `None`.
+        It will automatically recreate the underlying `Keyword` object:
 
-            test.setup = None
+        ```python
+        test.setup = None
+        ```
 
         New in Robot Framework 4.0. Earlier setup was accessed like
-        ``test.keywords.setup``.
+        `test.keywords.setup`.
         """
         if self._setup is None:
             self._setup = create_fixture(
@@ -134,13 +140,13 @@ class TestCase(ModelObject, Generic[KW]):
 
     @property
     def has_setup(self) -> bool:
-        """Check does a suite have a setup without creating a setup object.
+        """Check does a test have a setup without creating a setup object.
 
-        A difference between using ``if test.has_setup:`` and ``if test.setup:``
-        is that accessing the :attr:`setup` attribute creates a :class:`Keyword`
+        A difference between using `if test.has_setup:` and `if test.setup:`
+        is that accessing the [setup][robot.model.testcase.TestCase.setup] attribute creates a [Keyword][robot.model.keyword.Keyword]
         object representing the setup even when the test actually does not have
         one. This typically does not matter, but with bigger suite structures
-        containing a huge about of tests it can have an effect on memory usage.
+        containing a huge amount of tests it can have an effect on memory usage.
 
         New in Robot Framework 5.0.
         """
@@ -148,9 +154,9 @@ class TestCase(ModelObject, Generic[KW]):
 
     @property
     def teardown(self) -> KW:
-        """Test teardown as a :class:`~.model.keyword.Keyword` object.
+        """Test teardown as a [Keyword][robot.model.keyword.Keyword] object.
 
-        See :attr:`setup` for more information.
+        See [setup][robot.model.testcase.TestCase.setup] for more information.
         """
         if self._teardown is None:
             self._teardown = create_fixture(
@@ -174,7 +180,7 @@ class TestCase(ModelObject, Generic[KW]):
     def has_teardown(self) -> bool:
         """Check does a test have a teardown without creating a teardown object.
 
-        See :attr:`has_setup` for more information.
+        See [has_setup][robot.model.testcase.TestCase.has_setup] for more information.
 
         New in Robot Framework 5.0.
         """
@@ -182,9 +188,9 @@ class TestCase(ModelObject, Generic[KW]):
 
     @property
     def id(self) -> str:
-        """Test case id in format like ``s1-t3``.
+        """Test case id in format like `s1-t3`.
 
-        See :attr:`TestSuite.id <robot.model.testsuite.TestSuite.id>` for
+        See [TestSuite.id][robot.model.testsuite.TestSuite.id] for
         more information.
         """
         if not self.parent:
@@ -202,7 +208,7 @@ class TestCase(ModelObject, Generic[KW]):
 
     @property
     def longname(self) -> str:
-        """Deprecated since Robot Framework 7.0. Use :attr:`full_name` instead."""
+        """Deprecated since Robot Framework 7.0. Use [full_name][robot.model.testcase.TestCase.full_name] instead."""
         return self.full_name
 
     @property
@@ -210,7 +216,7 @@ class TestCase(ModelObject, Generic[KW]):
         return self.parent.source if self.parent is not None else None
 
     def visit(self, visitor: "SuiteVisitor"):
-        """:mod:`Visitor interface <robot.model.visitor>` entry-point."""
+        """[Visitor interface][robot.model.visitor] entry-point."""
         visitor.visit_test(self)
 
     def to_dict(self) -> "dict[str, Any]":

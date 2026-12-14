@@ -290,7 +290,7 @@ class _Converter(_BuiltInBase):
             base: The optional base used in integer conversion.
             prefix: The optional prefix added to the converted number.
             length: The minimum length of the converted number without
-              the possible prefix or the minus sign.
+                the possible prefix or the minus sign.
 
         Returns:
             The converted binary string.
@@ -336,7 +336,7 @@ class _Converter(_BuiltInBase):
             base: The optional base used in integer conversion.
             prefix: The optional prefix added to the converted number.
             length: The minimum length of the converted number without
-              the possible prefix or the minus sign.
+                the possible prefix or the minus sign.
 
         Returns:
             The converted octal string.
@@ -383,7 +383,7 @@ class _Converter(_BuiltInBase):
             base: The optional base used in integer conversion.
             prefix: The optional prefix added to the converted number.
             length: The minimum length of the converted number without
-              the possible prefix or the minus sign.
+                the possible prefix or the minus sign.
             lowercase: If true, the number is returned in lower case.
 
         Returns:
@@ -891,6 +891,7 @@ class _Verify(_BuiltInBase):
         values before comparison.
 
         The `type` and `types` arguments control optional type conversion:
+
         - If `type` is used, the argument `first` is validated to match that type.
           In addition to that, the argument `second` is converted to that type
           before comparing values for equality.
@@ -2205,7 +2206,7 @@ class _Variables(_BuiltInBase):
 
         Args:
             no_decoration: If true, variable names are returned without
-              the `${}`, `@{}` and `&{}` decoration.
+                the `${}`, `@{}` and `&{}` decoration.
 
         Returns:
             A dictionary containing variables in the current scope.
@@ -3236,7 +3237,7 @@ class _RunKeyword(_BuiltInBase):
 
         Args:
             repeat: How many times (count) or how long (timeout) to repeat
-              executing the keyword.
+                executing the keyword.
             name: The keyword to execute.
             *args: Arguments passed to the keyword.
 
@@ -3333,7 +3334,7 @@ class _RunKeyword(_BuiltInBase):
 
         Args:
             retry: How long (timeout) or how many times (count) to wait
-              for the keyword to succeed.
+                for the keyword to succeed.
             retry_interval: The time to wait between execution attempts
             name: The keyword to execute.
             *args: Arguments passed to the keyword.
@@ -3651,7 +3652,7 @@ class _Control(_BuiltInBase):
         Args:
             condition: The condition to evaluate.
             msg: The message explaining why the test or task was skipped.
-              The default is to use the given `condition`.
+                The default is to use the given `condition`.
 
         If the `condition` is true, stops the current test or task and sets its
         status to SKIP. Possible teardowns are executed. Does nothing if the
@@ -4000,9 +4001,9 @@ class _Misc(_BuiltInBase):
             message: The message to log.
             level: The log level to use.
             html: If true, the message is considered to be HTML and special
-              characters in messages like `Hello, <b>Robot</b>!` are not escaped.
+                characters in messages like `Hello, <b>Robot</b>!` are not escaped.
             console: Controls logging messages to the console in addition
-              to the log file
+                to the log file
             repr: Deprecated. Use `formatter` instead.
             formatter: Controls how to format the logged message.
 
@@ -4511,9 +4512,9 @@ class _Misc(_BuiltInBase):
 
         Args:
             expression: The expression to evaluate in Python as explained in
-              the [Evaluating expressions] section.
+                the [Evaluating expressions] section.
             modules: A comma separated list of Python modules to be imported
-              and added to the evaluation namespace.
+                and added to the evaluation namespace.
             namespace: A custom namespace dictionary.
 
         Returns:
@@ -4655,9 +4656,9 @@ class _Misc(_BuiltInBase):
         Args:
             message: The message to set.
             append: If true, the given message is added after the earlier
-              message instead of overwriting it.
+                message instead of overwriting it.
             separator: The separator to use between the old and the new
-              message when appending.
+                message when appending.
 
         In test teardown this keyword can alter the possible failure message,
         but otherwise failures override messages set by this keyword. Notice
@@ -4726,9 +4727,9 @@ class _Misc(_BuiltInBase):
         Args:
             doc: The documentation to set.
             append: If true, the given documentation is added after the earlier
-              documentation instead of overwriting it.
+                documentation instead of overwriting it.
             separator: The separator to use between the old and the new
-              documentation when appending.
+                documentation when appending.
 
         The current test documentation is available as a built-in variable
         `${TEST DOCUMENTATION}`. This keyword can not be used in suite
@@ -4759,9 +4760,9 @@ class _Misc(_BuiltInBase):
             name: The name of the metadata to set.
             value: The metadata value.
             append: If true, the given `value` is added after the earlier
-              value instead of overwriting it.
+                value instead of overwriting it.
             separator: The separator to use between the old and the new
-              value when appending.
+                value when appending.
 
         The metadata of the current test is available as a built-in variable
         `${TEST METADATA}` in a Python dictionary. Notice that modifying this
@@ -4804,9 +4805,9 @@ class _Misc(_BuiltInBase):
             name: The name of the metadata to set.
             value: The metadata value.
             append: If true, the given `value` is added after the earlier
-              value instead of overwriting it.
+                value instead of overwriting it.
             separator: The separator to use between the old and the new
-              value when appending.
+                value when appending.
 
         This is an alias for [Set Test Metadata] that is more applicable when
         creating tasks, not tests.
@@ -4827,11 +4828,11 @@ class _Misc(_BuiltInBase):
         Args:
             doc: The documentation to set.
             append: If true, the given documentation is added after the earlier
-              documentation instead of overwriting it.
+                documentation instead of overwriting it.
             top: If true, modifies the documentation of the top level suite
-              instead of the current suite.
+                instead of the current suite.
             separator: The separator to use between the old and the new
-              documentation when appending.
+                documentation when appending.
 
         The documentation of the current suite is available as a built-in
         variable `${SUITE DOCUMENTATION}`.
@@ -4857,11 +4858,11 @@ class _Misc(_BuiltInBase):
             name: The name of the metadata to set.
             value: The metadata value.
             append: If true, the given `value` is added after the earlier
-              value instead of overwriting it.
+                value instead of overwriting it.
             top: If true, modifies metadata of the top level suite
-              instead of the current suite.
+                instead of the current suite.
             separator: The separator to use between the old and the new
-              value when appending.
+                value when appending.
 
         The metadata of the current suite is available as a built-in variable
         `${SUITE METADATA}` in a Python dictionary. Notice that modifying this
@@ -4941,10 +4942,10 @@ class _Misc(_BuiltInBase):
 
         Args:
             name: The name of the library to get. If the library has been
-              given a custom name using the ´AS` syntax, this name must be
-              the custom name, not the original library name.
+                given a custom name using the `AS` syntax, this name must be
+                the custom name, not the original library name.
             all: If true, a dictionary mapping all library names to instances
-              is returned
+                is returned
 
         Returns:
             The requested library instance or dictionary of instances.
@@ -5354,7 +5355,6 @@ def register_run_keyword(library, keyword, args_to_process=0, deprecation_warnin
      https://github.com/robotframework/robotframework/issues/2190.
 
      Args:
-
          library: Name of the library the keyword belongs to.
          keyword: Name of the keyword itself.
          args_to_process: How many arguments to process normally before

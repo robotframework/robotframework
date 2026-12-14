@@ -13,7 +13,7 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-""":mod:`robot.api` package exposes the public APIs of Robot Framework.
+"""[robot.api][] package exposes the public APIs of Robot Framework.
 
 Unless stated otherwise, the APIs exposed in this package are considered
 stable, and thus safe to use when building external tools on top of
@@ -22,70 +22,73 @@ Framework 3.2.
 
 Currently exposed APIs are:
 
-* :mod:`.logger` module for libraries' logging purposes.
+* [logger][robot.api.logger] module for libraries' logging purposes.
 
-* :mod:`.deco` module with decorators libraries can utilize.
+* [deco][robot.api.deco] module with decorators libraries can utilize.
 
-* :mod:`.exceptions` module containing exceptions that libraries can utilize for
+* [exceptions][robot.api.exceptions] module containing exceptions that libraries can utilize for
   reporting failures and other events. These exceptions can be imported also directly
-  via :mod:`robot.api` like ``from robot.api import SkipExecution``.
+  via [robot.api][] like `from robot.api import SkipExecution`.
 
-* :mod:`.interfaces` module containing optional base classes that can be used
+* [interfaces][robot.api.interfaces] module containing optional base classes that can be used
   when creating libraries and other extensions. New in Robot Framework 6.1.
 
-* :mod:`.console` module exposing built-in console loggers that external loggers
+* [console][robot.api.console] module exposing built-in console loggers that external loggers
   can extend. New in Robot Framework 7.5.
 
-* :mod:`.types` module with types exposed for libraries and other extensions.
+* [types][robot.api.types] module with types exposed for libraries and other extensions.
   New in Robot Framework 7.4.
 
-* :mod:`.parsing` module exposing the parsing APIs. This module is new in Robot
+* [parsing][robot.api.parsing] module exposing the parsing APIs. This module is new in Robot
   Framework 4.0. Various parsing related functions and classes were exposed
-  directly via :mod:`robot.api` already in Robot Framework 3.2, but they are
+  directly via [robot.api][] already in Robot Framework 3.2, but they are
   effectively deprecated and will be removed in the future.
 
-* :class:`~robot.running.model.TestSuite` class for creating executable
+* [TestSuite][robot.running.model.TestSuite] class for creating executable
   test suites programmatically and
-  :class:`~robot.running.builder.builders.TestSuiteBuilder` class
+  [TestSuiteBuilder][robot.running.builder.builders.TestSuiteBuilder] class
   for creating such suites based on existing test data on the file system.
 
-* :class:`~robot.model.visitor.SuiteVisitor` abstract class for processing testdata
+* [SuiteVisitor][robot.model.visitor.SuiteVisitor] abstract class for processing testdata
   before execution. This can be used as a base for implementing a pre-run
-  modifier that is taken into use with ``--prerunmodifier`` commandline option.
+  modifier that is taken into use with `--prerunmodifier` commandline option.
 
-* :func:`~robot.result.resultbuilder.ExecutionResult` factory method
+* [ExecutionResult][robot.result.resultbuilder.ExecutionResult] factory method
   for reading execution results from XML output files and
-  :class:`~robot.result.visitor.ResultVisitor` abstract class to ease
+  [ResultVisitor][robot.result.visitor.ResultVisitor] abstract class to ease
   further processing the results.
-  :class:`~robot.result.visitor.ResultVisitor` can also be used as a base
-  for pre-Rebot modifier that is taken into use with ``--prerebotmodifier``
+  [ResultVisitor][robot.result.visitor.ResultVisitor] can also be used as a base
+  for pre-Rebot modifier that is taken into use with `--prerebotmodifier`
   commandline option.
 
-* :class:`~robot.reporting.resultwriter.ResultWriter` class for writing
+* [ResultWriter][robot.reporting.resultwriter.ResultWriter] class for writing
   reports, logs, XML outputs, and XUnit files. Can write results based on
   XML outputs on the file system, as well as based on the result objects
-  returned by the :func:`~robot.result.resultbuilder.ExecutionResult` or
-  an executed :class:`~robot.running.model.TestSuite`.
+  returned by the [ExecutionResult][robot.result.resultbuilder.ExecutionResult] or
+  an executed [TestSuite][robot.running.model.TestSuite].
 
-* :class:`~robot.running.arguments.typeinfo.TypeInfo` class for parsing
+* [TypeInfo][robot.running.arguments.typeinfo.TypeInfo] class for parsing
   type hints and converting values based on them. New in Robot Framework 7.0.
 
-* :class:`~robot.conf.languages.Languages` and :class:`~robot.conf.languages.Language`
+* [Languages][robot.conf.languages.Languages] and [Language][robot.conf.languages.Language]
   classes for external tools that need to work with different translations.
   The latter is also the base class to use with custom translations.
 
-All of the above classes can be imported like::
+All of the above classes can be imported like:
 
-    from robot.api import ClassName
+```python
+from robot.api import ClassName
+```
 
-The public API intends to follow the `distributing type information specification
-<https://typing.readthedocs.io/en/latest/spec/distributing.html#distributing-type-information>`_
-originally specified in `PEP 484 <https://peps.python.org/pep-0484/>`_.
+The public API intends to follow the [distributing type information specification](https://typing.readthedocs.io/en/latest/spec/distributing.html#distributing-type-information)
+originally specified in [PEP 484](https://peps.python.org/pep-0484/).
 
 See documentations of the individual APIs for more details.
 
-.. tip:: APIs related to the command line entry points are exposed directly
-        via the :mod:`robot` root package.
+!!! tip
+
+    APIs related to the command line entry points are exposed directly
+    via the [robot][] root package.
 """
 
 from robot.conf.languages import Language as Language, Languages as Languages

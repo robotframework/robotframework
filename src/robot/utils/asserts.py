@@ -16,6 +16,7 @@
 """Convenience functions for testing both in unit and higher levels.
 
 Benefits:
+
   - Integrates 100% with unittest (see example below)
   - Can be easily used without unittest (using unittest.TestCase when you
     only need convenient asserts is not so nice)
@@ -26,6 +27,7 @@ Benefits:
     argument.
 
 Drawbacks:
+
   - unittest is not able to filter as much non-interesting traceback away
     as with its own methods because AssertionErrors occur outside.
 
@@ -34,64 +36,70 @@ which comes with the following license. Further information about unittest in
 general can be found from http://pyunit.sourceforge.net/. This module can be
 used freely in same terms as unittest.
 
-unittest license::
+unittest license:
 
-    Copyright (c) 1999-2003 Steve Purcell
-    This module is free software, and you may redistribute it and/or modify
-    it under the same terms as Python itself, so long as this copyright message
-    and disclaimer are retained in their original form.
+```text
+Copyright (c) 1999-2003 Steve Purcell
+This module is free software, and you may redistribute it and/or modify
+it under the same terms as Python itself, so long as this copyright message
+and disclaimer are retained in their original form.
 
-    IN NO EVENT SHALL THE AUTHOR BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT,
-    SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OF
-    THIS CODE, EVEN IF THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
-    DAMAGE.
+IN NO EVENT SHALL THE AUTHOR BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT,
+SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OF
+THIS CODE, EVEN IF THE AUTHOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGE.
 
-    THE AUTHOR SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT
-    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
-    PARTICULAR PURPOSE.  THE CODE PROVIDED HEREUNDER IS ON AN "AS IS" BASIS,
-    AND THERE IS NO OBLIGATION WHATSOEVER TO PROVIDE MAINTENANCE,
-    SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+THE AUTHOR SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE.  THE CODE PROVIDED HEREUNDER IS ON AN "AS IS" BASIS,
+AND THERE IS NO OBLIGATION WHATSOEVER TO PROVIDE MAINTENANCE,
+SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
+```
 
-Examples::
+Examples:
 
-    import unittest
-    from robot.utils.asserts import assert_equal
+```python
+import unittest
+from robot.utils.asserts import assert_equal
 
-    class MyTests(unittest.TestCase):
+class MyTests(unittest.TestCase):
 
-        def test_old_style(self):
-            self.assertEqual(1, 2, 'my msg')
-
-        def test_new_style(self):
-            assert_equal(1, 2, 'my msg')
-
-Example output::
-
-    FF
-    ======================================================================
-    FAIL: test_old_style (example.MyTests)
-    ----------------------------------------------------------------------
-    Traceback (most recent call last):
-      File "example.py", line 7, in test_old_style
+    def test_old_style(self):
         self.assertEqual(1, 2, 'my msg')
-    AssertionError: my msg
 
-    ======================================================================
-    FAIL: test_new_style (example.MyTests)
-    ----------------------------------------------------------------------
-    Traceback (most recent call last):
-      File "example.py", line 10, in test_new_style
+    def test_new_style(self):
         assert_equal(1, 2, 'my msg')
-      File "/path/to/robot/utils/asserts.py", line 181, in assert_equal
-        _report_inequality_failure(first, second, msg, values, '!=')
-      File "/path/to/robot/utils/asserts.py", line 229, in _report_inequality_failure
-        raise AssertionError(msg)
-    AssertionError: my msg: 1 != 2
+```
 
-    ----------------------------------------------------------------------
-    Ran 2 tests in 0.000s
+Example output:
 
-    FAILED (failures=2)
+```text
+FF
+======================================================================
+FAIL: test_old_style (example.MyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "example.py", line 7, in test_old_style
+    self.assertEqual(1, 2, 'my msg')
+AssertionError: my msg
+
+======================================================================
+FAIL: test_new_style (example.MyTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "example.py", line 10, in test_new_style
+    assert_equal(1, 2, 'my msg')
+  File "/path/to/robot/utils/asserts.py", line 181, in assert_equal
+    _report_inequality_failure(first, second, msg, values, '!=')
+  File "/path/to/robot/utils/asserts.py", line 229, in _report_inequality_failure
+    raise AssertionError(msg)
+AssertionError: my msg: 1 != 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=2)
+```
 """
 
 from .robottypes import type_name
