@@ -93,3 +93,53 @@ th, td {
 td:nth-child(2) {
     white-space: nowrap;
 }
+
+.admonition {
+    --admonition-color: #00b8d4;
+    --admonition-title-bg: rgba(0, 184, 212, 0.1);
+    margin: 1em 0;
+    border: 1px solid var(--admonition-color);
+    border-left-width: 0.25em;
+    border-radius: 0.2em;
+    box-shadow: 0 0.2em 0.5em rgba(0, 0, 0, 0.05), 0 0 0.05em rgba(0, 0, 0, 0.1);
+    background-color: var(--background-color);
+    overflow: hidden;
+}
+
+.admonition > p {
+    margin: 0.6em 0.8em;
+}
+
+.admonition > .admonition-title {
+    margin: 0;
+    padding: 0.5em 0.8em 0.5em 2.4em;
+    position: relative;
+    font-weight: bold;
+    background-color: var(--admonition-title-bg);
+}
+
+/* Info icon drawn with CSS mask so it follows the admonition color. */
+.admonition > .admonition-title::before {
+    content: "";
+    position: absolute;
+    left: 0.8em;
+    top: 50%;
+    width: 1.1em;
+    height: 1.1em;
+    transform: translateY(-50%);
+    background-color: var(--admonition-color);
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h-2V7h2m0 10h-2v-6h2m-1-9A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2Z"/></svg>') center / contain no-repeat;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 9h-2V7h2m0 10h-2v-6h2m-1-9A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2Z"/></svg>') center / contain no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+    .admonition {
+        --admonition-title-bg: rgba(0, 184, 212, 0.15);
+    }
+}
+
+.admonition > .admonition-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
