@@ -87,8 +87,8 @@ class Application:
             options (dict), arguments (list)
 
         Raises:
-            [Information][robot.errors.Information]: when --help or --version used
-            [DataError][robot.errors.DataError]: when parsing fails
+            Information: when --help or --version used
+            DataError: when parsing fails
         """
         return self._ap.parse_args(cli_args)
 

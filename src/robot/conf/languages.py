@@ -53,7 +53,7 @@ class Languages:
             add_english: If True, English is added automatically.
 
         Raises:
-            [DataError][robot.errors.DataError]: if a given language is not found.
+            DataError: if a given language is not found.
 
         [add_language][robot.conf.languages.Languages.add_language] can be used to add languages after initialization.
         """
@@ -88,7 +88,7 @@ class Languages:
                 path of a language module to load, or a [Language][robot.conf.languages.Language] instance.
 
         Raises:
-            [DataError][robot.errors.DataError]: if the language is not found.
+            DataError: if the language is not found.
 
         Language codes and names are passed to [Language.from_name][robot.conf.languages.Language.from_name].
         Language modules are imported and [Language][robot.conf.languages.Language] subclasses in them
