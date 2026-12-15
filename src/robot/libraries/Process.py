@@ -911,7 +911,7 @@ class Process:
 
         Args:
             handle: Process handle or alias. Uses the current [active process]
-              by default.
+                by default.
 
         Returns:
             `True` if the process is still running and `False` otherwise.
@@ -927,7 +927,7 @@ class Process:
 
         Args:
             handle: Process handle or alias. Uses the current [active process]
-              by default.
+                by default.
             error_message: Message used if verification fails.
 
         Raises:
@@ -945,7 +945,7 @@ class Process:
 
         Args:
             handle: Process handle or alias. Uses the current [active process]
-              by default.
+                by default.
             error_message: Message used if verification fails.
 
         Raises:
@@ -964,7 +964,7 @@ class Process:
 
         Args:
             handle: Process handle or alias. Uses the current [active process]
-              by default.
+                by default.
             timeout: Maximum time to wait for the process.
             on_timeout: What to do if the process does not end within the `timeout`.
 
@@ -1073,7 +1073,7 @@ class Process:
 
         Args:
             handle: Process handle or alias. Uses the current [active process]
-            by default.
+                by default.
             kill: Whether to forcefully kill the process.
 
         Returns:
@@ -1081,7 +1081,7 @@ class Process:
 
         Raises:
             RuntimeError: If terminating processes is not supported by the
-              used Python version, or if forceful kill fails.
+                used Python version, or if forceful kill fails.
 
         By default, first tries to stop the process gracefully. If the process
         does not stop in 30 seconds, or the `kill` argument is given a true
@@ -1169,7 +1169,7 @@ class Process:
         Args:
             signal: The signal to send, either as an integer or signal name.
             handle: Process handle or alias. Uses the current [active process]
-              by default.
+                by default.
             group: Whether to send the signal to the whole process group.
 
         Signal can be specified either as an integer as a signal name. In the
@@ -1228,7 +1228,7 @@ class Process:
 
         Args:
             handle: Process handle or alias. Uses the current [active process]
-              by default.
+                by default.
 
         Returns:
             Process ID as an integer.
@@ -1244,7 +1244,7 @@ class Process:
 
         Args:
             handle: Process handle or alias. Uses the current [active process]
-              by default.
+                by default.
 
         Returns:
             The underlying [subprocess.Popen] object.
@@ -1268,7 +1268,7 @@ class Process:
 
         Args:
             handle: Process handle or alias. Uses the current [active process]
-              by default.
+                by default.
             rc: If true, return the return code.
             stdout: If true, return the standard output.
             stderr: If true, return the standard error.
