@@ -318,14 +318,14 @@ class Telnet:
             newline: Default newline used by [Write].
             prompt: Default prompt used by [Read Until Prompt] and [Login].
             prompt_is_regexp: When true, the prompt is considered to be
-              a regular expression by default.
+                a regular expression by default.
             encoding: Default encoding used for writing and reading.
             encoding_errors: Default error handler used with encoding.
             default_log_level: Default log level used for logging.
             window_size: Default terminal window size for negotiation.
             environ_user: Default `USER` environment variable value.
             terminal_emulation: When true, [terminal emulation] is enabled
-              by default.
+                by default.
             terminal_type: Default terminal type for negotiation.
             telnetlib_log_level: Default log level for the underlying `telnetlib`.
             connection_timeout: Default timeout used when opening connections.
@@ -435,7 +435,7 @@ class Telnet:
             newline: Newline used by [Write].
             prompt: Prompt used by [Read Until Prompt] and [Login].
             prompt_is_regexp: When true, the problem is considered to be a regular
-              expression.
+                expression.
             encoding: Encoding used for writing and reading.
             encoding_errors: Error handler used with encoding.
             default_log_level: Default log level used for logging.
@@ -699,7 +699,7 @@ class TelnetConnection(telnetlib.Telnet):
 
         Args:
             prompt: Prompt to wait for when reading output with [Read Until Prompt]
-              and [Login].
+                and [Login].
             prompt_is_regexp: Whether the prompt is a regular expression.
 
         Returns:
@@ -1217,7 +1217,7 @@ class TelnetConnection(telnetlib.Telnet):
 
         Args:
             *expected: Regular expression patterns to wait for. The last argument
-              can optionally be a log level.
+                can optionally be a log level.
 
         Returns:
             Output up to and including the first matching regular expression.

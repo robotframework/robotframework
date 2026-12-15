@@ -751,7 +751,7 @@ class _List:
             list2: The second list.
             msg: Optional custom error message.
             values: When true, the default error message is added at the end of
-              the possible custom error message.
+                the possible custom error message.
             names: Optional names for indices shown in the error message.
             ignore_order: Whether to ignore the order of elements.
             ignore_case: Whether to ignore case in comparison.
@@ -862,7 +862,7 @@ class _List:
             list2: The list whose values should be found.
             msg: Optional custom error message.
             values: When true, the default error message is added at the end of
-              the possible custom error message.
+                the possible custom error message.
             ignore_case: Whether to ignore case in comparison.
 
         The order of values and the number of values are not taken into
@@ -951,7 +951,7 @@ class _Dictionary:
 
         Raises:
             ValueError: If `key_value_pairs` does not contain an even number
-              of arguments.
+                of arguments.
 
         If given items already exist in the dictionary, their values are updated.
 
