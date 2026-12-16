@@ -297,8 +297,8 @@ Options
                           tag:<pattern>:  flatten matched keywords using same
                                    matching rules as with
                                    `--removekeywords tag:<pattern>`
-    --nostatusrc          Sets the return code to zero regardless of failures
-                          in test cases. Error codes are returned normally.
+    --nostatusrc          Returns zero for test failures and --exitonerror.
+                          Other error codes are returned normally.
     --dryrun              Verifies test data and runs tests so that library
                           keywords are not executed.
  -X --exitonfailure       Stops test execution if any test fails.
@@ -415,8 +415,9 @@ ROBOT_INTERNAL_TRACES     When set to any non-empty value, Robot Framework's
 Return Codes
 ============
 
-0                         All tests passed.
-1-249                     Returned number of tests failed.
+0                         No failed tests or fatal execution errors.
+1-249                     Number of failed tests, or 1 for an execution error
+                          with --exitonerror when no tests failed.
 250                       250 or more failures.
 251                       Help or version information printed.
 252                       Invalid data or command line options.
@@ -494,6 +495,7 @@ class RobotFramework(Application):
             librarylogger.LOGGING_THREADS[0] = current_thread().name
             try:
                 result = suite.run(settings)
+                execution_error = LOGGER.error_occurred
             finally:
                 text.MAX_ERROR_LINES = old_max_error_lines
                 text.MAX_ASSIGN_LENGTH = old_max_assign_length
@@ -504,7 +506,15 @@ class RobotFramework(Application):
             if settings.log or settings.report or settings.xunit:
                 writer = ResultWriter(settings.output if settings.log else result)
                 writer.write_results(settings.get_rebot_settings())
-        return result.return_code
+        rc = result.return_code
+        if (
+            rc == 0
+            and execution_error
+            and settings.exit_on_error
+            and settings.status_rc
+        ):
+            return 1
+        return rc
 
     def validate(self, options, arguments):
         return self._filter_options_without_value(options), arguments
@@ -581,10 +591,10 @@ def run(*tests, **options):
     file-like object as special keyword arguments ``stdout`` and ``stderr``,
     respectively.
 
-    A return code is returned similarly as when running on the command line.
-    Zero means that tests were executed and no test failed, values up to 250
-    denote the number of failed tests, and values between 251-255 are for other
-    statuses documented in the Robot Framework User Guide.
+    The return code follows the command line rules. Failed tests are counted
+    up to 250. With ``exitonerror=True``, an execution error returns 1 when no
+    tests failed. Use ``nostatusrc=True`` to suppress these nonzero statuses.
+    Codes 251-255 denote other outcomes documented in the User Guide.
 
     Example::
 

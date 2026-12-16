@@ -69,6 +69,14 @@ class TestRun(RunningTestCase):
         assert_equal(run_without_outputs(self.data, name="New Name"), 1)
         self._assert_outputs([("Pass And Fail", 2), ("New Name", 2), (LOG, 0)])
 
+    def test_execution_error_is_reset_between_runs(self):
+        passing = join(ROOT, "atest", "testdata", "misc", "normal.robot")
+        listener = join(ROOT, "atest", "testdata", "cli", "error", "EndTestError.py")
+        assert_equal(
+            run_without_outputs(passing, listener=listener, exitonerror=True), 1
+        )
+        assert_equal(run_without_outputs(passing, exitonerror=True), 0)
+
     def test_run_fail(self):
         assert_equal(run(self.data, outputdir=TEMP), 1)
         self._assert_outputs(stdout=[("Pass And Fail", 2), (LOG, 1)])

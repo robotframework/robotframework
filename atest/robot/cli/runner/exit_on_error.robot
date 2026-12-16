@@ -3,6 +3,7 @@ Resource          atest_resource.robot
 
 *** Variables ***
 ${MESSAGE}        Error occurred and exit-on-error mode is in use.
+${LISTENER}       --listener "${DATADIR}/cli/error/EndTestError.py"
 
 *** Test Cases ***
 Parsing error
@@ -36,7 +37,38 @@ With --SkipTeardownOnExit
     Skipped due to error    After Error   First One    Second One
     Teardowns not executed    Runtime Error
 
+Error after the final test has passed
+    ${result} =    Run Tests    --exitonerror ${LISTENER}    misc/normal.robot
+    Should Be Equal    ${SUITE.status}    PASS
+    Check Test Case    Second One    PASS
+    Should Contain    ${result.stderr}    Error from the final end_test callback.
+    Should Be Equal As Integers    ${result.rc}    1
+
+Late error return code options
+    [Template]    Verify Late Error Return Code
+    ${EMPTY}                             0
+    --exitonerror --nostatusrc           0
+    --exitonerror --output NONE          1
+
+Warning after the final test has passed
+    ${result} =    Run Tests Without Processing Output
+    ...    --exitonerror --listener "${DATADIR}/cli/error/EndTestError.py;WARN"    misc/normal.robot
+    Should Contain    ${result.stderr}    Warning from the final end_test callback.
+    Should Be Equal As Integers    ${result.rc}    0
+
+Late error preserves the failure count
+    ${result} =    Run Tests    --exitonerror ${LISTENER}
+    ...    misc/pass_and_fail.robot misc/pass_and_fail.robot misc/normal.robot
+    Should Contain    ${result.stderr}    Error from the final end_test callback.
+    Should Be Equal As Integers    ${result.rc}    2
+
 *** Keywords ***
+Verify Late Error Return Code
+    [Arguments]    ${options}    ${rc}
+    ${result} =    Run Tests Without Processing Output    ${LISTENER} ${options}    misc/normal.robot
+    Should Contain    ${result.stderr}    Error from the final end_test callback.
+    Should Be Equal As Integers    ${result.rc}    ${rc}
+
 Executed normally
     [Arguments]    @{tests}
     FOR    ${name}    IN    @{tests}
