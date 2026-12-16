@@ -13,17 +13,18 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-import os
 import sys
 
-from .encodingsniffer import get_console_encoding, get_system_encoding
+from .encodingsniffer import (
+    get_console_encoding, get_python_io_encoding, get_system_encoding
+)
 from .misc import isatty
 from .unic import safe_str
 
 CONSOLE_ENCODING = get_console_encoding()
 SYSTEM_ENCODING = get_system_encoding()
 CUSTOM_ENCODINGS = {"CONSOLE": CONSOLE_ENCODING, "SYSTEM": SYSTEM_ENCODING}
-PYTHONIOENCODING = os.getenv("PYTHONIOENCODING")
+PYTHONIOENCODING = get_python_io_encoding()
 
 
 def console_decode(string, encoding=CONSOLE_ENCODING):

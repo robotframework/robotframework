@@ -118,3 +118,17 @@ def _is_valid(encoding):
         return False
     else:
         return True
+
+
+def get_python_io_encoding():
+    return _get_python_io_encoding(os.getenv("PYTHONIOENCODING"))
+
+
+def _get_python_io_encoding(value):
+    # PYTHONIOENCODING can be in format `encoding:errors` and both parts are
+    # optional. Only the encoding is relevant here.
+    # https://docs.python.org/3/using/cmdline.html#envvar-PYTHONIOENCODING
+    if not value:
+        return None
+    encoding = value.split(":")[0].strip()
+    return encoding if _is_valid(encoding) else None
