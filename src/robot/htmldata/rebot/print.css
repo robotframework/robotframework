@@ -13,7 +13,8 @@ a:link, a:visited {
     width: 100%;
 }
 #generated-ago, #top-right-header, #normal-selector, #search-buttons,
-.folding-button, .expand, .hidden, .details-col-toggle {
+.folding-button, .expand, .hidden, .details-col-toggle,
+.details-col-resizer {
     display: none;
 }
 .element-header-text, .children {
