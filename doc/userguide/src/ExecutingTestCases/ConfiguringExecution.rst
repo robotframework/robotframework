@@ -121,6 +121,26 @@ __ `Supported file formats`_
 
 .. note:: :option:`--parseinclude` is new in Robot Framework 6.1.
 
+Excluding files by name or path
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use :option:`--parseexclude` to skip files when executing a directory.
+The option accepts the same case-insensitive file names, paths, directory
+paths and glob patterns as :option:`--parseinclude`. Use the option multiple
+times to exclude files matching any of the patterns.
+
+This command skips matching files anywhere under `tests` and skips all files
+under `tests/experimental`.
+
+.. code:: bash
+
+    robot --parseexclude "draft*.robot" --parseexclude tests/experimental tests
+
+Exclusions take precedence over inclusions and apply to suite initialization
+files as well. Files supplied directly as execution arguments bypass these
+filters. Use :option:`--parseinclude` or :option:`--extension` to enable
+additional file extensions.
+
 Selecting files by extension
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
