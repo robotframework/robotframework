@@ -7,6 +7,8 @@ Resource          atest_resource.robot
 
 *** Variables ***
 ${TEST FILE}      %{TEMPDIR}${/}signal-tests.txt
+${DRY RUN DATA}    ${DATADIR}/running/stopping_with_signal/dry_run.robot
+${PENDING STOP}    ${DATADIR}/running/stopping_with_signal/PendingStop.py
 
 *** Test Cases ***
 SIGINT Signal Should Stop Test Execution Gracefully
@@ -110,7 +112,41 @@ Signal handler is reset after execution
     Should Contain X Times    ${result.stdout}    Execution terminated by signal    count=1
     Should Be Equal    ${result.rc}    ${0}
 
+Dry Run Stops On Pending Signal Before Test Body
+    [Tags]    no-windows
+    Check Dry Run Stops On Pending Signal    test    SIGINT
+
+Dry Run Stops On Pending Signal In Nested Keyword
+    [Tags]    no-windows
+    Check Dry Run Stops On Pending Signal    keyword    SIGTERM
+
+Dry Run Stops On Pending Signal From Final Keyword
+    [Tags]    no-windows
+    Check Dry Run Stops On Pending Signal    final    SIGINT
+
+Dry Run Validates Nested Keywords Without A Signal
+    ${result} =    Run Tests    --dryrun    "${DRY RUN DATA}"
+    Should Be Equal    ${result.rc}    ${0}
+    Should Contain Tests    ${SUITE}    First    Second
+    ${first} =    Get Test Case    First
+    Check Keyword Data    ${first[0, 0, 0]}    BuiltIn.No Operation    status=NOT RUN
+
 *** Keywords ***
+Check Dry Run Stops On Pending Signal
+    [Arguments]    ${boundary}    ${signum}
+    ${result} =    Run Tests    --dryrun --listener "${PENDING STOP}:${boundary}:${signum}"    "${DRY RUN DATA}"
+    Should Be Equal    ${result.rc}    ${2}
+    Should Contain X Times    ${result.stdout}    Execution terminated by signal    count=1
+    Should Contain X Times    ${result.stderr}    Second signal will force exit.    count=1
+    Should Contain Tests    ${SUITE}
+    ...    First=FAIL:Execution terminated by signal
+    ...    Second=FAIL:Test execution stopped due to a fatal error.
+    ${first} =    Get Test Case    First
+    ${second} =    Get Test Case    Second
+    Should Contain    ${second.tags}    robot:exit
+    Check Keyword Data    ${first.teardown[0]}    BuiltIn.No Operation    status=NOT RUN
+    Check Keyword Data    ${SUITE.teardown[0]}    BuiltIn.No Operation    status=NOT RUN
+
 Start And Send Signal
     [Arguments]    ${datasource}    ${signals}    ${sleep}=0s    @{extra options}
     Remove File    ${TEST FILE}
