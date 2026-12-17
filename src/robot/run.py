@@ -105,6 +105,10 @@ Options
                           - a file path like `path/to/example.robot`, or
                           - a directory path like `path/to/example` to parse
                             all files in that directory, recursively.
+    --parseexclude pattern *  Skip matching files when executing a directory.
+                          Patterns work like with --parseinclude. Exclusions
+                          take precedence over inclusions and do not affect
+                          files given as individual arguments.
  -N --name name           Set the name of the top level suite. By default the
                           name is created based on the executed file or
                           directory.
@@ -471,6 +475,7 @@ class RobotFramework(Application):
         builder = TestSuiteBuilder(
             included_extensions=settings.extension,
             included_files=settings.parse_include,
+            excluded_files=settings.parse_exclude,
             custom_parsers=settings.parsers,
             rpa=settings.rpa,
             lang=settings.languages,

@@ -121,9 +121,11 @@ class SuiteStructureBuilder:
         self,
         extensions: Sequence[str] = (".robot", ".rbt", ".robot.rst", ".robot.md"),
         included_files: Sequence[str] = (),
+        excluded_files: Sequence[str] = (),
     ):
         self.extensions = ValidExtensions(extensions, included_files)
         self.included_files = IncludedFiles(included_files)
+        self.excluded_files = IncludedFiles(excluded_files) if excluded_files else None
 
     def build(self, *paths: Path) -> SuiteStructure:
         if len(paths) == 1:
@@ -138,7 +140,9 @@ class SuiteStructureBuilder:
     def _build_directory(self, path: Path) -> SuiteStructure:
         structure = SuiteDirectory(self.extensions, path)
         for item in self._list_dir(path):
-            if self._is_init_file(item):
+            if self.excluded_files and self.excluded_files.match(item):
+                LOGGER.info(f"Ignoring file or directory '{item}'.")
+            elif self._is_init_file(item):
                 if structure.init_file:
                     # TODO: This error should fail parsing for good.
                     LOGGER.error(f"Ignoring second test suite init file '{item}'.")
