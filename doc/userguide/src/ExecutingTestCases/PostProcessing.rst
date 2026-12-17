@@ -114,6 +114,13 @@ meaningful name::
 
 __ `Specifying test data to be executed`_
 
+When combining results, Rebot omits child suites from inputs with no tests
+or tasks. The new top-level suite contains the remaining inputs, even if
+only one remains. Use :option:`--processemptysuite` to keep empty inputs
+or to process results when all inputs are empty.
+
+.. note:: Omitting empty inputs when combining results is new in Robot Framework 7.5.2.
+
 Merging results
 ---------------
 
