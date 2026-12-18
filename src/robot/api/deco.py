@@ -13,15 +13,23 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 
-from typing import Any, Callable, Literal, overload, Sequence, TypeVar, Union
+from typing import Any, Callable, Literal, overload, Protocol, Sequence, TypeVar, Union
 
 from .interfaces import TypeHints
 
 F = TypeVar("F", bound=Callable[..., Any])
 K = TypeVar("K", bound=Callable[..., Any])
 L = TypeVar("L", bound=type)
-KeywordDecorator = Callable[[K], K]
-LibraryDecorator = Callable[[L], L]
+
+
+class KeywordDecorator(Protocol):
+    def __call__(self, func: K, /) -> K: ...
+
+
+class LibraryDecorator(Protocol):
+    def __call__(self, func: L, /) -> L: ...
+
+
 Scope = Literal["GLOBAL", "SUITE", "TEST", "TASK"]
 Converter = Union[Callable[[Any], Any], Callable[[Any, Any], Any]]
 DocFormat = Literal["ROBOT", "MARKDOWN", "HTML", "TEXT", "REST"]
