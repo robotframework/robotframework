@@ -62,12 +62,12 @@ class Timeout(Sortable):
     def start(self):
         if self.timeout is None:
             raise ValueError("Cannot start inactive timeout.")
-        self.start_time = time.time()
+        self.start_time = time.monotonic()
 
     def time_left(self) -> float:
         if self.start_time < 0:
             raise ValueError("Timeout is not started.")
-        return self.timeout - (time.time() - self.start_time)
+        return self.timeout - (time.monotonic() - self.start_time)
 
     def timed_out(self) -> bool:
         return self.time_left() <= 0
