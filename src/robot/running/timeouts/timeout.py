@@ -43,7 +43,7 @@ class Timeout(Sortable):
         if start:
             self.start()
         else:
-            self.start_time = -1
+            self.start_time = None
 
     def _parse(self, timeout, variables) -> "float | None":
         if not timeout:
@@ -65,7 +65,7 @@ class Timeout(Sortable):
         self.start_time = time.monotonic()
 
     def time_left(self) -> float:
-        if self.start_time < 0:
+        if self.start_time is None:
             raise ValueError("Timeout is not started.")
         return self.timeout - (time.monotonic() - self.start_time)
 
@@ -92,7 +92,7 @@ class Timeout(Sortable):
 
     def get_message(self):
         kind = self.kind.title()
-        if self.start_time < 0:
+        if self.start_time is None:
             return f"{kind} timeout not active."
         left = self.time_left()
         if left > 0:
