@@ -67,7 +67,9 @@ class TestTimer(unittest.TestCase):
             assert_true(tout.time_left() > 29)
             assert_false(tout.timed_out())
             msg = tout.get_message()
-        assert_true(msg.startswith("Test timeout 30 seconds active. 29."), msg)
+        assert_true(msg.startswith("Test timeout 30 seconds active. "), msg)
+        left = float(msg.split()[-3])
+        assert_true(29 < left <= 30, msg)
 
     def test_not_started(self):
         assert_raises_with_msg(
