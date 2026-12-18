@@ -88,8 +88,8 @@ class Languages:
         """
         if isinstance(lang, Language):
             languages = [lang]
-        elif isinstance(lang, Path) or self._exists(Path(lang)):
-            languages = self._import_language_module(Path(lang))
+        elif isinstance(lang, Path):
+            languages = self._import_language_module(lang)
         else:
             try:
                 languages = [Language.from_name(lang)]
@@ -102,9 +102,9 @@ class Languages:
             self._add_language(lang)
         self._bdd_prefix_regexp = None
 
-    def _exists(self, path: Path):
+    def _is_py_file(self, path: Path):
         try:
-            return path.exists()
+            return path.is_file() and path.suffix.lower() == ".py"
         except OSError:  # Can happen on Windows w/ Python < 3.10.
             return False
 
@@ -192,7 +192,7 @@ class Languages:
 
         if isinstance(name_or_path, Path):
             name_or_path = name_or_path.absolute()
-        elif self._exists(Path(name_or_path)):
+        elif self._is_py_file(Path(name_or_path)):
             name_or_path = Path(name_or_path).absolute()
         module = Importer("language file").import_module(name_or_path)
         return [value() for _, value in inspect.getmembers(module, is_language)]
