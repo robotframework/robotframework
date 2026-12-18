@@ -1,6 +1,7 @@
 import os
 import time
 import unittest
+from unittest import mock
 
 from thread_resources import failing, MyException, passing, returning, sleeping
 
@@ -58,6 +59,17 @@ class TestTimer(unittest.TestCase):
         time.sleep(0.02)
         assert_true(tout.time_left() < 0)
         assert_true(tout.timed_out())
+
+    def test_wall_clock_jump_does_not_change_time_left(self):
+        tout = TestTimeout("30s", start=True)
+        jumped = time.time() + 21
+        with mock.patch("time.time", return_value=jumped):
+            assert_true(tout.time_left() > 29)
+            assert_false(tout.timed_out())
+            msg = tout.get_message()
+        assert_true(msg.startswith("Test timeout 30 seconds active. "), msg)
+        left = float(msg.split()[-3])
+        assert_true(29 < left <= 30, msg)
 
     def test_not_started(self):
         assert_raises_with_msg(
@@ -221,7 +233,7 @@ class TestMessage(unittest.TestCase):
 
     def test_failed_default(self):
         tout = TestTimeout("1s")
-        tout.start_time = time.time() - 2
+        tout.start_time = time.monotonic() - 2
         assert_equal(tout.get_message(), "Test timeout 1 second exceeded.")
 
 

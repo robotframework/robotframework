@@ -901,9 +901,9 @@ class DurationLimit(WhileLimit):
         self.start_time = None
 
     def __enter__(self):
-        if not self.start_time:
-            self.start_time = time.time()
-        if time.time() - self.start_time > self.max_time:
+        if self.start_time is None:
+            self.start_time = time.monotonic()
+        if time.monotonic() - self.start_time > self.max_time:
             self.limit_exceeded()
 
     def __str__(self):
