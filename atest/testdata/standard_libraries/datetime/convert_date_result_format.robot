@@ -7,6 +7,8 @@ Variables         datesandtimes.py
 ${DT}                 ${datetime(2018, 11, 22, 13, 13, 42)}
 ${DT w/ MILLIS}       ${datetime(2018, 11, 22, 13, 13, 42, 123000)}
 ${DT w/ MICRO}        ${datetime(2018, 11, 22, 13, 13, 42, 123456)}
+${REPEATED HOUR}      ${datetime(2024, 11, 3, 1, 30, fold=1)}
+${REPEATED w/ MS}     ${REPEATED HOUR.replace(microsecond=500000)}
 
 *** Test Cases ***    INPUT                      FORMAT               OUTPUT                     INPUT FORMAT
 Timestamp             2014-04-24 21:45:12.123    timeSTAMP            2014-04-24 21:45:12.123
@@ -71,8 +73,11 @@ Excluding milliseconds
                       ${DT w/ MICRO}             datetime             ${datetime(2018, 11, 22, 13, 13, 42)}
                       ${EPOCH + 0.123}           datetime             ${datetime(2018, 11, 22, 13, 13, 42)}
                       ${EPOCH + 0.500}           datetime             ${datetime(2018, 11, 22, 13, 13, 43)}
+                      ${REPEATED HOUR}           datetime             ${REPEATED HOUR}
+                      ${REPEATED w/ MS}          datetime             ${REPEATED HOUR.replace(second=1)}
                       ${EPOCH + 0.123}           epoch                ${EPOCH}
                       ${EPOCH + 0.500}           epoch                ${EPOCH + 1}
+                      ${REPEATED HOUR}           epoch                ${REPEATED HOUR.timestamp()}
 
 Epoch is float regardless are millis included or not
                       [Template]    Epoch time format should be
@@ -91,6 +96,9 @@ Date Conversion Should Succeed Without Milliseconds
     [Arguments]    ${input}    ${output_format}    ${expected}
     ${ts} =    Convert Date    ${input}    ${output_format}    exclude_millis=True
     Should Be Equal    ${ts}    ${expected}
+    IF    $output_format == 'datetime'
+        Should Be Equal    ${ts.fold}    ${expected.fold}
+    END
 
 Epoch time format should be
     [Arguments]    ${input}    ${expected}    ${millis}
