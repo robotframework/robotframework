@@ -758,7 +758,10 @@ class Date:
         dt = self.datetime
         if not millis:
             secs = 1 if dt.microsecond >= 5e5 else 0
-            dt = dt.replace(microsecond=0) + datetime.timedelta(seconds=secs)
+            # Adding even a zero timedelta resets the fold of a repeated hour.
+            dt = (dt + datetime.timedelta(seconds=secs)).replace(
+                microsecond=0, fold=dt.fold
+            )
         if "%" in format:
             return self._convert_to_custom_timestamp(dt, format)
         format = format.lower()
