@@ -693,7 +693,9 @@ themselves do not fail tests or affect execution otherwise. If
 :option:`--exitonerror` option is used, however, all such errors are considered
 fatal and execution stopped so that remaining tests are marked failed. With
 parsing errors encountered before execution even starts, this means that no
-tests are actually run.
+tests are actually run. If an error occurs after the last test has passed, such
+as in a listener's ``end_test`` method, the test keeps its ``PASS`` status. The
+`return code`_ still indicates an error.
 
 .. note:: Also logging something with the `ERROR` `log level`_ is considered
           an error and stops the execution if the :option:`--exitonerror` option

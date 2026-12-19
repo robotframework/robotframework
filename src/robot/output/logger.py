@@ -165,6 +165,11 @@ class Logger(AbstractLogger):
     def disable_message_cache(self):
         self._message_cache = None
 
+    @property
+    def error_occurred(self):
+        """Whether an ERROR message has been logged since the logger was reset."""
+        return self._error_occurred
+
     def register_error_listener(self, listener):
         self._error_listener = listener
         if self._error_occurred:
