@@ -498,7 +498,7 @@ class _Converter(_BuiltInBase):
         Returns:
             The converted string.
 
-        Strings are also [NFC normalized][NFC].
+        Strings are also [NFC normalized](https://en.wikipedia.org/wiki/Unicode_equivalence).
 
         Use `Encode String To Bytes` and `Decode Bytes To String` keywords
         in the String library if you need to convert between Unicode and byte
@@ -1270,7 +1270,7 @@ class _Verify(_BuiltInBase):
         `strip_spaces` and `collapse_spaces` can be used for normalizing
         values before comparison.
 
-        Strings are always [NFC normalized][NFC].
+        Strings are always [NFC normalized](https://en.wikipedia.org/wiki/Unicode_equivalence).
         """
         self._log_types_at_info_if_different(first, second)
         first = safe_str(first)
@@ -1315,7 +1315,7 @@ class _Verify(_BuiltInBase):
         `strip_spaces` and `collapse_spaces` can be used for normalizing
         values before comparison.
 
-        Strings are always [NFC normalized][NFC].
+        Strings are always [NFC normalized](https://en.wikipedia.org/wiki/Unicode_equivalence).
         """
         self._log_types_at_info_if_different(first, second)
         first = safe_str(first)

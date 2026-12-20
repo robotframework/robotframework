@@ -13,4 +13,4 @@ build:
     python: "3.12"
   commands:
     - pip install -r doc/api/requirements.txt
-    - properdocs build -f doc/api/properdocs.yml -d $READTHEDOCS_OUTPUT/html
+    - properdocs build -f doc/api/properdocs.yml --strict -d $READTHEDOCS_OUTPUT/html

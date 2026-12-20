@@ -47,6 +47,7 @@ def generate_api_docs(nav: mkdocs_gen_files.Nav):
 
 nav = mkdocs_gen_files.Nav()
 nav["Introduction"] = "index.md"
+mkdocs_gen_files.set_edit_path("index.md", "doc/api/docs/index.md")
 generate_api_docs(nav)
 with mkdocs_gen_files.open("nav.md", "w") as file:
     file.writelines(nav.build_literate_nav())
