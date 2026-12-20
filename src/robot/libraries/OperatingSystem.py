@@ -1775,6 +1775,7 @@ class OperatingSystem:
         pattern: "str | None" = None,
         absolute: bool = False,
     ) -> "list[str]":
+        path = self._absnorm(path)
         return [
             item
             for item in self._list_dir(path, pattern, absolute)
@@ -1787,6 +1788,7 @@ class OperatingSystem:
         pattern: "str | None" = None,
         absolute: bool = False,
     ) -> "list[str]":
+        path = self._absnorm(path)
         return [
             item
             for item in self._list_dir(path, pattern, absolute)
