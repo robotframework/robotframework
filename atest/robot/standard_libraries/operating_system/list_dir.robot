@@ -47,6 +47,9 @@ List Directory With Absolute
     Verify List Message    ${tc[2]}    2 files        \n${BASE}${/}${F1}\n${BASE}${/}${F2}
     Verify List Message    ${tc[4]}    1 directory    \n${BASE}${/}${DIR}
 
+List and count files and directories with tilde in path
+    Check Test Case    ${TESTNAME}
+
 *** Keywords ***
 Verify List And Count Messages
     [Arguments]    ${kw}    ${count}    ${files}=
