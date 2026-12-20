@@ -1,0 +1,31 @@
+name: API docs
+
+on:
+  push:
+    paths:
+      - '.github/workflows/api_docs.yml'
+      - 'doc/api/**'
+      - 'src/**'
+  pull_request:
+    paths:
+      - '.github/workflows/api_docs.yml'
+      - 'doc/api/**'
+      - 'src/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build API docs
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: python -m pip install -r doc/api/requirements.txt
+
+      - name: Build API docs
+        run: properdocs build -f doc/api/properdocs.yml --strict
