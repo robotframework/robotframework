@@ -3313,10 +3313,10 @@ class _RunKeyword(_BuiltInBase):
         if timeout <= 0:
             logger.info(f"Keyword '{name}' repeated zero times.")
         round = 0
-        maxtime = time.time() + timeout
-        while time.time() < maxtime:
+        maxtime = time.monotonic() + timeout
+        while time.monotonic() < maxtime:
             round += 1
-            remaining = secs_to_timestr(maxtime - time.time(), compact=True)
+            remaining = secs_to_timestr(maxtime - time.monotonic(), compact=True)
             logger.info(f"Repeating keyword, round {round}, {remaining} remaining.")
             yield name, args
 
@@ -3381,7 +3381,8 @@ class _RunKeyword(_BuiltInBase):
         output files. It is possible to remove unnecessary keywords from
         the outputs using the `--remove-keywords WUKS` command line option.
         """
-        maxtime = count = -1
+        maxtime = None
+        count = -1
         try:
             count = self._get_repeat_count(retry, require_postfix=True)
         except ValueError:
@@ -3389,7 +3390,7 @@ class _RunKeyword(_BuiltInBase):
                 timeout = timestr_to_secs(retry)
             except ValueError:
                 raise ValueError(f"Invalid retry value '{retry}'.")
-            maxtime = time.time() + timeout
+            maxtime = time.monotonic() + timeout
             message = f"for {secs_to_timestr(timeout)}"
         else:
             if count <= 0:
@@ -3405,7 +3406,7 @@ class _RunKeyword(_BuiltInBase):
             strict_interval = True
         retry_interval = sleep_time = timestr_to_secs(retry_interval)
         while True:
-            start_time = time.time()
+            start_time = time.monotonic()
             try:
                 return self.run_keyword(name, *args)
             except ExecutionFailed as err:
@@ -3413,7 +3414,7 @@ class _RunKeyword(_BuiltInBase):
                 if err.dont_continue or err.skip:
                     raise
                 count -= 1
-                if time.time() > maxtime > 0 or count == 0:
+                if count == 0 or (maxtime is not None and time.monotonic() > maxtime):
                     name = self._variables.replace_scalar(name)
                     raise AssertionError(
                         f"Keyword '{name}' failed after retrying {message}. "
@@ -3421,7 +3422,7 @@ class _RunKeyword(_BuiltInBase):
                     )
             finally:
                 if strict_interval:
-                    execution_time = time.time() - start_time
+                    execution_time = time.monotonic() - start_time
                     sleep_time = retry_interval - execution_time
                     if sleep_time < 0:
                         logger.warn(
@@ -3928,9 +3929,9 @@ class _Misc(_BuiltInBase):
         # time.sleep can't be stopped in windows
         # to ensure that we can signal stop (with timeout)
         # split sleeping to small pieces
-        endtime = time.time() + float(seconds)
+        endtime = time.monotonic() + float(seconds)
         while True:
-            remaining = endtime - time.time()
+            remaining = endtime - time.monotonic()
             if remaining <= 0:
                 break
             time.sleep(min(remaining, 0.01))
