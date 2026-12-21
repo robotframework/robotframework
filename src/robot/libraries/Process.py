@@ -1366,8 +1366,8 @@ class Process:
 
     def _process_is_stopped(self, process: subprocess.Popen, timeout: float) -> bool:
         stopped = lambda: process.poll() is not None
-        max_time = time.time() + timeout
-        while time.time() <= max_time and not stopped():
+        max_time = time.monotonic() + timeout
+        while time.monotonic() <= max_time and not stopped():
             time.sleep(min(0.1, timeout))
         return stopped()
 
