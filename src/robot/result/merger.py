@@ -19,6 +19,7 @@ from robot.utils import html_escape, test_or_task
 
 
 class Merger(SuiteVisitor):
+    _suite_added = "*HTML* Suite added from merged output."
 
     def __init__(self, result, rpa=False):
         self.result = result
@@ -38,6 +39,10 @@ class Merger(SuiteVisitor):
         if old is not None:
             old.start_time = old.end_time = old.elapsed_time = None
             old.doc = suite.doc
+            if self._has_add_message(old.message):
+                old.message = self._create_add_message(suite, suite=True)
+            else:
+                old.message = suite.message
             old.metadata.update(suite.metadata)
             old.setup = suite.setup
             old.teardown = suite.teardown
@@ -77,9 +82,19 @@ class Merger(SuiteVisitor):
             index = self.current.tests.index(old)
             self.current.tests[index] = test
 
+    def _has_add_message(self, message):
+        return message == self._suite_added or message.startswith(
+            self._suite_added + "<hr>"
+        )
+
     def _create_add_message(self, item, suite=False):
-        item_type = "Suite" if suite else test_or_task("Test", self.rpa)
-        prefix = f"*HTML* {item_type} added from merged output."
+        if suite:
+            prefix = self._suite_added
+            if self._has_add_message(item.message):
+                return item.message
+        else:
+            item_type = test_or_task("Test", self.rpa)
+            prefix = f"*HTML* {item_type} added from merged output."
         if not item.message:
             return prefix
         return "".join([prefix, "<hr>", self._html(item.message)])
