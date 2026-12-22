@@ -848,10 +848,16 @@ class WhileLimit:
     def _parse_on_limit_message(cls, on_limit_message, variables):
         if not on_limit_message:
             return None
-        try:
-            return variables.replace_string(on_limit_message)
-        except DataError as err:
-            raise DataError(f"Invalid WHILE loop 'on_limit_message': '{err}")
+
+        def resolve():
+            try:
+                return variables.replace_string(on_limit_message)
+            except DataError as err:
+                raise DataError(f"Invalid WHILE loop 'on_limit_message': '{err}")
+
+        # Validate before running the body, but use current values at the limit.
+        resolve()
+        return resolve
 
     @classmethod
     def _parse_limit_as_count(cls, limit):
@@ -876,9 +882,8 @@ class WhileLimit:
             raise DataError(f"Invalid WHILE loop limit: {err.args[0]}")
 
     def limit_exceeded(self):
-        if self.on_limit_message:
-            message = self.on_limit_message
-        else:
+        message = self.on_limit_message() if self.on_limit_message else None
+        if not message:
             message = (
                 f"WHILE loop was aborted because it did not finish within the limit "
                 f"of {self}. Use the 'limit' argument to increase or remove the limit "
