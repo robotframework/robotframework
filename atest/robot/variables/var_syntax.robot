@@ -136,6 +136,12 @@ With inline IF
 With TRY
     Check Test Case    ${TESTNAME}
 
+Extended attribute
+    Check Test Case    ${TESTNAME}
+
+Extended attribute when base variable does not exist
+    Check Test Case    ${TESTNAME}
+
 *** Keywords ***
 Validate VAR
     [Arguments]    ${var}    ${name}    @{value}    ${scope}=${None}    ${separator}=${None}    ${log}
