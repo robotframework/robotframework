@@ -125,6 +125,9 @@ class VariableAssigner:
                 value = self._normal_assign(name, value, context.variables)
             context.info(format_assign_message(name, value, items))
 
+    def assign_extended(self, name, value):
+        return self._extended_assign(name, value, self._context.variables)
+
     def _extended_assign(self, name, value, variables):
         if "." not in name or name in variables:
             return False
