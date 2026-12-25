@@ -416,6 +416,11 @@ def rebot(*outputs, **options):
     The semantics related to passing options are exactly the same as with the
     :func:`~robot.run.run` function. See its documentation for more details.
 
+    A return code is returned similarly as when running on the command line.
+    Zero means that outputs were processed and they contain no failed tests,
+    values up to 250 denote the number of failed tests, and values between
+    251-255 are for other statuses documented in the Robot Framework User Guide.
+
     Examples::
 
         from robot import rebot
