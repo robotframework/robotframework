@@ -739,7 +739,7 @@ class _List:
         list1: ListLike,
         list2: ListLike,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         names: "Mapping[int, str] | Sequence[str] | None" = None,
         ignore_order: bool = False,
         ignore_case: bool = False,
@@ -852,7 +852,7 @@ class _List:
         list1: ListLike,
         list2: ListLike,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
     ):
         """Fails if not all elements in `list2` are found in `list1`.
@@ -1393,7 +1393,7 @@ class _Dictionary:
         dict1: Mapping,
         dict2: Mapping,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_keys: "Sequence | None" = None,
         ignore_case: IgnoreCase = False,
         ignore_value_order: bool = False,
@@ -1507,7 +1507,7 @@ class _Dictionary:
         dict1: Mapping,
         dict2: Mapping,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: IgnoreCase = False,
         ignore_value_order: bool = False,
     ):

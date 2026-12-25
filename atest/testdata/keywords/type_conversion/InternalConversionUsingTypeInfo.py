@@ -26,5 +26,5 @@ def default_language_configuration():
     info = TypeInfo.from_type_hint(bool)
     assert info.convert("ja") is True
     assert info.convert("nein") is False
-    assert info.convert("ja", languages="fi") == "ja"
-    assert info.convert("nein", languages="en") == "nein"
+    assert info.convert("nein", languages="fi") is True
+    assert info.convert("nein", languages="en") is True

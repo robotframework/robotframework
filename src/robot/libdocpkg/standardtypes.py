@@ -53,16 +53,15 @@ Any value is accepted. No conversion is done.
 """,
     bool: """\
 Strings `TRUE`, `YES`, `ON`, `1` and possible localization specific "true strings"
-are converted to Boolean `True`, the empty string, strings `FALSE`, `NO`, `OFF`
-and `0` and possibly localization specific "false strings" are converted to
-Boolean `False`, and the string `NONE` is converted to the Python `None` object.
-Other strings and all other values are passed as-is, allowing keywords to handle
-them specially if needed.
+are converted to Boolean `True`, the empty string, strings `FALSE`, `NO`, `OFF`,
+`0`, `NONE` and possibly localization specific "false strings" are converted to
+Boolean `False`. Other strings as well as integers, floats and `None` are converted
+to `True` or `False` based on their truth value.
 
 All string comparisons are case-insensitive.
 
 Examples: `TRUE` (converted to `True`), `off` (converted to `False`), `example`
-(used as-is)
+(converted to `True`)
 """,
     int: """\
 Conversion is done using Python's [int] built-in function. Floating point numbers
@@ -344,14 +343,13 @@ Any value is accepted. No conversion is done.
     bool: """\
 Strings ``TRUE``, ``YES``, ``ON``, ``1`` and possible localization specific "true
 strings" are converted to Boolean ``True``, the empty string, strings ``FALSE``,
-``NO``, ``OFF`` and ``0`` and possibly localization specific "false strings"
-are converted to Boolean ``False``, and the string ``NONE`` is converted to
-the Python ``None`` object. Other strings and all other values are passed as-is,
-allowing keywords to handle them specially if needed. All string comparisons are
-case-insensitive.
+``NO``, ``OFF``, ``0``, ``NONE`` and possibly localization specific "false strings"
+are converted to Boolean ``False``. Other strings as well as integers, floats and
+``None`` are converted to ``True`` or ``False`` based on their truth value.
+All string comparisons are case-insensitive.
 
 Examples: ``TRUE`` (converted to ``True``), ``off`` (converted to ``False``),
-``example`` (used as-is)
+``example`` (converted to ``True``)
 """,
     int: """\
 Conversion is done using Python's [https://docs.python.org/library/functions.html#int|int]

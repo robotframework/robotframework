@@ -132,14 +132,16 @@ Boolean
     Boolean              oFF                       False
     Boolean              0                         False
     Boolean              ${EMPTY}                  False
-    Boolean              none                      NONE
-    Boolean              ${1}                      1
-    Boolean              ${1.1}                    1.1
-    Boolean              ${None}                   None
+    Boolean              none                      False
+    Boolean              ${1}                      True
+    Boolean              ${1.1}                    True
+    Boolean              ${0}                      False
+    Boolean              ${0.0}                    False
+    Boolean              ${None}                   False
 
-Invalid boolean string is accepted as-is
-    Boolean              FooBar                    'FooBar'
-    Boolean              42                        '42'
+Unrecognized boolean string is converted based on truth value
+    Boolean              FooBar                    True
+    Boolean              42                        True
 
 Invalid boolean
     [Template]           Conversion Should Fail

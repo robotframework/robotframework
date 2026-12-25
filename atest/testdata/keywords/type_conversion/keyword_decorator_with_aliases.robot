@@ -48,11 +48,11 @@ Boolean
     Boolean              oFF                       False
     Bool                 0                         False
     Boolean              ${EMPTY}                  False
-    Bool                 none                      None
+    Bool                 none                      False
 
-Invalid boolean is accepted as-is
-    Boolean              FooBar                    'FooBar'
-    Bool                 42                        '42'
+Unrecognized boolean string is converted based on truth value
+    Boolean              FooBar                    True
+    Bool                 42                        True
 
 String
     String               Hello, world!             'Hello, world!'

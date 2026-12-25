@@ -29,6 +29,44 @@ Union with None and str
     ${None}    ${None}
     three      three
 
+Union with bool and None
+    [Template]    Union with bool and None
+    True       ${True}
+    no         ${False}
+    NONE       ${None}
+    ${None}    ${None}
+    other      ${True}
+    ${1}       ${True}
+    ${0}       ${False}
+
+Union with bool and int
+    [Template]    Union with bool and int
+    True       ${True}
+    no         ${False}
+    1          ${True}
+    42         ${42}
+    ${1}       ${1}
+    other      ${True}
+    NONE       ${False}
+
+Union with bool and Literal
+    [Template]    Union with bool and Literal
+    True        ${True}
+    no          ${False}
+    LEADING     LEADING
+    trailing    TRAILING
+    other       ${True}
+    NONE        ${False}
+
+Bool with None default
+    [Template]    Bool with None default
+    True       ${True}
+    no         ${False}
+    NONE       ${None}
+    ${None}    ${None}
+    other      ${True}
+    ${1}       ${True}
+
 Union with ABC
     [Template]    Union with ABC
     ${1}     ${1}

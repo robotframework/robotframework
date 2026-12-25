@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from robot.variables import contains_variable
 
-from .typeconverters import UnknownConverter
+from .typeconverters import BooleanConverter, UnknownConverter
 from .typeinfo import TypeInfo
 
 if TYPE_CHECKING:
@@ -81,6 +81,10 @@ class ArgumentConverter:
         # Primarily convert arguments based on type hints.
         if name in spec.types:
             info: TypeInfo = spec.types[name]
+            # Handle `arg: bool = None` like `arg: bool | None = None` also with
+            # Python >= 3.11. Otherwise string `None` would be converted to `False`.
+            if info.type is bool and spec.defaults.get(name, False) is None:
+                info = TypeInfo.from_sequence([info, None])
             converter = info.get_converter(
                 self.custom_converters,
                 self.languages,
@@ -113,7 +117,12 @@ class ArgumentConverter:
             else:
                 info = TypeInfo.from_type(typ)
             try:
-                return info.convert(value, name, languages=self.languages)
+                converter = info.get_converter(languages=self.languages)
+                if isinstance(converter, BooleanConverter):
+                    # Keywords may handle non-Boolean values specially if the type
+                    # is not specified explicitly.
+                    converter.preserve_unrecognized = True
+                return converter.convert(value, name)
             except (ValueError, TypeError):
                 pass
         if conversion_error:
