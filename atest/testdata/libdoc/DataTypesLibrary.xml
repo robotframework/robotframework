@@ -188,14 +188,13 @@ This has was defined by assigning to __doc__.</doc>
 <type name="boolean" type="Standard">
 <doc>Strings ``TRUE``, ``YES``, ``ON``, ``1`` and possible localization specific "true
 strings" are converted to Boolean ``True``, the empty string, strings ``FALSE``,
-``NO``, ``OFF`` and ``0`` and possibly localization specific "false strings"
-are converted to Boolean ``False``, and the string ``NONE`` is converted to
-the Python ``None`` object. Other strings and all other values are passed as-is,
-allowing keywords to handle them specially if needed. All string comparisons are
-case-insensitive.
+``NO``, ``OFF``, ``0``, ``NONE`` and possibly localization specific "false strings"
+are converted to Boolean ``False``. Other strings as well as integers, floats and
+``None`` are converted to ``True`` or ``False`` based on their truth value.
+All string comparisons are case-insensitive.
 
 Examples: ``TRUE`` (converted to ``True``), ``off`` (converted to ``False``),
-``example`` (used as-is)
+``example`` (converted to ``True``)
 </doc>
 <accepts>
 <type>string</type>

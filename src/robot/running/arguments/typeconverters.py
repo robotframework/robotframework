@@ -337,19 +337,37 @@ class BooleanConverter(TypeConverter):
     type = bool
     type_name = "boolean"
     value_types = (str, int, float, NoneType)
+    # By default, all accepted values are converted to `True` or `False`. If this is
+    # set to `True`, only true and false strings are converted, string `None` is
+    # converted to `None`, and other accepted values are preserved as-is.
+    preserve_unrecognized = False
+
+    def recognizes(self, value: object) -> bool:
+        """Return ``False`` if value is a string without explicit Boolean meaning.
+
+        Allows unions to try other types before using the truth value of the string.
+        String ``None`` is not recognized to support unions like ``bool | None``.
+        """
+        if not isinstance(value, str):
+            return True
+        normalized = value.title()
+        return normalized != "None" and (
+            normalized in self.languages.true_strings
+            or normalized in self.languages.false_strings
+        )
 
     def _non_string_convert(self, value):
-        return value
+        return value if self.preserve_unrecognized else bool(value)
 
     def _string_convert(self, value):
         normalized = value.title()
         if normalized == "None":
-            return None
+            return None if self.preserve_unrecognized else False
         if normalized in self.languages.true_strings:
             return True
         if normalized in self.languages.false_strings:
             return False
-        return value
+        return value if self.preserve_unrecognized else bool(value)
 
 
 @TypeConverter.register
@@ -844,8 +862,14 @@ class UnionConverter(TypeConverter):
 
     def _convert(self, value):
         unknown_types = False
+        boolean = None
         for converter in self.nested:
-            if converter:
+            if isinstance(converter, BooleanConverter) and not converter.recognizes(
+                value
+            ):
+                # Boolean conversion accepts all strings. Try other types first.
+                boolean = converter
+            elif converter:
                 try:
                     return converter.convert(value)
                 except ValueError:
@@ -854,6 +878,8 @@ class UnionConverter(TypeConverter):
                 unknown_types = True
         if unknown_types:
             return value
+        if boolean:
+            return boolean.convert(value)
         raise ValueError
 
 
@@ -876,7 +902,13 @@ class LiteralConverter(TypeConverter):
         reraise_fatal: bool = False,
     ) -> TypeConverter:
         info = type(type_info)(type_info.name, type(type_info.type))
-        return super().converter_for(info, custom_converters, languages, reraise_fatal)
+        converter = super().converter_for(
+            info, custom_converters, languages, reraise_fatal
+        )
+        if isinstance(converter, BooleanConverter):
+            # Avoid, for example, `Literal[True]` accepting all non-empty strings.
+            converter.preserve_unrecognized = True
+        return converter
 
     @classmethod
     def handles(cls, type_info: "TypeInfo") -> bool:

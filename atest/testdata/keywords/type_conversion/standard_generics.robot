@@ -49,7 +49,7 @@ Incompatible list
 Tuple
     Tuple                            (1, 'true', 3.14)        (1, True, 3.14)
     Tuple                            ['1', 'ei', '3.14']      (1, False, 3.14)          # 'ei' -> False conversion is due to language config.
-    Tuple                            ${INTS}                  (1, 2, 3)
+    Tuple                            ${INTS}                  (1, True, 3)
 
 Tuple with unknown
     Tuple with unknown               (1, '2')                 (1, 2)
@@ -177,10 +177,10 @@ Set
     Set                              set()                    set()
     Set                              {True}                   {True}
     Set                              {'kyllä', 'ei'}          {True, False}             # 'kyllä' and 'ei' conversions are due to language config.
-    Set                              ['True', False, '?']     {True, False, '?'}        # Boolean conversion leaves unrecognized values as-is.
+    Set                              ['True', False, '?']     {True, False}             # Unrecognized strings are converted based on their truth value.
     Set                              ${{{'False', True}}}     {True, False}
-    Set                              ${INTS}                  {1, 2, 3}
-    Set                              ${INT TO FLOAT}          {1, 4, 7}
+    Set                              ${INTS}                  {True}
+    Set                              ${INT TO FLOAT}          {True}
 
 Set with unknown
     Set with unknown                 set()                    set()

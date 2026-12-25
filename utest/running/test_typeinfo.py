@@ -424,6 +424,38 @@ class TestTypeInfo(unittest.TestCase):
             custom_converters={Custom: "bad"},
         )
 
+    def test_boolean_conversion_returns_boolean(self):
+        info = TypeInfo.from_type_hint(bool)
+        for value in "True", "yes", "ON", "1", "other", "42", 1, -1, 1.1, True:
+            assert_equal(info.convert(value) is True, True, value)
+        for value in "False", "no", "OFF", "0", "", "None", 0, 0.0, None, False:
+            assert_equal(info.convert(value) is False, True, value)
+        assert_raises_with_msg(
+            ValueError,
+            "Argument '[]' (list) cannot be converted to boolean.",
+            info.convert,
+            [],
+        )
+
+    def test_boolean_in_union_does_not_prevent_other_conversions(self):
+        for hint, value, expected in [
+            ("bool | None", "None", None),
+            ("bool | None", "other", True),
+            ("bool | int", "42", 42),
+            ("bool | int", "1", True),
+            ("bool | Literal['A', 'B']", "a", "A"),
+            ("bool | Literal['A', 'B']", "None", False),
+        ]:
+            result = TypeInfo.from_type_hint(hint).convert(value)
+            assert_equal(result, expected)
+            assert_equal(type(result), type(expected))
+
+    def test_boolean_literal_does_not_use_truth_value(self):
+        info = TypeInfo.from_type_hint("Literal[True]")
+        assert_equal(info.convert("yes"), True)
+        for value in "other", 2:
+            assert_raises(ValueError, info.convert, value)
+
     def test_language_config(self):
         info = TypeInfo.from_type_hint(bool)
         assert_equal(info.convert("kyllä", languages="Finnish"), True)

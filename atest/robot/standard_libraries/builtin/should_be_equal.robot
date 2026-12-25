@@ -44,7 +44,7 @@ Fails without values
 NO VALUES is deprecated
     ${tc} =    Check test case    ${TESTNAME}
     Check Log Message    ${tc[0, 1]}   Using 'NO VALUES' for disabling the 'values' argument is deprecated. Use 'values=False' instead.    WARN
-    Check Log Message    ${tc[1, 1]}   Using 'no values' for disabling the 'values' argument is deprecated. Use 'values=False' instead.    WARN
+    Check Log Message    ${tc[1, 1]}   Using 'NO VALUES' for disabling the 'values' argument is deprecated. Use 'values=False' instead.    WARN
 
 Multiline comparison uses diff
     ${tc} =    Check test case    ${TESTNAME}
@@ -117,7 +117,7 @@ Should Not Be Equal with custom message without values
 
 Should Not Be Equal with deprecated NO VALUES
     ${tc} =    Check test case    ${TESTNAME}
-    Check Log Message    ${tc[0, 1]}   Using 'no values' for disabling the 'values' argument is deprecated. Use 'values=False' instead.    WARN
+    Check Log Message    ${tc[0, 1]}   Using 'NO VALUES' for disabling the 'values' argument is deprecated. Use 'values=False' instead.    WARN
     Check Log Message    ${tc[1, 1]}   Using 'NO VALUES' for disabling the 'values' argument is deprecated. Use 'values=False' instead.    WARN
 
 Should Not Be Equal case-insensitive

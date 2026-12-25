@@ -12,6 +12,18 @@ Union with None and without str
 Union with None and str
     Check Test Case    ${TESTNAME}
 
+Union with bool and None
+    Check Test Case    ${TESTNAME}
+
+Union with bool and int
+    Check Test Case    ${TESTNAME}
+
+Union with bool and Literal
+    Check Test Case    ${TESTNAME}
+
+Bool with None default
+    Check Test Case    ${TESTNAME}
+
 Union with ABC
     Check Test Case    ${TESTNAME}
 

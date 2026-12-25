@@ -24,7 +24,7 @@ Invalid decimal
 Boolean
     Check Test Case    ${TESTNAME}
 
-Invalid boolean is accepted as-is
+Unrecognized boolean string is converted based on truth value
     Check Test Case    ${TESTNAME}
 
 String

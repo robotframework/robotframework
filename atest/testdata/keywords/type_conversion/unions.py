@@ -1,7 +1,7 @@
 from collections.abc import Mapping
 from datetime import date, timedelta
 from numbers import Rational
-from typing import Any, List, Optional, TypedDict, Union
+from typing import Any, List, Literal, Optional, TypedDict, Union
 
 from robot.utils.asserts import assert_equal
 
@@ -45,6 +45,29 @@ def union_with_int_and_none(argument: Union[int, None], expected=object()):
 
 def union_with_int_none_and_str(argument: Union[int, None, str], expected):
     assert_equal(argument, expected)
+
+
+def union_with_bool_and_none(argument: Union[bool, None], expected):
+    assert_equal(argument, expected)
+    assert_equal(type(argument), type(expected))
+
+
+def union_with_bool_and_int(argument: Union[bool, int], expected):
+    assert_equal(argument, expected)
+    assert_equal(type(argument), type(expected))
+
+
+def union_with_bool_and_literal(
+    argument: Union[bool, Literal["LEADING", "TRAILING"]],
+    expected,
+):
+    assert_equal(argument, expected)
+    assert_equal(type(argument), type(expected))
+
+
+def bool_with_none_default(argument: bool = None, expected=object()):  # noqa
+    assert_equal(argument, expected)
+    assert_equal(type(argument), type(expected))
 
 
 def union_with_abc(argument: Union[Rational, None], expected):

@@ -18,6 +18,9 @@ First argument must match `type`
 Conversion fails with `type`
     Check Test Case    ${TESTNAME}
 
+Unrecognized Boolean strings are not converted
+    Check Test Case    ${TESTNAME}
+
 Invalid type with `type`
     Check Test Case    ${TESTNAME}
 

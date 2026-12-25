@@ -34,6 +34,19 @@ Conversion fails with `type`
     [Documentation]    FAIL    ValueError: Argument 'second' got value 'bad' that cannot be converted to integer.
     ${42}               bad              type=int
 
+Unrecognized Boolean strings are not converted
+    [Documentation]    FAIL
+    ...    Several failures occurred:
+    ...
+    ...    1) True != bad
+    ...
+    ...    2) True != bad
+    ...
+    ...    3) foo != bar
+    ${True}             bad              type=bool
+    ${True}             bad              type=auto
+    foo                 bar              types=bool
+
 Invalid type with `type`
     [Documentation]    FAIL    TypeError: Unrecognized type 'bad'.
     ${42}               whatever         type=bad

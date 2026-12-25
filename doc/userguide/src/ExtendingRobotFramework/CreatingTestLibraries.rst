@@ -1336,11 +1336,17 @@ Other types cause conversion failures.
    |     Type     |      ABC      |  Aliases   |   Accepts    |                       Explanation                              |             Examples                 |
    +==============+===============+============+==============+================================================================+======================================+
    | bool_        |               | boolean    | str_,        | Strings `TRUE`, `YES`, `ON` and `1` are converted to `True`,   | | `TRUE` (converted to `True`)       |
-   |              |               |            | int_,        | the empty string as well as `FALSE`, `NO`, `OFF` and `0`       | | `off` (converted to `False`)       |
-   |              |               |            | float_,      | are converted to `False`, and the string `NONE` is converted   | | `example` (used as-is)             |
-   |              |               |            | None_        | to `None`. Other strings and other accepted values are         |                                      |
-   |              |               |            |              | passed as-is, allowing keywords to handle them specially if    |                                      |
-   |              |               |            |              | needed. All string comparisons are case-insensitive.           |                                      |
+   |              |               |            | int_,        | the empty string as well as `FALSE`, `NO`, `OFF`, `0` and      | | `off` (converted to `False`)       |
+   |              |               |            | float_,      | `NONE` are converted to `False`. Other strings and other       | | `example` (converted to `True`)    |
+   |              |               |            | None_        | accepted values are converted based on their truth value.      |                                      |
+   |              |               |            |              | All string comparisons are case-insensitive.                   |                                      |
+   |              |               |            |              |                                                                |                                      |
+   |              |               |            |              | If the type is got based on a default value, string `NONE` is  |                                      |
+   |              |               |            |              | converted to `None` and other values that are not considered   |                                      |
+   |              |               |            |              | true or false strings are passed as-is.                        |                                      |
+   |              |               |            |              |                                                                |                                      |
+   |              |               |            |              | Converting all accepted values to `True` or `False` is new in  |                                      |
+   |              |               |            |              | Robot Framework 8.0.                                           |                                      |
    |              |               |            |              |                                                                |                                      |
    |              |               |            |              | True and false strings can be localized_. See the              |                                      |
    |              |               |            |              | Translations_ appendix for supported translations.             |                                      |

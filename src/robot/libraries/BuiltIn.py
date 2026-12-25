@@ -29,6 +29,7 @@ from robot.errors import (
 )
 from robot.output import SettableLevel
 from robot.running import Keyword, RUN_KW_REGISTER, TypeInfo
+from robot.running.arguments.typeconverters import BooleanConverter
 from robot.running.context import EXECUTION_CONTEXTS
 from robot.utils import (
     DotDict, escape, format_assign_message, get_error_message, get_time, html_escape,
@@ -856,7 +857,7 @@ class _Verify(_BuiltInBase):
         first: object,
         second: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         formatter: Literal["str", "repr", "ascii"] = "str",
         strip_spaces: StripSpaces = False,
@@ -954,6 +955,9 @@ class _Verify(_BuiltInBase):
         elif isinstance(type, str) and type.upper() == "AUTO":
             type = type_builtin(first)
         converter = TypeInfo.from_type_hint(type).get_converter()
+        if isinstance(converter, BooleanConverter):
+            # Avoid, for example, `True` and `typo` being considered equal.
+            converter.preserve_unrecognized = True
         if types:
             first = converter.convert(first, "first")
         elif not converter.no_conversion_needed(first):
@@ -1030,7 +1034,7 @@ class _Verify(_BuiltInBase):
         first: object,
         second: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1087,7 +1091,7 @@ class _Verify(_BuiltInBase):
         first: object,
         second: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         base: "int | None" = None,
     ):
         """Fails if objects are equal after converting them to integers.
@@ -1117,7 +1121,7 @@ class _Verify(_BuiltInBase):
         first: object,
         second: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         base: "int | None" = None,
     ):
         """Fails if objects are unequal after converting them to integers.
@@ -1158,7 +1162,7 @@ class _Verify(_BuiltInBase):
         first: object,
         second: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         precision: int = 6,
     ):
         """Fails if objects are equal after converting them to real numbers.
@@ -1190,7 +1194,7 @@ class _Verify(_BuiltInBase):
         first: object,
         second: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         precision: int = 6,
     ):
         """Fails if objects are unequal after converting them to real numbers.
@@ -1246,7 +1250,7 @@ class _Verify(_BuiltInBase):
         first: object,
         second: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1289,7 +1293,7 @@ class _Verify(_BuiltInBase):
         first: object,
         second: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         formatter: Literal["str", "repr", "ascii"] = "str",
@@ -1334,7 +1338,7 @@ class _Verify(_BuiltInBase):
         str1: "str | bytes",
         str2: "str | bytes",
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1382,7 +1386,7 @@ class _Verify(_BuiltInBase):
         str1: "str | bytes",
         str2: "str | bytes",
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1432,7 +1436,7 @@ class _Verify(_BuiltInBase):
         str1: "str | bytes",
         str2: "str | bytes",
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1480,7 +1484,7 @@ class _Verify(_BuiltInBase):
         str1: "str | bytes",
         str2: "str | bytes",
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1530,7 +1534,7 @@ class _Verify(_BuiltInBase):
         container: Collection,
         item: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1594,7 +1598,7 @@ class _Verify(_BuiltInBase):
         container: Collection,
         item: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1657,7 +1661,7 @@ class _Verify(_BuiltInBase):
         container: Collection,
         *items: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1733,7 +1737,7 @@ class _Verify(_BuiltInBase):
         container: Collection,
         *items: object,
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
         strip_spaces: StripSpaces = False,
         collapse_spaces: bool = False,
@@ -1903,7 +1907,7 @@ class _Verify(_BuiltInBase):
         string: "str | bytes",
         pattern: "str | bytes",
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
     ):
         """Fails if the given `string` matches the given `pattern`.
@@ -1937,7 +1941,7 @@ class _Verify(_BuiltInBase):
         string: "str | bytes",
         pattern: "str | bytes",
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         ignore_case: bool = False,
     ):
         """Fails if the given `string` does not match the given `pattern`.
@@ -1973,7 +1977,7 @@ class _Verify(_BuiltInBase):
         string: "str | bytes",
         pattern: "str | bytes",
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         flags: "str | None" = None,
     ) -> "str | bytes | list[str] | list[bytes]":
         r"""Fails if the `string` does not match the regular expression `pattern`.
@@ -2062,7 +2066,7 @@ class _Verify(_BuiltInBase):
         string: "str | bytes",
         pattern: "str | bytes",
         msg: "str | None" = None,
-        values: bool = True,
+        values: "bool | Literal['NO VALUES']" = True,
         flags: "str | None" = None,
     ):
         """Fails if the `string` matches the regular expression `pattern`.
