@@ -1708,24 +1708,14 @@ Handling `Any` and `object`
 ```````````````````````````
 
 If `Any` or `object` is used as a type hint on its own like `arg: Any` or `arg: object`,
-any value is accepted without conversion. How they work when used in an union differs,
-though.
+any value is accepted without conversion. In a union, both act as fallbacks.
+For example, with `arg: int | Any`, the string ``42`` is converted to the integer
+``42``, but the string ``hello`` is passed through unchanged. The order of types
+matters: with `arg: int | Any | float`, the string ``1.5`` is accepted by
+`Any` before conversion to `float` is attempted.
 
-If `Any` is used in a union like `arg: int | Any`, any value is accepted without
-conversion. This allows using `Any` as an escape hatch that disables argument conversion
-altogether.
-
-On the other hand, if `object` is used in an union like `arg: int | object`,
-conversion is attempted to types before `object`. This allows attempting conversion
-to certain type or types, but getting the original value if conversions fail.
-
-.. note:: Although this subtle difference in behavior may be useful, it is also
-          somewhat confusing and the plan is to change it in Robot Framework 8.0
-          so that `Any` behaves like `object`. See the issue `#5571`__ for more
-          information and comment the issue if you do not think the planned change
-          is a good idea.
-
-__ https://github.com/robotframework/robotframework/issues/5571
+.. note:: Prior to Robot Framework 8.0, using `Any` in a union disabled argument
+          conversion altogether.
 
 Handling unrecognized types
 ```````````````````````````
