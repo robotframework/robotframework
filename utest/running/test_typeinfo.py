@@ -338,6 +338,18 @@ class TestTypeInfo(unittest.TestCase):
             TypeInfo.from_type_hint('Literal["Dog", "Cat"]').convert("dog"), "Dog"
         )
 
+    def test_integer_conversion_with_subclasses(self):
+        class MyInt(int):
+            pass
+
+        values = TypeInfo.from_string("list[int]").convert([True, False, MyInt(2)])
+        assert_equal([type(value) for value in values], [int, int, MyInt])
+
+    def test_boolean_accepted_in_union_with_integer(self):
+        for hint in ("int | bool", "bool | int"):
+            value = TypeInfo.from_string(hint).convert(True)
+            assert_equal(type(value), bool)
+
     def test_no_conversion_needed_with_literal(self):
         converter = TypeInfo.from_type_hint('Literal["Dog", "Cat"]').get_converter()
         assert_equal(converter.no_conversion_needed("Dog"), True)

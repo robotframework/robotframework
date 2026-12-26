@@ -17,6 +17,8 @@ Integer
     Integer              123_456_789               123456789
     Integer              - 123 456 789             -123456789
     Integer              -_123_456_789             -123456789
+    Integer              ${True}                   1
+    Integer              ${False}                  0
 
 Integer as float
     Integer              1.0                       1
