@@ -68,6 +68,7 @@ Examples: `TRUE` (converted to `True`), `off` (converted to `False`), `example`
 Conversion is done using Python's [int] built-in function. Floating point numbers
 are accepted only if they can be represented as integers exactly. For example,
 `1.0` is accepted but `1.1` is not.
+Boolean values `True` and `False` are converted to `1` and `0`, respectively.
 
 It is possible to use hexadecimal, octal and binary numbers by prefixing values
 with `0x`, `0o` and `0b`, respectively.
@@ -357,6 +358,7 @@ Examples: ``TRUE`` (converted to ``True``), ``off`` (converted to ``False``),
 Conversion is done using Python's [https://docs.python.org/library/functions.html#int|int]
 built-in function. Floating point numbers are accepted only if they can be
 represented as integers exactly. For example, ``1.0`` is accepted and ``1.1`` is not.
+Boolean values ``True`` and ``False`` are converted to ``1`` and ``0``, respectively.
 
 It is possible to use hexadecimal, octal and binary numbers by prefixing values
 with ``0x``, ``0o`` and ``0b``, respectively. Spaces and underscores can be used

@@ -357,12 +357,16 @@ class IntegerConverter(TypeConverter):
     type = int
     abc = Integral
     type_name = "integer"
-    value_types = (str, float)
+    value_types = (str, float, bool)
 
-    def _non_string_convert(self, value):
-        if value.is_integer():
-            return int(value)
-        raise ValueError("Conversion would lose precision.")
+    def no_conversion_needed(self, value: object) -> bool:
+        # Booleans need conversion even though bool is a subclass of int.
+        return type(value) is not bool and super().no_conversion_needed(value)
+
+    def _non_string_convert(self, value: "float | bool") -> int:
+        if isinstance(value, float) and not value.is_integer():
+            raise ValueError("Conversion would lose precision.")
+        return int(value)
 
     def _string_convert(self, value):
         value = self._remove_number_separators(value)
