@@ -441,7 +441,9 @@ You can add external links to the :name:`Statistics by Tag` table by
 using the command line option :option:`--tagstatlink`. Arguments to this
 option are given in the format `tag:link:name`, where `tag`
 specifies the tags to assign the link to, `link` is the link to
-be created, and `name` is the name to give to the link.
+be created, and `name` is the name to give to the link. Starting from
+Robot Framework 7.6, the same links are shown next to individual test and
+task tags in the log file when those tags are included in the tag statistics.
 
 `tag` may be a single tag, but more commonly a `simple pattern`_
 where `*` matches anything and `?` matches any single
