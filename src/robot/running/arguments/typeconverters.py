@@ -837,7 +837,7 @@ class UnionConverter(TypeConverter):
         for converter in self.nested:
             if (
                 converter.no_conversion_needed(value)
-                and not isinstance(converter, ObjectConverter)
+                and not isinstance(converter, AnyConverter)
             ):  # fmt:skip
                 return True
         return False
