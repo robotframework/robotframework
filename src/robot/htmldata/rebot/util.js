@@ -84,9 +84,24 @@ window.util = function () {
         return parentName.replace(/\./g, ' . ');
     }
 
+    function displayOffset() {
+        return window.settings && window.settings.timeZoneOffset;
+    }
+
+    function displayDate(date) {
+        // Use UTC getters on a shifted copy to avoid the browser's DST rules.
+        var offset = displayOffset();
+        if (offset != null)
+            return new Date(date.getTime() + offset * 60000);
+    }
+
     function timeFromDate(date) {
         if (!date)
             return 'N/A';
+        var adjusted = displayDate(date);
+        if (adjusted)
+            return formatTime(adjusted.getUTCHours(), adjusted.getUTCMinutes(),
+                              adjusted.getUTCSeconds(), adjusted.getUTCMilliseconds());
         return formatTime(date.getHours(), date.getMinutes(),
                           date.getSeconds(), date.getMilliseconds());
     }
@@ -94,6 +109,11 @@ window.util = function () {
     function dateFromDate(date) {
         if (!date)
             return 'N/A';
+        var adjusted = displayDate(date);
+        if (adjusted)
+            return padTo(adjusted.getUTCFullYear(), 4) +
+                   padTo(adjusted.getUTCMonth() + 1, 2) +
+                   padTo(adjusted.getUTCDate(), 2);
         return padTo(date.getFullYear(), 4) +
                padTo(date.getMonth() + 1, 2) +
                padTo(date.getDate(), 2);
@@ -138,8 +158,10 @@ window.util = function () {
     function createGeneratedString(timestamp) {
         var date = new Date(timestamp);
         var dt = dateTimeFromDate(date).slice(0, 17);  // drop millis
-        var offset = date.getTimezoneOffset();
-        var sign = offset > 0 ? '-' : '+';
+        var offset = displayOffset();
+        if (offset == null)
+            offset = -date.getTimezoneOffset();
+        var sign = offset < 0 ? '-' : '+';
         var hh = Math.floor(Math.abs(offset) / 60);
         var mm = Math.abs(offset) % 60;
         return dt + ' UTC' + sign + padTo(hh, 2) + ':' + padTo(mm, 2);
