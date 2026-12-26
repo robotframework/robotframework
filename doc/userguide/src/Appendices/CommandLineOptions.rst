@@ -61,7 +61,8 @@ Command line options for test execution
   --tagstatexclude <tag>  `Excludes these tags`_ from the *Statistics by Tag* table.
   --tagstatcombine <tags:title>  Creates `combined statistics based on tags`_.
   --tagdoc <pattern:doc>  Adds `documentation to the specified tags`_.
-  --tagstatlink <pattern:link:title>  Adds `external links`_ to the *Statistics by Tag* table.
+  --tagstatlink <pattern:link:title>  Adds `external links`_ to the *Statistics by Tag* table
+                          and individual test and task tags in the log.
   --expandkeywords <name:pattern|tag:pattern>  Automatically `expand keywords`_
                           in the generated log file.
   --removekeywords <all|passed|name:pattern|tag:pattern|for|while|wuks>  `Removes keyword data`_
@@ -132,7 +133,8 @@ Command line options for post-processing outputs
   --tagstatexclude <tag>  `Excludes these tags`_ from the *Statistics by Tag* table.
   --tagstatcombine <tags:title>  Creates `combined statistics based on tags`_.
   --tagdoc <pattern:doc>  Adds `documentation to the specified tags`_.
-  --tagstatlink <pattern:link:title>  Adds `external links`_ to the *Statistics by Tag* table.
+  --tagstatlink <pattern:link:title>  Adds `external links`_ to the *Statistics by Tag* table
+                          and individual test and task tags in the log.
   --expandkeywords <name:pattern|tag:pattern>  Automatically `expand keywords`_
                           in the generated log file.
   --removekeywords <all|passed|name:pattern|tag:pattern|for|wuks>  `Removes keyword data`_
