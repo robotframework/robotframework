@@ -81,9 +81,9 @@ class Namespace:
         )
         action(import_setting)
 
-    def import_resource(self, name, overwrite=True):
+    def import_resource(self, name, alias=None, overwrite=True):
         owner, lineno = self._current_owner_and_lineno()
-        import_ = Import(Import.RESOURCE, name, owner=owner, lineno=lineno)
+        import_ = Import(Import.RESOURCE, name, alias=alias, owner=owner, lineno=lineno)
         self._import_resource(import_, overwrite=overwrite)
 
     def _current_owner_and_lineno(self):
@@ -96,10 +96,14 @@ class Namespace:
     def _import_resource(self, import_, overwrite=False):
         path = self._resolve_name(import_)
         self._validate_not_importing_init_file(path)
-        if overwrite or path not in self._kw_store.resources:
+        alias = self.variables.replace_scalar(import_.alias) if import_.alias else None
+        key = (path, alias)
+        if overwrite or key not in self._kw_store.resources:
             resource = IMPORTER.import_resource(path, self.languages)
+            if alias:
+                resource = resource.copy(name=alias)
             self.variables.set_from_variable_section(resource.variables, overwrite)
-            self._kw_store.resources[path] = resource
+            self._kw_store.resources[key] = resource
             self._handle_imports(resource.imports)
             LOGGER.resource_import(resource, import_)
         else:

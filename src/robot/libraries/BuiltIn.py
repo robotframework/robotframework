@@ -4310,11 +4310,12 @@ class _Misc(_BuiltInBase):
             raise RuntimeError(str(err))
 
     @run_keyword_variant(resolve=0)
-    def import_resource(self, path: str):
-        """Imports a resource file with the given path.
+    def import_resource(self, path: str, *args: str):
+        """Imports a resource file with the given path and optional alias.
 
         Args:
             path: The resource file to import.
+            *args: Optional alias using ``AS`` or ``WITH NAME`` followed by the alias.
 
         Resources imported with this keyword are set into the test suite scope
         similarly when importing them in the Setting table using the Resource
@@ -4329,12 +4330,18 @@ class _Misc(_BuiltInBase):
         *** Test Cases ***
         Import resource
             Import Resource    ${CURDIR}/resource.txt
-            Import Resource    ${CURDIR}/../resources/resource.html
+            Import Resource    ${CURDIR}/../resources/resource.html    AS    Custom
             Import Resource    found_from_pythonpath.robot
         ```
         """
+        extra, alias = self._split_alias(args)
+        if extra:
+            raise RuntimeError(
+                f"Keyword 'BuiltIn.Import Resource' expected 1 or 3 arguments, "
+                f"got {1 + len(args)}."
+            )
         try:
-            self._namespace.import_resource(path)
+            self._namespace.import_resource(path, alias=alias)
         except DataError as err:
             raise RuntimeError(str(err))
 
