@@ -207,6 +207,12 @@ a string and it can have the following three values:
   A new instance is created for every test case. A possible suite setup
   and suite teardown share yet another instance.
 
+  Variables in arguments to the :setting:`Library` setting are resolved
+  at import time and again when each test's instance is created. Changing
+  a variable does not affect an existing instance. Libraries imported at
+  runtime with the :name:`Import Library` keyword keep the argument values
+  given at import time.
+
   Prior to Robot Framework 3.2 this value was `TEST CASE`, but nowadays
   `TEST` is recommended. Because all unrecognized values are considered
   same as `TEST`, both values work with all versions. For the same reason
