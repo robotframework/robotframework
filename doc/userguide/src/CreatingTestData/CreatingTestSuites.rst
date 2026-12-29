@@ -95,9 +95,10 @@ initialization files is explained below.
    These suite specific settings work the same way in suite initialization files
    as in suite files.
 `Test Tags`:setting:
-   Specified tags are unconditionally set to all tests in all suite files
-   this directory contains, recursively. New in Robot Framework 6.1. The
-   deprecated `Force Tags`:setting: needs to be used with older versions.
+   Specified tags apply to all tests in this directory recursively. Starting
+   from Robot Framework 8.0, child suites can remove inherited tags using
+   the `-tag` syntax with :setting:`Test Tags`. The setting was introduced in
+   Robot Framework 6.1. Older versions require the deprecated `Force Tags`:setting:.
 `Test Setup`:setting:, `Test Teardown`:setting:, `Test Timeout`:setting:
    Set the default value for test setup/teardown or test timeout to all test
    cases this directory contains. Can be overridden on lower level.

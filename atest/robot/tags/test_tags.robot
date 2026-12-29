@@ -20,4 +20,6 @@ In init file
     Run Tests    ${EMPTY}    tags/directory
     Check Test Tags    No own tags    init file    tags    test file
     Check Test Tags    Own tags       init file    tags    test file    own
+    Check Test Tags    Remove inherited tags    T_ags    child    group: 3    -literal    -variable
+    Check Test Tags    Remove more tags         T_ags    init file    -literal    -variable
     Should Be Empty    ${ERRORS}

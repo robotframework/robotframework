@@ -16,7 +16,27 @@
 from collections.abc import Sequence
 from typing import TypedDict
 
+from robot.model import TagPatterns
+
 from ..model import TestCase
+
+
+class _TestTags:
+
+    def __init__(self, tags: "Sequence[str]"):
+        add, remove = [], []
+        for tag in tags:
+            if tag.startswith("-"):
+                remove.append(tag[1:])
+            else:
+                add.append(tag)
+        self.add = tuple(add)
+        self.remove = TagPatterns(remove, "removing tags using '-tag' syntax")
+
+    def combine(self, inherited: "tuple[str, ...]") -> "tuple[str, ...]":
+        if self.remove:
+            inherited = tuple(tag for tag in inherited if not self.remove.match(tag))
+        return self.add + inherited
 
 
 class OptionalItems(TypedDict, total=False):
@@ -97,11 +117,11 @@ class TestDefaults:
     @property
     def tags(self) -> "tuple[str, ...]":
         """Default tags. Can be set also as a sequence."""
-        return self._tags + self.parent.tags if self.parent else self._tags
+        return self._tags.combine(self.parent.tags if self.parent else ())
 
     @tags.setter
     def tags(self, tags: "Sequence[str]"):
-        self._tags = tuple(tags)
+        self._tags = _TestTags(tags)
 
     @property
     def timeout(self) -> "str | None":
@@ -162,11 +182,11 @@ class FileSettings:
 
     @property
     def test_tags(self) -> "tuple[str, ...]":
-        return self._test_tags + self.test_defaults.tags
+        return self._test_tags.combine(self.test_defaults.tags)
 
     @test_tags.setter
     def test_tags(self, tags: "Sequence[str]"):
-        self._test_tags = tuple(tags)
+        self._test_tags = _TestTags(tags)
 
     @property
     def test_timeout(self) -> "str | None":
