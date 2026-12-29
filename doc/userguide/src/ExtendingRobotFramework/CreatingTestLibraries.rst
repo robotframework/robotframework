@@ -1690,6 +1690,11 @@ these cases passing other types is possible using variables:
        Example    1    ${None}    # Argument is `None`. Accepted as-is.
        Example    1    ${1.5}     # Argument is a float. Converted to an integer.
 
+Starting from Robot Framework 8.0, Boolean values matching an integer type
+are converted to integers unless another type accepts them as-is. For example,
+both `str | int` and `int | str` convert `False` to `0`, whereas `str | int | bool`
+keeps it as a Boolean.
+
 If the given argument does not have any of the accepted types, conversion is
 attempted in the order types are specified.
 

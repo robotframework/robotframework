@@ -29,6 +29,13 @@ Union with None and str
     ${None}    ${None}
     three      three
 
+Boolean with string and integer
+    [Template]    Union with str and int
+    ${False}    ${0}
+    ${True}     ${1}
+    False       False
+    ${1.5}      1.5
+
 Union with ABC
     [Template]    Union with ABC
     ${1}     ${1}

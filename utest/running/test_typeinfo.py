@@ -2,6 +2,7 @@ import unittest
 from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from numbers import Integral
 from pathlib import Path
 from typing import (
     Any, Dict, Generic, get_args, List, Literal, Set, Tuple, TypedDict, TypeVar, Union
@@ -344,9 +345,21 @@ class TestTypeInfo(unittest.TestCase):
 
         values = TypeInfo.from_string("list[int]").convert([True, False, MyInt(2)])
         assert_equal([type(value) for value in values], [int, int, MyInt])
+        assert_equal(TypeInfo.from_type_hint(Union[str, MyInt]).convert(False), "False")
+
+    def test_boolean_converted_to_integer_in_union(self):
+        for hint in (
+            "str | int",
+            "int | str",
+            "str | int | None",
+            Union[str, Integral],
+        ):
+            value = TypeInfo.from_type_hint(hint).convert(False)
+            assert_equal(type(value), int)
+            assert_equal(value, 0)
 
     def test_boolean_accepted_in_union_with_integer(self):
-        for hint in ("int | bool", "bool | int"):
+        for hint in ("int | bool", "bool | int", "str | int | bool"):
             value = TypeInfo.from_string(hint).convert(True)
             assert_equal(type(value), bool)
 

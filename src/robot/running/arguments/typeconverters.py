@@ -847,6 +847,14 @@ class UnionConverter(TypeConverter):
         return False
 
     def _convert(self, value):
+        # A Boolean already matches int. Preserve that precedence so that
+        # str | int converts False to 0 instead of the truthy string "False".
+        if type(value) is bool:
+            for converter in self.nested:
+                if isinstance(
+                    converter, IntegerConverter
+                ) and converter.type_info.type in (int, Integral):
+                    return converter.convert(value)
         unknown_types = False
         for converter in self.nested:
             if converter:
