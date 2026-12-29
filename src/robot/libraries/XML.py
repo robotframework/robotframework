@@ -1351,6 +1351,13 @@ class XML:
         element_comparator = ElementComparator(
             comparator, normalizer, sorter, exclude_children
         )
+        if sort_children and not exclude_children:
+            # Sorting changes child order and tail text in place. Only parsed
+            # elements can be shared with the caller.
+            if ET.iselement(source):
+                source = copy.deepcopy(source)
+            if ET.iselement(expected):
+                expected = copy.deepcopy(expected)
         element_comparator.compare(self.get_element(source), self.get_element(expected))
 
     def _sort_children(self, element: Element):
