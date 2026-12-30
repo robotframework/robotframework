@@ -263,6 +263,39 @@ input[type='submit']:hover, input[type='button']:hover {
     white-space: nowrap;
     text-align: center;
 }
+/* Resizable columns */
+#test-details > thead > tr > th {
+    position: relative;
+}
+.details-col-resizer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 2;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.details-col-resizer:hover, .details-col-resizer.active {
+    background-color: #999; /* Fallback value */
+    background-color: var(--text-color);
+}
+.hidden .details-col-resizer {
+    display: none;
+}
+#test-details.details-resizing {
+    table-layout: fixed;
+}
+#test-details.details-resizing > thead > tr > th {
+    box-sizing: border-box;
+    min-width: 0;
+}
+#test-details.details-resizing > tbody > tr > td {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
 .hidden .details-col-header, td.hidden > div {
     display: none;
 }

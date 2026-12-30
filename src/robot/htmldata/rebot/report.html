@@ -19,6 +19,7 @@
 <script type="text/javascript" src="fileloading.js"></script>
 <script type="text/javascript" src="model.js"></script>
 <script type="text/javascript" src="util.js"></script>
+<script type="text/javascript" src="report.js"></script>
 <script type="text/javascript" src="testdata.js"></script>
 <script type="text/javascript" src="view.js"></script>
 <script type="text/javascript" src="../common/storage.js"></script>
@@ -366,7 +367,9 @@ function configureTableSorter(sortByStatus) {
                   selectorSort: '.details-col-header'};
     if (sortByStatus)
         config['sortList'] = [[4, 0]];
-    $('#test-details').tablesorter(config);
+    var table = $('#test-details');
+    table.tablesorter(config);
+    initDetailsColumnResizing(table);
 }
 
 function popUpTo(list, upTo) {
@@ -379,6 +382,9 @@ function popUpTo(list, upTo) {
 function toggleDetailsColumn(name) {
     var column = $('.details-col-' + name);
     column.toggleClass('hidden');
+    column.each(function () {
+        this.style.removeProperty('width');
+    });
     var hidden = column.hasClass('hidden');
     if (name === 'tags') {
       column.find('.tags').toggle();
