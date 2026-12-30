@@ -102,6 +102,12 @@ On limit message from variable
         Log     ${variable}
     END
 
+On limit message uses variable updated in loop
+    [Documentation]     FAIL Last state: updated
+    WHILE    True    limit=1    on_limit_message=Last state: ${errorMsg}
+        VAR    ${errorMsg}    updated
+    END
+
 Part of on limit message from variable
     [Documentation]     FAIL While ${errorMsg} 2 ${number}
     WHILE    $variable < 2    limit=5    on_limit_message=While ${errorMsg} 2 ${number}

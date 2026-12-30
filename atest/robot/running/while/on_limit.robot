@@ -42,6 +42,9 @@ On limit message without limit
 On limit message from variable
     Check WHILE Loop    FAIL    5
 
+On limit message uses variable updated in loop
+    Check WHILE Loop    FAIL    1
+
 Part of on limit message from variable
     Check WHILE Loop    FAIL    5
 
