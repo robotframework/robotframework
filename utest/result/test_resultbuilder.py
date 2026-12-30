@@ -199,6 +199,59 @@ class TestMergingSuites(unittest.TestCase):
         assert_equal(self.suite.name, "Normal")
         assert_equal(self.test.name, "First One")
 
+    def test_suite_message(self):
+        failed = """
+        <robot>
+          <suite name="Example">
+            <test name="Test"><status status="FAIL"/></test>
+            <status status="FAIL">Suite setup failed: Error</status>
+          </suite>
+        </robot>
+        """
+        passed = """
+        <robot>
+          <suite name="Example">
+            <test name="Test"><status status="PASS"/></test>
+            <status status="PASS"/>
+          </suite>
+        </robot>
+        """
+        for first, last, expected in [
+            (failed, passed, ""),
+            (passed, failed, "Suite setup failed: Error"),
+        ]:
+            result = ExecutionResult(StringIO(first), StringIO(last), merge=True)
+            assert_equal(result.suite.message, expected)
+
+    def test_custom_suite_message_with_similar_prefix(self):
+        first = """
+        <robot>
+          <suite name="Root">
+            <status status="PASS">*HTML* Suite added from merged output. More</status>
+          </suite>
+        </robot>
+        """
+        last = '<robot><suite name="Root"/></robot>'
+        result = ExecutionResult(StringIO(first), StringIO(last), merge=True)
+        assert_equal(result.suite.message, "")
+
+    def test_added_suite_message(self):
+        first = '<robot><suite name="Root"/></robot>'
+        second = """
+        <robot>
+          <suite name="Root">
+            <suite name="Added"><status status="FAIL">Error</status></suite>
+          </suite>
+        </robot>
+        """
+        last = second.replace('<status status="FAIL">Error</status>', "")
+        result = ExecutionResult(
+            StringIO(first), StringIO(second), StringIO(last), merge=True
+        )
+        assert_equal(
+            result.suite.suites[0].message, "*HTML* Suite added from merged output."
+        )
+
     def test_message(self):
         message = self.test.message
         assert_true(
