@@ -56,7 +56,8 @@ class ItemList(MutableSequence[T]):
         items: "Iterable[T | DataDict]" = (),
     ):
         self._item_class = item_class
-        self._common_attrs = common_attrs
+        # Tuples take less memory than dicts and there can be a lot of lists.
+        self._common_attrs = tuple(common_attrs.items()) if common_attrs else ()
         self._items: list[T] = []
         if items:
             self.extend(items)
@@ -80,9 +81,8 @@ class ItemList(MutableSequence[T]):
                     f"Only '{self._type_name(self._item_class)}' objects accepted, "
                     f"got '{self._type_name(item)}'."
                 )
-        if self._common_attrs:
-            for attr, value in self._common_attrs.items():
-                setattr(item, attr, value)
+        for attr, value in self._common_attrs:
+            setattr(item, attr, value)
         return item
 
     def _type_name(self, item: "type | object") -> str:
