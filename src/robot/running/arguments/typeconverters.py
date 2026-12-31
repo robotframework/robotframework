@@ -357,11 +357,18 @@ class IntegerConverter(TypeConverter):
     type = int
     abc = Integral
     type_name = "integer"
-    value_types = (str, float, bool)
+
+    @property
+    def value_types(self):
+        # Booleans are integers, but they don't match arbitrary int subclasses.
+        if self.type_info.type in (int, Integral):
+            return (str, float, bool)
+        return (str, float)
 
     def no_conversion_needed(self, value: object) -> bool:
-        # Booleans need conversion even though bool is a subclass of int.
-        return type(value) is not bool and super().no_conversion_needed(value)
+        if isinstance(value, bool) and bool in self.value_types:
+            return False
+        return super().no_conversion_needed(value)
 
     def _non_string_convert(self, value: "float | bool") -> int:
         if isinstance(value, float) and not value.is_integer():
@@ -849,11 +856,12 @@ class UnionConverter(TypeConverter):
     def _convert(self, value):
         # A Boolean already matches int. Preserve that precedence so that
         # str | int converts False to 0 instead of the truthy string "False".
-        if type(value) is bool:
+        if isinstance(value, bool):
             for converter in self.nested:
-                if isinstance(
-                    converter, IntegerConverter
-                ) and converter.type_info.type in (int, Integral):
+                if (
+                    isinstance(converter, IntegerConverter)
+                    and bool in converter.value_types
+                ):  # fmt:skip
                     return converter.convert(value)
         unknown_types = False
         for converter in self.nested:

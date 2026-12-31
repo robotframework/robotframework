@@ -345,7 +345,9 @@ class TestTypeInfo(unittest.TestCase):
 
         values = TypeInfo.from_string("list[int]").convert([True, False, MyInt(2)])
         assert_equal([type(value) for value in values], [int, int, MyInt])
-        assert_equal(TypeInfo.from_type_hint(Union[str, MyInt]).convert(False), "False")
+        assert_raises(ValueError, TypeInfo.from_type_hint(MyInt).convert, False)
+        for hint in (Union[str, MyInt], Union[MyInt, str]):
+            assert_equal(TypeInfo.from_type_hint(hint).convert(False), "False")
 
     def test_boolean_converted_to_integer_in_union(self):
         for hint in (
