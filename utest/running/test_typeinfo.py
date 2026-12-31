@@ -354,11 +354,28 @@ class TestTypeInfo(unittest.TestCase):
             "str | int",
             "int | str",
             "str | int | None",
+            "float | int",
             Union[str, Integral],
         ):
             value = TypeInfo.from_type_hint(hint).convert(False)
             assert_equal(type(value), int)
             assert_equal(value, 0)
+
+    def test_boolean_with_custom_converter_before_integer(self):
+        class Custom:
+            def __init__(self, value: bool):
+                if value:
+                    raise ValueError("Only False is accepted.")
+
+        def convert(hint, value):
+            info = TypeInfo.from_type_hint(hint)
+            return info.convert(value, custom_converters={Custom: Custom})
+
+        for hint in (Union[Custom, int], Union[str, Custom, int]):
+            assert_equal(type(convert(hint, False)), Custom)
+            assert_equal(type(convert(hint, True)), int)
+        assert_equal(type(convert(Union[int, Custom], False)), int)
+        assert_equal(type(convert(Union[Custom, int, bool], False)), bool)
 
     def test_boolean_accepted_in_union_with_integer(self):
         for hint in ("int | bool", "bool | int", "str | int | bool"):

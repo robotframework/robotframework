@@ -854,17 +854,11 @@ class UnionConverter(TypeConverter):
         return False
 
     def _convert(self, value):
-        # A Boolean already matches int. Preserve that precedence so that
-        # str | int converts False to 0 instead of the truthy string "False".
+        converters = self.nested
         if isinstance(value, bool):
-            for converter in self.nested:
-                if (
-                    isinstance(converter, IntegerConverter)
-                    and bool in converter.value_types
-                ):  # fmt:skip
-                    return converter.convert(value)
+            converters = self._converters_for_boolean()
         unknown_types = False
-        for converter in self.nested:
+        for converter in converters:
             if converter:
                 try:
                     return converter.convert(value)
@@ -875,6 +869,17 @@ class UnionConverter(TypeConverter):
         if unknown_types:
             return value
         raise ValueError
+
+    def _converters_for_boolean(self):
+        # Prefer int over other built-ins so str | int doesn't turn False
+        # into a truthy string. Try earlier custom converters in order.
+        custom = []
+        for conv in self.nested:
+            if isinstance(conv, CustomConverter):
+                custom.append(conv)
+            elif isinstance(conv, IntegerConverter) and bool in conv.value_types:
+                return [*custom, conv]
+        return self.nested
 
 
 @TypeConverter.register
