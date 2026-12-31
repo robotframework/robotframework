@@ -18,3 +18,15 @@ Named Argument Syntax Doesn't Work Inside Variable
 WITH NAME Doesn't Work Inside Variable
     Check Test Case  ${TESTNAME}
 
+Changing a variable does not affect the current instance
+    Check Test Case  ${TESTNAME}
+
+New instance uses current variable values
+    Check Test Case  ${TESTNAME}
+
+Invalid listener arguments fail only the affected test
+    Check Test Case  ${TESTNAME}
+
+Listener is registered again with valid arguments
+    Check Test Case  ${TESTNAME}
+

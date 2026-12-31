@@ -329,7 +329,12 @@ class ClassLibrary(TestLibrary):
     @property
     def instance(self) -> Any:
         if self._instance is None:
-            positional, named = self.init.positional, self.init.named
+            if self.scope_manager.test_args:
+                positional, named = self._resolve_init_args(
+                    *self.scope_manager.test_args
+                )
+            else:
+                positional, named = self.init.positional, self.init.named
             try:
                 with OutputCapturer(library_import=True):
                     self._instance = self.code(*positional, **named)
@@ -381,20 +386,23 @@ class ClassLibrary(TestLibrary):
     ) -> "ClassLibrary":
         init = LibraryInit.from_class(klass)
         library = cls(klass, init, name, real_name, source, logger)
+        init.positional, init.named = library._resolve_init_args(args, variables)
+        if create_keywords:
+            library.create_keywords()
+        return library
+
+    def _resolve_init_args(self, args, variables):
         try:
             # TODO: Make sure `resolve` can only raise DataErrors.
-            positional, named = init.args.resolve(args, variables=variables)
+            positional, named = self.init.args.resolve(args, variables=variables)
         except DataError:
             raise
         except Exception:
             raise DataError(
-                f"Resolving arguments to library '{library.name}' failed: "
+                f"Resolving arguments to library '{self.name}' failed: "
                 f"{get_error_message()}"
             )
-        init.positional, init.named = list(positional), dict(named)
-        if create_keywords:
-            library.create_keywords()
-        return library
+        return list(positional), dict(named)
 
     def create_keywords(self):
         StaticKeywordCreator(self, avoid_properties=True).create_keywords()

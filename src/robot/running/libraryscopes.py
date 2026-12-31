@@ -34,6 +34,7 @@ class ScopeManager:
 
     def __init__(self, library: "TestLibrary"):
         self.library = library
+        self.test_args = None
 
     @classmethod
     def for_library(cls, library):
@@ -50,7 +51,7 @@ class ScopeManager:
     def end_suite(self):
         pass
 
-    def start_test(self):
+    def start_test(self, args=(), variables=None):
         pass
 
     def end_test(self):
@@ -105,13 +106,21 @@ class SuiteScopeManager(ScopeManager):
 
 class TestScopeManager(SuiteScopeManager):
 
-    def start_test(self):
+    def start_test(self, args=(), variables=None):
         self.unregister_listeners()
         self.instance_cache.append(self.library._instance)
         self.library.instance = None
-        self.register_listeners()
+        self.test_args = (args, variables) if args else None
+        try:
+            self.register_listeners()
+        except DataError as err:
+            if not self.test_args:
+                raise
+            self.library.report_error(f"Registering listeners failed: {err}")
 
     def end_test(self):
-        self.unregister_listeners(close=True)
+        if self.library._instance is not None:
+            self.unregister_listeners(close=True)
+        self.test_args = None
         self.library.instance = self.instance_cache.pop()
         self.register_listeners()

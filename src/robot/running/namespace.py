@@ -22,6 +22,7 @@ from robot.errors import DataError, KeywordError
 from robot.libraries import STDLIBS
 from robot.output import LOGGER, Message
 from robot.utils import eq, find_file, normalize, RecommendationFinder, seq2str2
+from robot.variables import contains_variable
 
 from .context import EXECUTION_CONTEXTS
 from .importer import ImportCache, Importer
@@ -48,8 +49,10 @@ class Namespace:
         self.languages = languages
         self._imports = resource.imports
         self._kw_store = KeywordStore(resource, languages)
+        self._library_args = {}
         self._imported_variable_files = ImportCache()
         self._suite_name = suite.full_name
+        self._initializing = True
         self._running_test = False
 
     @property
@@ -59,6 +62,7 @@ class Namespace:
     def handle_imports(self):
         self._import_default_libraries()
         self._handle_imports(self._imports)
+        self._initializing = False
 
     def _import_default_libraries(self):
         for name in self._default_libraries:
@@ -148,6 +152,11 @@ class Namespace:
         if notify:
             LOGGER.library_import(lib, import_)
         self._kw_store.libraries[lib.name] = lib
+        # Runtime imports can use local variables that don't exist in later tests.
+        if self._initializing and any(
+            contains_variable(arg, identifiers="$@&%") for arg in import_.args
+        ):
+            self._library_args[lib] = import_.args
         lib.scope_manager.start_suite()
         if self._running_test:
             lib.scope_manager.start_test()
@@ -211,7 +220,9 @@ class Namespace:
         self._running_test = True
         self.variables.start_test()
         for lib in self.libraries:
-            lib.scope_manager.start_test()
+            lib.scope_manager.start_test(
+                self._library_args.get(lib), self.variables.current
+            )
 
     def end_test(self):
         self.variables.end_test()
