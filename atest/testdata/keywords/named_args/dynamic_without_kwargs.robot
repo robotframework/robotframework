@@ -59,10 +59,12 @@ Values with defaults can be omitted in the middle
 Non-string values
     ${ret} =    One Arg    arg=${42}
     Should Be Equal    ${ret}    42 (int)
+    ${ret} =    One Arg    arg=${True}
+    Should Be Equal    ${ret}    True (bool)
     ${ret} =    Two Args    first=${1}    second=${2}
     Should Be Equal    ${ret}    1 (int), 2 (int)
     ${ret} =    Four Args    a=${1}    d=${True}
-    Should Be Equal    ${ret}    1 (int), 2, 3 (int), True (bool)
+    Should Be Equal    ${ret}    1 (int), 2, 3 (int), 1 (int)
 
 Nön-ÄSCII values
     ${ret} =    Two Args    first=ensimmäinen    second=官话

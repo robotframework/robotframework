@@ -47,6 +47,11 @@ def union_with_int_none_and_str(argument: Union[int, None, str], expected):
     assert_equal(argument, expected)
 
 
+def union_with_str_and_int(argument: Union[str, int], expected):
+    assert_equal(type(argument), type(expected))
+    assert_equal(argument, expected)
+
+
 def union_with_abc(argument: Union[Rational, None], expected):
     assert_equal(argument, expected)
 

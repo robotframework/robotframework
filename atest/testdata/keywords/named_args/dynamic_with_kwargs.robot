@@ -71,10 +71,12 @@ Values with defaults can be omitted in the middle
 Non-string values
     ${ret} =    One Arg    arg=${42}
     Should Be Equal    ${ret}    arg:42 (int)
+    ${ret} =    One Arg    arg=${True}
+    Should Be Equal    ${ret}    arg:True (bool)
     ${ret} =    Two Args    first=${1}    second=${2}
     Should Be Equal    ${ret}    first:1 (int), second:2 (int)
     ${ret} =    Four Args    a=${1}    d=${True}
-    Should Be Equal    ${ret}    a:1 (int), d:True (bool)
+    Should Be Equal    ${ret}    a:1 (int), d:1 (int)
     ${ret} =    Kwargs    a=${1}    b=${2.0}    c=${False}
     Should Be Equal    ${ret}    a:1 (int), b:2.0 (float), c:False (bool)
 

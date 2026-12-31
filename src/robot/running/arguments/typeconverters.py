@@ -357,12 +357,23 @@ class IntegerConverter(TypeConverter):
     type = int
     abc = Integral
     type_name = "integer"
-    value_types = (str, float)
 
-    def _non_string_convert(self, value):
-        if value.is_integer():
-            return int(value)
-        raise ValueError("Conversion would lose precision.")
+    @property
+    def value_types(self):
+        # Booleans are integers, but they don't match arbitrary int subclasses.
+        if self.type_info.type in (int, Integral):
+            return (str, float, bool)
+        return (str, float)
+
+    def no_conversion_needed(self, value: object) -> bool:
+        if isinstance(value, bool) and bool in self.value_types:
+            return False
+        return super().no_conversion_needed(value)
+
+    def _non_string_convert(self, value: "float | bool") -> int:
+        if isinstance(value, float) and not value.is_integer():
+            raise ValueError("Conversion would lose precision.")
+        return int(value)
 
     def _string_convert(self, value):
         value = self._remove_number_separators(value)
@@ -843,6 +854,10 @@ class UnionConverter(TypeConverter):
         return False
 
     def _convert(self, value):
+        if isinstance(value, bool):
+            for conv in self.nested:
+                if isinstance(conv, IntegerConverter) and bool in conv.value_types:
+                    return self._convert_boolean(value, conv)
         unknown_types = False
         for converter in self.nested:
             if converter:
@@ -855,6 +870,20 @@ class UnionConverter(TypeConverter):
         if unknown_types:
             return value
         raise ValueError
+
+    def _convert_boolean(self, value, integer):
+        # Prefer int over other built-ins so str | int doesn't turn False
+        # into a truthy string. Try earlier custom converters in order.
+        for converter in self.nested:
+            if converter is integer:
+                break
+            if isinstance(converter, CustomConverter):
+                try:
+                    return converter.convert(value)
+                except (ValueError, TypeError):
+                    # Input hints like TypedDict can make isinstance() fail.
+                    pass
+        return integer.convert(value)
 
 
 @TypeConverter.register

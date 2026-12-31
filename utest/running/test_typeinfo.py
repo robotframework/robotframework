@@ -2,6 +2,7 @@ import unittest
 from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timedelta
 from decimal import Decimal
+from numbers import Integral
 from pathlib import Path
 from typing import (
     Any, Dict, Generic, get_args, List, Literal, Set, Tuple, TypedDict, TypeVar, Union
@@ -337,6 +338,62 @@ class TestTypeInfo(unittest.TestCase):
         assert_equal(
             TypeInfo.from_type_hint('Literal["Dog", "Cat"]').convert("dog"), "Dog"
         )
+
+    def test_integer_conversion_with_subclasses(self):
+        class MyInt(int):
+            pass
+
+        values = TypeInfo.from_string("list[int]").convert([True, False, MyInt(2)])
+        assert_equal([type(value) for value in values], [int, int, MyInt])
+        assert_raises(ValueError, TypeInfo.from_type_hint(MyInt).convert, False)
+        for hint in (Union[str, MyInt], Union[MyInt, str]):
+            assert_equal(TypeInfo.from_type_hint(hint).convert(False), "False")
+
+    def test_boolean_converted_to_integer_in_union(self):
+        for hint in (
+            "str | int",
+            "int | str",
+            "str | int | None",
+            "float | int",
+            Union[str, Integral],
+        ):
+            value = TypeInfo.from_type_hint(hint).convert(False)
+            assert_equal(type(value), int)
+            assert_equal(value, 0)
+
+    def test_boolean_with_custom_converter_before_integer(self):
+        class Custom:
+            def __init__(self, value: bool):
+                if value:
+                    raise ValueError("Only False is accepted.")
+
+        def convert(hint, value):
+            info = TypeInfo.from_type_hint(hint)
+            return info.convert(value, custom_converters={Custom: Custom})
+
+        for hint in (Union[Custom, int], Union[str, Custom, int]):
+            assert_equal(type(convert(hint, False)), Custom)
+            assert_equal(type(convert(hint, True)), int)
+        assert_equal(type(convert(Union[int, Custom], False)), int)
+        assert_equal(type(convert(Union[Custom, int, bool], False)), bool)
+
+    def test_boolean_with_custom_converter_requiring_typed_dict(self):
+        class Data(TypedDict):
+            name: str
+
+        class Custom:
+            def __init__(self, data: Data):
+                self.data = data
+
+        info = TypeInfo.from_type_hint(Union[Custom, int])
+        value = info.convert(False, custom_converters={Custom: Custom})
+        assert_equal(type(value), int)
+        assert_equal(value, 0)
+
+    def test_boolean_accepted_in_union_with_integer(self):
+        for hint in ("int | bool", "bool | int", "str | int | bool"):
+            value = TypeInfo.from_string(hint).convert(True)
+            assert_equal(type(value), bool)
 
     def test_no_conversion_needed_with_literal(self):
         converter = TypeInfo.from_type_hint('Literal["Dog", "Cat"]').get_converter()

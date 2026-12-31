@@ -36,6 +36,8 @@ Integer
     Integer              100_e_-_2                 1
     Integer              ${41}                     41
     Integer              ${-4.0}                   -4
+    Integer              ${True}                   1
+    Integer              ${False}                  0
 
 Integer as hex
     Integer              0x0                       0

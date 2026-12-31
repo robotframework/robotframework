@@ -103,6 +103,8 @@ Accepted types
     ${MODEL}[typedocs][0][accepts]    ['Any']
     ${MODEL}[typedocs][2][type]       Standard
     ${MODEL}[typedocs][2][accepts]    ['string', 'integer', 'float', 'None']
+    ${MODEL}[typedocs][8][name]       integer
+    ${MODEL}[typedocs][8][accepts]    ['string', 'float', 'boolean']
     ${MODEL}[typedocs][10][type]      Standard
     ${MODEL}[typedocs][10][accepts]   ['Any']
     ${MODEL}[typedocs][3][type]       Custom

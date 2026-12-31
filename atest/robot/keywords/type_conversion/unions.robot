@@ -12,6 +12,9 @@ Union with None and without str
 Union with None and str
     Check Test Case    ${TESTNAME}
 
+Boolean with string and integer
+    Check Test Case    ${TESTNAME}
+
 Union with ABC
     Check Test Case    ${TESTNAME}
 
