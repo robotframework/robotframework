@@ -1347,24 +1347,10 @@ class XML:
         normalize_whitespace: bool,
     ):
         normalizer = self._normalize_whitespace if normalize_whitespace else None
-        sorter = self._sort_children if sort_children else None
         element_comparator = ElementComparator(
-            comparator, normalizer, sorter, exclude_children
+            comparator, normalizer, sort_children, exclude_children
         )
-        if sort_children and not exclude_children:
-            # Sorting changes child order and tail text in place. Only parsed
-            # elements can be shared with the caller.
-            if ET.iselement(source):
-                source = copy.deepcopy(source)
-            if ET.iselement(expected):
-                expected = copy.deepcopy(expected)
         element_comparator.compare(self.get_element(source), self.get_element(expected))
-
-    def _sort_children(self, element: Element):
-        tails = [child.tail for child in element]
-        element[:] = sorted(element, key=lambda child: child.tag)
-        for child, tail in zip(element, tails):
-            child.tail = tail
 
     def set_element_tag(self, source: Source, tag: str, xpath: str = ".") -> Element:
         """Sets the tag of the specified element.
@@ -2212,12 +2198,12 @@ class ElementComparator:
         self,
         comparator: Callable[[object, object, str], None],
         normalizer: "Callable[[str], str] | None" = None,
-        child_sorter: "Callable[[Element], None] | None" = None,
+        sort_children: bool = False,
         exclude_children: bool = False,
     ):
         self.comparator = comparator
         self.normalizer = normalizer or (lambda text: text)
-        self.child_sorter = child_sorter
+        self.sort_children = sort_children
         self.exclude_children = exclude_children
 
     def compare(
@@ -2225,6 +2211,7 @@ class ElementComparator:
         actual: Element,
         expected: Element,
         location: "Location | None" = None,
+        tail_sources: "tuple[Element, Element] | None" = None,
     ):
         if not location:
             location = Location(actual.tag)
@@ -2232,7 +2219,8 @@ class ElementComparator:
         self._compare_attributes(actual, expected, location)
         self._compare_texts(actual, expected, location)
         if location.is_not_root:
-            self._compare_tails(actual, expected, location)
+            actual_tail, expected_tail = tail_sources or (actual, expected)
+            self._compare_tails(actual_tail, expected_tail, location)
         if not self.exclude_children:
             self._compare_children(actual, expected, location)
 
@@ -2307,8 +2295,15 @@ class ElementComparator:
             location,
             should_be_equal,
         )
-        if self.child_sorter:
-            self.child_sorter(actual)
-            self.child_sorter(expected)
-        for act, exp in zip(actual, expected):
-            self.compare(act, exp, location.child(act.tag))
+        if self.sort_children and len(actual) > 1:
+            # Elements move when sorted, but text between them stays in place.
+            # Read tails from the original positions without modifying either tree.
+            actual_sorted = sorted(actual, key=lambda child: child.tag)
+            expected_sorted = sorted(expected, key=lambda child: child.tag)
+            for act, exp, tails in zip(
+                actual_sorted, expected_sorted, zip(actual, expected)
+            ):
+                self.compare(act, exp, location.child(act.tag), tails)
+        else:
+            for act, exp in zip(actual, expected):
+                self.compare(act, exp, location.child(act.tag))
