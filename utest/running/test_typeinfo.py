@@ -377,6 +377,19 @@ class TestTypeInfo(unittest.TestCase):
         assert_equal(type(convert(Union[int, Custom], False)), int)
         assert_equal(type(convert(Union[Custom, int, bool], False)), bool)
 
+    def test_boolean_with_custom_converter_requiring_typed_dict(self):
+        class Data(TypedDict):
+            name: str
+
+        class Custom:
+            def __init__(self, data: Data):
+                self.data = data
+
+        info = TypeInfo.from_type_hint(Union[Custom, int])
+        value = info.convert(False, custom_converters={Custom: Custom})
+        assert_equal(type(value), int)
+        assert_equal(value, 0)
+
     def test_boolean_accepted_in_union_with_integer(self):
         for hint in ("int | bool", "bool | int", "str | int | bool"):
             value = TypeInfo.from_string(hint).convert(True)

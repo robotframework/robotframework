@@ -854,11 +854,12 @@ class UnionConverter(TypeConverter):
         return False
 
     def _convert(self, value):
-        converters = self.nested
         if isinstance(value, bool):
-            converters = self._converters_for_boolean()
+            for conv in self.nested:
+                if isinstance(conv, IntegerConverter) and bool in conv.value_types:
+                    return self._convert_boolean(value, conv)
         unknown_types = False
-        for converter in converters:
+        for converter in self.nested:
             if converter:
                 try:
                     return converter.convert(value)
@@ -870,16 +871,19 @@ class UnionConverter(TypeConverter):
             return value
         raise ValueError
 
-    def _converters_for_boolean(self):
+    def _convert_boolean(self, value, integer):
         # Prefer int over other built-ins so str | int doesn't turn False
         # into a truthy string. Try earlier custom converters in order.
-        custom = []
-        for conv in self.nested:
-            if isinstance(conv, CustomConverter):
-                custom.append(conv)
-            elif isinstance(conv, IntegerConverter) and bool in conv.value_types:
-                return [*custom, conv]
-        return self.nested
+        for converter in self.nested:
+            if converter is integer:
+                break
+            if isinstance(converter, CustomConverter):
+                try:
+                    return converter.convert(value)
+                except (ValueError, TypeError):
+                    # Input hints like TypedDict can make isinstance() fail.
+                    pass
+        return integer.convert(value)
 
 
 @TypeConverter.register
