@@ -639,7 +639,7 @@ __ `By tag names`_
 There are multiple ways how to specify tags for test cases explained below:
 
 `Test Tags`:setting: setting in the Settings section
-   All tests in a test case file with this setting always get specified tags.
+   All tests in a test case file get the specified tags by default.
    If this setting is used in a `suite initialization file`_, all tests
    in child suites get these tags.
 
@@ -701,17 +701,18 @@ to collect statistics, to select test to be executed, or to remove duplicates,
 comparisons are case, space and underscore insensitive.
 
 As demonstrated by the above examples, removing tags using `-tag` syntax supports
-`simple patterns`_ like `-requirement: *`. Tags starting with a hyphen have no
-special meaning otherwise than with the :setting:`[Tags]` setting. If there is
-a need to set a tag starting with a hyphen with :setting:`[Tags]`, it is possible
-to use the escaped__ format like `\-tag`.
+`simple patterns`_ like `-requirement: *`.
 
-At the moment the `-tag` syntax can be used for removing tags only with the
-:setting:`[Tags]` setting, but the plan is to support this functionality also
-with the :setting:`Test Tags` setting in Robot Framework 8.0 (`#5250`__).
-Setting tags having a literal value that starts with a hyphen in :setting:`Test Tags`
-was deprecated in Robot Framework 7.2 (`#5252`__). The escaped format like `\-tag`
-can be used if tags with such values are needed.
+Starting from Robot Framework 8.0, :setting:`Test Tags` also supports removing
+tags inherited from `suite initialization files`_. For example, if a parent
+suite sets the tag `smoke`, using `Test Tags    -smoke` in a suite file or
+in a child suite's initialization file removes it. Tags added in the same
+setting are kept, and individual tests can still add or remove tags with
+:setting:`[Tags]`.
+
+To set a literal tag starting with a hyphen, use the escaped__ format like
+`\-tag` with either setting. Using an unescaped leading hyphen for a literal
+tag in :setting:`Test Tags` was deprecated in Robot Framework 7.2 (`#5252`__).
 
 .. note:: The :setting:`Test Tags` setting is new in Robot Framework 6.0.
           Earlier versions support :setting:`Force Tags` and :setting:`Default Tags`
@@ -721,7 +722,6 @@ can be used if tags with such values are needed.
           is new in Robot Framework 7.0.
 
 __ escaping_
-__ https://github.com/robotframework/robotframework/issues/5250
 __ https://github.com/robotframework/robotframework/issues/5252
 
 Deprecation of :setting:`Force Tags` and :setting:`Default Tags`
@@ -731,7 +731,7 @@ Prior to Robot Framework 6.0, tags could be specified to tests in the Setting se
 using two different settings:
 
 :setting:`Force Tags`
-    All tests unconditionally get these tags. This is exactly the same as
+    All tests get these tags by default. This is exactly the same as
     :setting:`Test Tags` nowadays.
 
 :setting:`Default Tags`

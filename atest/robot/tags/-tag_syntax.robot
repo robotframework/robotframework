@@ -7,7 +7,7 @@ Remove from test
     Check Test Tags    ${TEST NAME}    tag1    tag3    tag4
 
 Remove from test using pattern
-    Check Test Tags    ${TEST NAME}    -in-settings    tag    tag3
+    Check Test Tags    ${TEST NAME}    tag    tag3
 
 Remove from test using operator
     Check Test Tags    ${TEST NAME}    tag1    tag3
@@ -19,7 +19,7 @@ Deprecated operator usage in test
     ...    The behavior of tag pattern 'NOTTAG1ORT*3' will change in Robot Framework 8.0:
     ...    'NOT' is currently considered to be a Boolean operator, but in the future
     ...    operators must be surrounded with spaces or tag names must be lower case.
-    Check Log Message    ${ERRORS[1]}    ${error}    WARN
+    Check Log Message    ${ERRORS[0]}    ${error}    WARN
 
 Remove from keyword
     ${tc} =    Check Test Case    Remove from test
@@ -45,18 +45,10 @@ Deprecated operator usage in keyword
     ...    The behavior of tag pattern 'NOTR1ORnonex' will change in Robot Framework 8.0:
     ...    'NOT' is currently considered to be a Boolean operator, but in the future
     ...    operators must be surrounded with spaces or tag names must be lower case.
-    Check Log Message    ${ERRORS[2]}    ${error}    WARN
+    Check Log Message    ${ERRORS[1]}    ${error}    WARN
 
 Escaped
-    Check Test Tags    ${TESTNAME}    -escaped    -escaped-in-settings    -in-settings    tag    tag1    tag2    tag3
+    Check Test Tags    ${TESTNAME}    -escaped    -escaped-in-settings    tag    tag1    tag2    tag3
 
 Variable
-    Check Test Tags    ${TESTNAME}    -escaped-in-settings    -in-settings    -variable    tag    tag1    tag2    tag3
-
--tag syntax in Test Tags is deprecated
-    Error in file    0    tags/-tag_syntax.robot    2
-    ...    Setting tags starting with a hyphen like '-in-settings' using the 'Test Tags'
-    ...    setting is deprecated. In Robot Framework 8.0 this syntax will be used for
-    ...    removing tags. Escape the tag like '\\-in-settings' to use the literal value
-    ...    and to avoid this warning.
-    ...    level=WARN
+    Check Test Tags    ${TESTNAME}    -escaped-in-settings    -variable    tag    tag1    tag2    tag3
