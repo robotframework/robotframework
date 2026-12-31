@@ -272,6 +272,26 @@ class TestElements(unittest.TestCase):
     def test_unknown_elements_cause_an_error(self):
         assert_raises(DataError, ExecutionResult, StringIO("<some_tag/>"))
 
+    def test_repeated_strings_are_shared(self):
+        kw = """
+        <kw name="Name" owner="Owner">
+            <msg time="2023-12-18T22:35:12.345678" level="DEBUG">Message</msg>
+            <var>${assign}</var>
+            <doc>Some documentation.</doc>
+            <status status="NOT RUN" start="2023-12-18T22:35:12.345678" elapsed="1"/>
+        </kw>
+        """
+        xml = f"""
+        <robot>
+          <suite name="S"><test name="T">{kw}{kw}<status status="PASS"/></test></suite>
+        </robot>
+        """
+        kw1, kw2 = ExecutionResult(StringIO(xml)).suite.tests[0].body
+        for attr in "name", "owner", "doc", "status":
+            assert_true(getattr(kw1, attr) is getattr(kw2, attr), attr)
+        assert_true(kw1.assign[0] is kw2.assign[0])
+        assert_true(kw1.body[0].level is kw2.body[0].level)
+
 
 class TestSuiteTeardownFailed(unittest.TestCase):
 
