@@ -437,6 +437,7 @@ class KeywordStore:
             return None
         if len(keywords) > 1:
             keywords = self._filter_based_on_search_order(keywords)
+            keywords = self._deduplicate_same_resource_keywords(keywords)
             if len(keywords) > 1:
                 keywords = self._prioritize_same_file_or_public(keywords)
                 if len(keywords) > 1:
@@ -444,6 +445,19 @@ class KeywordStore:
                     if len(keywords) > 1:
                         self._raise_multiple_keywords_found(keywords, name)
         return keywords[0].create_runner(name, self.languages)
+
+    def _deduplicate_same_resource_keywords(self, keywords):
+        deduped = []
+        seen = set()
+        for kw in keywords:
+            if kw.source is None:
+                deduped.append(kw)
+                continue
+            key = (kw.source, kw.lineno, kw.name)
+            if key not in seen:
+                seen.add(key)
+                deduped.append(kw)
+        return deduped
 
     def _get_runner_from_libraries(self, name):
         keywords = [
