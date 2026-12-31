@@ -50,7 +50,8 @@ class TestTimer(unittest.TestCase):
     def test_time_left(self):
         tout = TestTimeout("1s", start=True)
         assert_true(tout.time_left() > 0.9)
-        time.sleep(0.01)
+        # Longer than one tick of `time.monotonic()` on Windows with Python < 3.13.
+        time.sleep(0.05)
         assert_true(tout.time_left() < 1)
         assert_false(tout.timed_out())
 
