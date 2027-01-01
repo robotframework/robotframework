@@ -76,6 +76,7 @@ class TestSuiteBuilder:
         lang: LanguagesLike = None,
         allow_empty_suite: bool = False,
         process_curdir: bool = True,
+        excluded_files: Sequence[str] = (),
     ):
         """
         :param included_suites:
@@ -111,12 +112,16 @@ class TestSuiteBuilder:
             Control processing the special ``${CURDIR}`` variable. It is
             resolved already at parsing time by default, but that can be
             changed by giving this argument ``False`` value.
+        :param excluded_files:
+            List of file names, paths or directory paths to skip when
+            discovering suite files. Same as ``--parse-exclude``.
         """
         self.standard_parsers = self._get_standard_parsers(lang, process_curdir)
         self.custom_parsers = self._get_custom_parsers(custom_parsers)
         self.defaults = defaults
         self.included_extensions = tuple(included_extensions or ())
         self.included_files = tuple(included_files or ())
+        self.excluded_files = tuple(excluded_files or ())
         self.rpa = rpa
         self.allow_empty_suite = allow_empty_suite
         # TODO: Remove in RF 8.0.
@@ -172,14 +177,18 @@ class TestSuiteBuilder:
         """
         paths = self._normalize_paths(paths)
         extensions = self.included_extensions + tuple(self.custom_parsers)
-        structure = SuiteStructureBuilder(extensions, self.included_files).build(*paths)
+        structure = SuiteStructureBuilder(
+            extensions, self.included_files, self.excluded_files
+        ).build(*paths)
         suite = SuiteStructureParser(
             self._get_parsers(paths),
             self.defaults,
             self.rpa,
         ).parse(structure)
         if not self.allow_empty_suite:
-            multi_source = len(paths) > 1 and not self.included_files
+            multi_source = len(paths) > 1 and not (
+                self.included_files or self.excluded_files
+            )
             self._validate_not_empty(suite, multi_source=multi_source)
         suite.remove_empty_suites(preserve_direct_children=len(paths) > 1)
         return suite

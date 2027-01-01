@@ -482,6 +482,7 @@ class _BaseSettings:
 class RobotSettings(_BaseSettings):
     _extra_cli_opts = {
         "Extension"          : ("extension", (".robot", ".rbt", ".robot.rst", ".robot.md")),
+        "ParseExclude"       : ("parseexclude", []),
         "Output"             : ("output", "output.xml"),
         "LogLevel"           : ("loglevel", "INFO"),
         "MaxErrorLines"      : ("maxerrorlines", 40),
@@ -701,6 +702,10 @@ class RobotSettings(_BaseSettings):
     @property
     def extension(self):
         return self["Extension"]
+
+    @property
+    def parse_exclude(self):
+        return self["ParseExclude"]
 
 
 class RebotSettings(_BaseSettings):

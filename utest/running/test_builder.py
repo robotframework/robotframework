@@ -85,6 +85,13 @@ class TestBuilding(unittest.TestCase):
         assert_equal(suite.suites[1].name, "Normal")
         assert_equal(suite.suites[1].tests[1].id, "s1-s2-t2")
 
+    def test_excluded_files(self):
+        suite = build("suites/subsuites", excluded_files=["SUB1.ROBOT"])
+        assert_equal([child.name for child in suite.suites], ["Sub2"])
+        suite = build("suites/subsuites/sub1.robot", excluded_files=["sub1.robot"])
+        assert_equal(suite.name, "Sub1")
+        assert_true(suite.has_tests)
+
     def test_suite_setup_and_teardown(self):
         suite = build("setups_and_teardowns.robot")
         assert_keyword(suite.setup, name="${SUITE SETUP}", type="SETUP")
