@@ -129,6 +129,12 @@ class Results:
                 self._settings.suite_config,
                 self._settings.statistics_config,
             )
+            # Keep the original suite names for modifiers, filtering and errors.
+            if len(self._sources) > 1 and not (
+                self._settings.merge or self._settings.process_empty_suite
+            ):
+                suite = self._result.suite
+                suite.suites = [child for child in suite.suites if child.has_tests]
             self.return_code = self._result.return_code
         return self._result
 
