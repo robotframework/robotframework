@@ -42,3 +42,6 @@ Exclude children
 
 Sort children
     Check Test Case    ${TESTNAME}
+
+Sorting children does not modify parsed elements
+    Check Test Case    ${TESTNAME}

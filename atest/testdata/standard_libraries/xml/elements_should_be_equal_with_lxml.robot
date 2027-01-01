@@ -76,6 +76,14 @@ Sort children
     <r>\n \ <a/>\n \ <c/>\n \ <b/>\n</r>     <r>\n \ <c/>\n \ <b/>\n \ <a/>\n</r>     sort_children=True
     <r>\n \ <a/>\n \ <c/>\n \ <b/>\n</r>     <r>\<c/><b/><a/></r>                     sort_children=True    normalize_whitespace=True
 
+Sorting children does not modify parsed elements
+    [Template]    NONE
+    ${source} =      Parse XML    <r><b/>one<a/>two<c/></r>
+    ${expected} =    Parse XML    <r><c/>one<b/>two<a/></r>
+    Elements Should Be Equal    ${source}      ${expected}    sort_children=True
+    Elements Should Be Equal    ${source}      <r><b/>one<a/>two<c/></r>
+    Elements Should Be Equal    ${expected}    <r><c/>one<b/>two<a/></r>
+
 *** Keywords ***
 Element should be equal to itself
     [Arguments]    ${source}
