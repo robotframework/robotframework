@@ -555,6 +555,8 @@ class OperatingSystem:
 
         Waits for 1 minute by default, but that can be changed by using the
         `timeout` argument. Using a negative value or `None` disables the timeout.
+        System clock adjustments do not affect the timeout in Robot Framework
+        7.6 and newer.
 
         Examples:
 
@@ -570,9 +572,9 @@ class OperatingSystem:
         """
         path = self._absnorm(path)
         timeout = timeout.total_seconds() if timeout else -1
-        maxtime = time.time() + timeout
+        maxtime = time.monotonic() + timeout
         while self._glob(path):
-            if timeout >= 0 and time.time() > maxtime:
+            if timeout >= 0 and time.monotonic() > maxtime:
                 self._fail(f"'{path}' was not removed in {secs_to_timestr(timeout)}.")
             time.sleep(0.1)
         self._link("'%s' was removed.", path)
@@ -596,6 +598,8 @@ class OperatingSystem:
         Waits for 1 minute by default, but that can be changed by using
         the `timeout` argument. Using a negative value or `None` disables
         the timeout.
+        System clock adjustments do not affect the timeout in Robot Framework
+        7.6 and newer.
 
         Examples:
 
@@ -611,9 +615,9 @@ class OperatingSystem:
         """
         path = self._absnorm(path)
         timeout = timeout.total_seconds() if timeout else -1
-        maxtime = time.time() + timeout
+        maxtime = time.monotonic() + timeout
         while not self._glob(path):
-            if timeout >= 0 and time.time() > maxtime:
+            if timeout >= 0 and time.monotonic() > maxtime:
                 self._fail(f"'{path}' was not created in {secs_to_timestr(timeout)}.")
             time.sleep(0.1)
         self._link("'%s' was created.", path)
