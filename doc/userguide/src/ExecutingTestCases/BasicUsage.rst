@@ -315,24 +315,25 @@ Return codes
 ~~~~~~~~~~~~
 
 Runner scripts communicate the overall execution status to the
-system running them using return codes. When the execution starts
-successfully and no tests fail, the return code is zero.
-All possible return codes are explained in the table below.
+system running them using return codes.
 
 .. table:: Possible return codes
    :class: tabular
 
-   ========  ==========================================
+   ========  ===============================================
       RC                    Explanation
-   ========  ==========================================
-   0         All tests passed.
-   1-249     Returned number of tests failed.
+   ========  ===============================================
+   0         No test failed and no execution error
+             stopped the run.
+   1-249     Number of failed tests, or 1 for an
+             execution error with :option:`--exitonerror`
+             when no tests failed.
    250       250 or more failures.
    251       Help or version information printed.
    252       Invalid data or command line option.
    253       Execution stopped by user.
    255       Unexpected internal error.
-   ========  ==========================================
+   ========  ===============================================
 
 Return codes should always be easily available after the execution,
 which makes it easy to automatically determine the overall execution
@@ -341,12 +342,11 @@ status. For example, in the Bash shell the return code is in the
 variable. If you use some external tool for running tests, consult its
 documentation for how to get the return code.
 
-The return code can be set to zero regardless the execution status by using
-the :option:`--nostatusrc` command line option. This might be useful, for
-example, in continuous integration servers where post-processing of results
-is needed before the overall status of execution can be determined.
+The :option:`--nostatusrc` option sets the return code to zero for test failures
+and execution errors reported by :option:`--exitonerror`. This is useful
+when post-processing results determines the overall status of execution.
 
-.. note:: Same return codes are also used with Rebot_.
+.. note:: Rebot_ uses the same failure counts and reserved return codes.
 
 .. note:: When `getting help and version information`_, the :option:`--nostatusrc`
           option has an effect only with Robot Framework 7.4 and newer.
