@@ -1,4 +1,5 @@
 import inspect
+import os
 import re
 import unittest
 from pathlib import Path
@@ -61,7 +62,7 @@ class TestLanguage(unittest.TestCase):
             "pt", "pt-BR", "ro", "ru", "sv", "th", "tr", "uk", "zh-CN", "zh-TW",
         }  # fmt: skip
         for cls in STANDARD_LANGUAGES:
-            doc = inspect.getdoc(cls)
+            doc = inspect.getdoc(cls) or ""
             if cls.code in added_in_rf60:
                 if doc != cls.name:
                     raise AssertionError(
@@ -243,11 +244,20 @@ class TestLanguages(unittest.TestCase):
         )
 
     def test_add_language_using_Language_instance(self):
-        languages = Languages(add_english=False)
+        langs = Languages(add_english=False)
         to_add = [Fi(), PtBr(), Th()]
         for lang in to_add:
-            languages.add_language(lang)
-        assert_equal(list(languages), to_add)
+            langs.add_language(lang)
+        assert_equal(list(langs), to_add)
+
+    def test_builtin_languages_have_precedence_over_directories(self):
+        os.mkdir("fi")
+        try:
+            langs = Languages(add_english=False)
+            langs.add_language("fi")
+        finally:
+            os.rmdir("fi")
+        assert_equal(next(iter(langs)).name_setting, "Nimi")
 
 
 class TestDeprecation(unittest.TestCase):

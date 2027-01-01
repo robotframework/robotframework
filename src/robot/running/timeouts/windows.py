@@ -75,8 +75,8 @@ class WindowsRunner(Runner):
         # to have it to avoid a deadlock even if our code had a bug.
         if self._timeout_pending:
             self._timeout_pending = False
-            end = time.time() + 1
-            while time.time() < end:
+            end = time.monotonic() + 1
+            while time.monotonic() < end:
                 time.sleep(0)
 
     def pause(self):
