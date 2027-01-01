@@ -216,6 +216,22 @@ Example::
 
    robot --logtitle "Smoke Test Log" --reporttitle "Smoke Test Report" --include smoke my_tests/
 
+Time zone for logs and reports
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+By default, logs_ and reports_ show timestamps in the time zone of the
+browser used to open them. When comparing a test run with server logs,
+it can be useful to see the same timestamps regardless of where the files
+are opened. Use :option:`--displaytimezone` with `UTC` or a fixed offset
+from UTC in the format `+hh:mm` or `-hh:mm`::
+
+   robot --displaytimezone UTC tests.robot
+   rebot --displaytimezone +05:30 output.xml
+
+The setting only affects how timestamps are displayed. It does not change
+the timestamps in the `output file`_ or how Rebot interprets them. A fixed
+offset does not adjust for daylight saving time.
+
 Setting background colors
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 

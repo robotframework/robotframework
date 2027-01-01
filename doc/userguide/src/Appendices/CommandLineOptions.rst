@@ -48,6 +48,7 @@ Command line options for test execution
                           browser transparently.
   --logtitle <title>      `Sets a title`_ for the generated test log.
   --reporttitle <title>   `Sets a title`_ for the generated test report.
+  --displaytimezone <zone>  Sets the `time zone for logs and reports`_.
   --reportbackground <colors>  `Sets background colors`_ of the generated report.
   --maxerrorlines <lines>  Sets the number of `error lines`_ shown in report when tests fail.
   --maxassignlength <characters>  Sets the number of characters shown in log when
@@ -122,6 +123,7 @@ Command line options for post-processing outputs
                           browser transparently.
   --logtitle <title>      `Sets a title`_ for the generated test log.
   --reporttitle <title>   `Sets a title`_ for the generated test report.
+  --displaytimezone <zone>  Sets the `time zone for logs and reports`_.
   --reportbackground <colors>  `Sets background colors`_ of the generated report.
   -L, --loglevel <level>  `Sets the threshold level`_ to select log messages.
                           Optionally the default `visible log level`_ can be given

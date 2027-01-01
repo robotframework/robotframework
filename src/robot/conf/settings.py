@@ -16,6 +16,7 @@
 import glob
 import os
 import random
+import re
 import string
 import sys
 import warnings
@@ -57,6 +58,7 @@ class _BaseSettings:
         "TimestampOutputs" : ("timestampoutputs", False),
         "LogTitle"         : ("logtitle", None),
         "ReportTitle"      : ("reporttitle", None),
+        "DisplayTimeZone"  : ("displaytimezone", None),
         "ReportBackground" : ("reportbackground", ("#9e9", "#f66", "#fed84f")),
         "SuiteStatLevel"   : ("suitestatlevel", -1),
         "TagStatInclude"   : ("tagstatinclude", []),
@@ -122,6 +124,8 @@ class _BaseSettings:
             return self._convert_to_positive_integer_or_default(name, value)
         if name == "VariableFiles":
             return [split_args_from_name_or_path(item) for item in value]
+        if name == "DisplayTimeZone":
+            return self._process_display_time_zone(value)
         if name == "ReportBackground":
             return self._process_report_background(value)
         if name == "TagStatCombine":
@@ -275,6 +279,18 @@ class _BaseSettings:
 
     def _process_tagdoc(self, value):
         return self._split_from_colon(value)
+
+    def _process_display_time_zone(self, value: str) -> int:
+        if isinstance(value, str):
+            if value.upper() == "UTC":
+                return 0
+            if re.fullmatch(r"[+-](?:[01][0-9]|2[0-3]):[0-5][0-9]", value):
+                minutes = int(value[1:3]) * 60 + int(value[4:])
+                return minutes if value[0] == "+" else -minutes
+        self._raise_invalid(
+            "DisplayTimeZone",
+            f"Expected 'UTC' or an offset like '+05:30', got '{value}'.",
+        )
 
     def _process_report_background(self, colors):
         if colors.count(":") not in [1, 2]:
@@ -741,6 +757,7 @@ class RebotSettings(_BaseSettings):
         return {
             "rpa": self.rpa,
             "title": html_escape(self["LogTitle"] or ""),
+            "timeZoneOffset": self["DisplayTimeZone"],
             "reportURL": self._url_from_path(self.log, self.report),
             "splitLogBase": os.path.basename(os.path.splitext(self.log)[0]),
             "defaultLevel": self["VisibleLogLevel"],
@@ -753,6 +770,7 @@ class RebotSettings(_BaseSettings):
         return {
             "rpa": self.rpa,
             "title": html_escape(self["ReportTitle"] or ""),
+            "timeZoneOffset": self["DisplayTimeZone"],
             "logURL": self._url_from_path(self.report, self.log),
             "background": self._resolve_background_colors(),
         }

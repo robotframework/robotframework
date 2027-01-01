@@ -84,3 +84,40 @@ describe("Testing parseQueryString", function () {
     });
 
 });
+
+describe("Time zone for logs and reports", function () {
+    var settings;
+    var date = new Date(Date.UTC(2024, 0, 1, 0, 15, 30, 123));
+
+    beforeEach(function () {
+        settings = window.settings;
+        window.settings = {};
+    });
+
+    afterEach(function () {
+        window.settings = settings;
+    });
+
+    it("should use the browser time zone by default", function () {
+        var local = new Date(2024, 0, 1, 12, 30);
+        expect(util.dateTimeFromDate(local)).toEqual('20240101 12:30:00.000');
+    });
+
+    it("should distinguish both occurrences of a repeated local hour in UTC", function () {
+        window.settings.timeZoneOffset = 0;
+        var first = new Date(Date.UTC(2024, 10, 3, 5, 30));
+        var second = new Date(Date.UTC(2024, 10, 3, 6, 30));
+        expect(util.timeFromDate(first)).toEqual('05:30:00.000');
+        expect(util.timeFromDate(second)).toEqual('06:30:00.000');
+        expect(util.createGeneratedString(first)).toEqual('20241103 05:30:00 UTC+00:00');
+    });
+
+    it("should apply the offset to the date, time and generated header", function () {
+        window.settings.timeZoneOffset = -210;
+        expect(util.dateTimeFromDate(date)).toEqual('20231231 20:45:30.123');
+        expect(util.createGeneratedString(date)).toEqual('20231231 20:45:30 UTC-03:30');
+        window.settings.timeZoneOffset = 345;
+        expect(util.createGeneratedString(date)).toEqual('20240101 06:00:30 UTC+05:45');
+        expect(date.getTime()).toEqual(Date.UTC(2024, 0, 1, 0, 15, 30, 123));
+    });
+});

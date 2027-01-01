@@ -202,6 +202,9 @@ Options
                           is `<SuiteName> Log`.
     --reporttitle title   Title for the generated report file. The default
                           title is `<SuiteName> Report`.
+    --displaytimezone zone  Time zone for timestamps in the log and report.
+                          Use `UTC` or a fixed offset such as `+05:30`.
+                          By default the browser's time zone is used.
     --reportbackground colors  Background colors to use in the report file.
                           Given in format `passed:failed:skipped` where the
                           `:skipped` part can be omitted. Both color names and
