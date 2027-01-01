@@ -14,6 +14,7 @@
 #  limitations under the License.
 
 from datetime import datetime
+from sys import intern
 
 from robot.errors import DataError
 
@@ -175,10 +176,13 @@ class KeywordHandler(ElementHandler):
         return body.create_keyword(**self._get_keyword_attrs(elem))
 
     def _get_keyword_attrs(self, elem):
+        # The XML parser creates new strings for each element. Values that typically
+        # occur many times are interned, here and in other handlers, to save memory.
         # "library" and "sourcename" are RF < 7 compatibility.
+        owner = elem.get("owner") or elem.get("library")
         return {
-            "name": elem.get("name", ""),
-            "owner": elem.get("owner") or elem.get("library"),
+            "name": intern(elem.get("name", "")),
+            "owner": intern(owner) if owner else owner,
             "source_name": elem.get("source_name") or elem.get("sourcename"),
         }
 
@@ -367,7 +371,7 @@ class MessageHandler(ElementHandler):
             timestamp = self._legacy_timestamp(elem, "timestamp")
         creator(
             elem.text or "",
-            elem.get("level", "INFO"),
+            intern(elem.get("level", "INFO")),
             elem.get("html") in ("true", "yes"),  # "yes" is RF < 4 compatibility
             timestamp,
         )
@@ -388,7 +392,7 @@ class StatusHandler(ElementHandler):
 
     def end(self, elem, result):
         if self.set_status:
-            result.status = elem.get("status", "FAIL")
+            result.status = intern(elem.get("status", "FAIL"))
         if "elapsed" in elem.attrib:  # RF >= 7
             result.elapsed_time = float(elem.attrib["elapsed"])
             result.start_time = elem.get("start")
@@ -405,7 +409,7 @@ class DocHandler(ElementHandler):
 
     def end(self, elem, result):
         try:
-            result.doc = elem.text or ""
+            result.doc = intern(elem.text or "")
         except AttributeError:
             # With RF < 7 control structures can have `<doc>` containing information
             # about flattening or removing date. Nowadays, they don't have `doc`
@@ -468,7 +472,7 @@ class VarHandler(ElementHandler):
     tag = "var"
 
     def end(self, elem, result):
-        value = elem.text or ""
+        value = intern(elem.text or "")
         if result.type in (result.KEYWORD, result.FOR):
             result.assign += (value,)
         elif result.type == result.ITERATION:
