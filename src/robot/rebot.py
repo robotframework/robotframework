@@ -190,6 +190,8 @@ Options
                           like --test. Characters matching to `*` and `?`
                           wildcards can be used in link and title with syntax
                           %N, where N is index of the match (starting from 1).
+                          The links are also shown with individual test/task
+                          tags included in tag statistics in the log file.
                           Examples: --tagstatlink mytag:http://my.domain:Title
                           --tagstatlink "bug-*:http://url/id=%1:Issue Tracker"
     --expandkeywords name:<pattern>|tag:<pattern> *

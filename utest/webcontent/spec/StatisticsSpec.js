@@ -72,6 +72,29 @@ describe("Statistics", function () {
         expect(tagWithNoLink.links).toEqual([])
     });
 
+    it("should find all the links of a test tag using normal tag matching", function () {
+        expect(stats.linksForTag('FIRST_TAG')).toEqual(tagStats[0].links);
+        expect(stats.linksForTag('second tag')).toEqual([]);
+        expect(stats.linksForTag('unknown')).toEqual([]);
+        expect(stats.linksForTag('constructor')).toEqual([]);
+    });
+
+    it("should not use links from combined tag statistics", function () {
+        var combined = {label: 'first tag', combined: 'tag1 AND tag2',
+                        pass: 1, fail: 0, skip: 0, links: 'combined:combined-url'};
+        var individual = {label: 'first tag', pass: 1, fail: 0, skip: 0,
+                          links: 'individual:individual-url'};
+        var tagLinks = window.stats.Statistics([], [individual, combined], []);
+        expect(tagLinks.linksForTag('first tag')).toEqual([
+            {title: 'individual', url: 'individual-url'}
+        ]);
+        var onlyCombined = window.stats.Statistics([], [
+            {label: 'first tag', combined: 'tag1 AND tag2',
+             pass: 1, fail: 0, skip: 0, links: 'combined:combined-url'}
+        ], []);
+        expect(onlyCombined.linksForTag('first tag')).toEqual([]);
+    });
+
     it("should contain suite statistics", function () {
         var suitestats = suiteStats[0];
         verifyBasicStatAttributes(suitestats, 'Suite', 4, 0, 0);

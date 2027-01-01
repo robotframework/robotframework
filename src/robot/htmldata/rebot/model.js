@@ -226,9 +226,19 @@ window.model = (function () {
 window.stats = (function () {
 
     function Statistics(totalElems, tagElems, suiteElems) {
+        var tags = util.map(tagElems, tagStatElem);
+        var linksByTag = Object.create(null);
+        for (var i = 0; i < tags.length; i++) {
+            var tag = tags[i];
+            if (!tag.combined && tag.links.length)
+                linksByTag[util.normalize(tag.label)] = tag.links;
+        }
         return {total: util.map(totalElems, totalStatElem),
-                tag:   util.map(tagElems, tagStatElem),
-                suite: util.map(suiteElems, suiteStatElem)};
+                tag:   tags,
+                suite: util.map(suiteElems, suiteStatElem),
+                linksForTag: function (tag) {
+                    return linksByTag[util.normalize(tag)] || [];
+                }};
     }
 
     function statElem(stat) {

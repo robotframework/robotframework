@@ -289,7 +289,12 @@ function addExecutionLog(main) {
         {{if tags.length}}
         <tr>
           <th>Tags:</th>
-          <td><div class="tags">{{each tags}}<span class="label">{{html $value}}</span>{{/each}}</div></td>
+          <td><div class="tags">
+            {{each tags}}
+              <span class="label">{{html $value}}{{each window.testdata.statistics().linksForTag($value)}}
+                [<a href="${util.unescape($value.url)}" title="${util.unescape($value.url)}">${util.unescape($value.title)}</a>]{{/each}}</span>
+            {{/each}}
+          </div></td>
         </tr>
         {{/if}}
         {{if timeout}}
