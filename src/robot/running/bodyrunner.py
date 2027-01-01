@@ -32,6 +32,7 @@ from robot.utils import (
 )
 from robot.variables import evaluate_expression, is_dict_variable, search_variable
 
+from .signalhandler import STOP_SIGNAL_MONITOR
 from .statusreporter import StatusReporter
 
 DEFAULT_WHILE_LIMIT = 10_000
@@ -45,6 +46,9 @@ class BodyRunner:
         self._templated = templated
 
     def run(self, data, result):
+        # Stop at dry-run boundaries without accumulating the signal as a validation error.
+        if self._context.dry_run:
+            STOP_SIGNAL_MONITOR.check_pending_signal(self._context.in_teardown)
         errors = []
         passed = None
         for item in data.body:
@@ -57,6 +61,8 @@ class BodyRunner:
             except ExecutionFailed as exception:
                 errors.extend(exception.get_errors())
                 self._run = exception.can_continue(self._context, self._templated)
+            if self._context.dry_run:
+                STOP_SIGNAL_MONITOR.check_pending_signal(self._context.in_teardown)
         if passed:
             raise passed
         if errors and self._templated:

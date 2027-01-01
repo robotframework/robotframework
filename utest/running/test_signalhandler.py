@@ -2,6 +2,7 @@ import signal
 import unittest
 from threading import Thread
 
+from robot.errors import ExecutionFailed
 from robot.output import LOGGER
 from robot.output.loggerhelper import AbstractLogger
 from robot.running.signalhandler import _StopSignalMonitor
@@ -69,6 +70,20 @@ class TestSignalHandlerRegisteringFailures(unittest.TestCase):
         t.start()
         t.join()
         assert_equal(len(self.logger.messages), 0)
+
+
+class TestPendingSignal(unittest.TestCase):
+
+    def test_interrupted_keyword_does_not_increment_counter(self):
+        monitor = _StopSignalMonitor()
+        monitor._signal_count = 1
+        with self.assertRaises(ExecutionFailed):
+            monitor.start_running_keyword(in_teardown=False)
+        self.assertEqual(monitor._running_keyword, 0)
+        monitor.start_running_keyword(in_teardown=True)
+        self.assertEqual(monitor._running_keyword, 1)
+        monitor.stop_running_keyword()
+        self.assertEqual(monitor._running_keyword, 0)
 
 
 class TestRestoringOriginalHandlers(unittest.TestCase):

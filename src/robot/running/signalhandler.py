@@ -80,9 +80,12 @@ class _StopSignalMonitor:
             )
 
     def start_running_keyword(self, in_teardown):
+        self.check_pending_signal(in_teardown)
+        self._running_keyword += 1
+
+    def check_pending_signal(self, in_teardown):
         if self._signal_count and not in_teardown:
             self._stop_execution_gracefully()
-        self._running_keyword += 1
 
     def stop_running_keyword(self):
         self._running_keyword -= 1
