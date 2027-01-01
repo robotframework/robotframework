@@ -77,9 +77,12 @@ class VariableScopes:
         self._variables_set.start_test()
 
     def end_test(self):
-        self._scopes.pop()
+        scope = self._scopes.pop()
         self._test = None
         self._variables_set.end_test()
+        # The store and replacer reference their Variables object. Do not retain
+        # test values until cyclic garbage collection runs.
+        scope.clear()
 
     def start_keyword(self):
         update = self._suite_locals[-1] if self._test else None
