@@ -298,6 +298,7 @@ Libra ry      Smallish typo gives us recommendations!
         data = """\
 *** Settings ***
 Resource         Too    many   values
+Resource         path.resource    AS
 Test Timeout     Too    much
 Test Template    1    2    3    4    5
 NaMe             This    is    an    invalid    name
@@ -309,15 +310,40 @@ NaMe             This    is    an    invalid    name
             (T.ERROR, "Resource", 2, 0,
              "Setting 'Resource' accepts only one value, got 3."),
             (T.EOS, "", 2, 8),
-            (T.ERROR, "Test Timeout", 3, 0,
+            (T.ERROR, "Resource", 3, 0,
+             "Setting 'Resource' accepts only one value, got 2."),
+            (T.EOS, "", 3, 8),
+            (T.ERROR, "Test Timeout", 4, 0,
              "Setting 'Test Timeout' accepts only one value, got 2."),
-            (T.EOS, "", 3, 12),
-            (T.ERROR, "Test Template", 4, 0,
+            (T.EOS, "", 4, 12),
+            (T.ERROR, "Test Template", 5, 0,
              "Setting 'Test Template' accepts only one value, got 5."),
-            (T.EOS, "", 4, 13),
-            (T.ERROR, "NaMe", 5, 0, "Setting 'NaMe' accepts only one value, got 5."),
-            (T.EOS, "", 5, 4),
+            (T.EOS, "", 5, 13),
+            (T.ERROR, "NaMe", 6, 0, "Setting 'NaMe' accepts only one value, got 5."),
+            (T.EOS, "", 6, 4),
         ]  # fmt: skip
+        assert_tokens(data, expected, data_only=True)
+
+    def test_resource_with_alias(self):
+        data = """\
+*** Settings ***
+Resource         a.resource    AS    Alias1
+Resource         b.resource    WITH NAME    Alias2
+"""
+        expected = [
+            (T.SETTING_HEADER, "*** Settings ***", 1, 0),
+            (T.EOS, "", 1, 16),
+            (T.RESOURCE, "Resource", 2, 0),
+            (T.NAME, "a.resource", 2, 17),
+            (T.AS, "AS", 2, 31),
+            (T.NAME, "Alias1", 2, 37),
+            (T.EOS, "", 2, 43),
+            (T.RESOURCE, "Resource", 3, 0),
+            (T.NAME, "b.resource", 3, 17),
+            (T.AS, "WITH NAME", 3, 31),
+            (T.NAME, "Alias2", 3, 44),
+            (T.EOS, "", 3, 50),
+        ]
         assert_tokens(data, expected, data_only=True)
 
     def test_setting_too_many_times(self):

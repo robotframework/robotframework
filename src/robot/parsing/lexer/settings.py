@@ -48,11 +48,11 @@ class Settings(ABC):
         "Setup",
         "Teardown",
         "Template",
-        "Resource",
         "Variables",
     )
     name_arguments_and_with_name = (
         "Library",
+        "Resource",
     )  # fmt: skip
 
     def __init__(self, languages: Languages):
@@ -84,9 +84,15 @@ class Settings(ABC):
                 f"Setting '{orig}' is allowed only once. Only the first value is used."
             )
         if name in self.single_value and len(statement) > 2:
-            raise ValueError(
-                f"Setting '{orig}' accepts only one value, got {len(statement) - 1}."
+            is_resource_alias = (
+                name == "Resource"
+                and len(statement) == 4
+                and normalize_whitespace(statement[2].value) in ("WITH NAME", "AS")
             )
+            if not is_resource_alias:
+                raise ValueError(
+                    f"Setting '{orig}' accepts only one value, got {len(statement) - 1}."
+                )
 
     def _get_non_existing_setting_message(self, name: str, normalized: str) -> str:
         if self._is_valid_somewhere(normalized, Settings.__subclasses__()):

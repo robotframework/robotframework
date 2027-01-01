@@ -36,7 +36,7 @@ class ResourceFile(ModelObject):
     """Represents a resource file."""
 
     repr_args = ("source",)
-    __slots__ = ("_source", "owner", "doc", "keyword_finder")
+    __slots__ = ("_source", "_name", "owner", "doc", "keyword_finder")
 
     def __init__(
         self,
@@ -45,6 +45,7 @@ class ResourceFile(ModelObject):
         doc: str = "",
     ):
         self.source = source
+        self._name = None
         self.owner = owner
         self.doc = doc
         self.keyword_finder = KeywordFinder["UserKeyword"](self)
@@ -73,9 +74,27 @@ class ResourceFile(ModelObject):
         ``None`` if resource file is part of a suite or if it does not have
         :attr:`source`, name of the source file without the extension otherwise.
         """
+        if self._name is not None:
+            return self._name
         if self.owner or not self.source:
             return None
         return self.source.stem
+
+    @name.setter
+    def name(self, name: "str | None"):
+        self._name = name
+
+    def copy(self, **attributes) -> "ResourceFile":
+        copied = super().copy(**attributes)
+        copied.keyword_finder = KeywordFinder["UserKeyword"](copied)
+        keywords = []
+        for kw in self.keywords:
+            kw_copy = kw.copy(owner=copied, parent=copied)
+            kw_copy.args = kw.args.copy()
+            kw_copy.args.name = lambda kw=kw_copy: kw.full_name
+            keywords.append(kw_copy)
+        copied.keywords = keywords
+        return copied
 
     @setter
     def imports(self, imports: Sequence["Import"]) -> "Imports":
@@ -468,9 +487,14 @@ class Imports(model.ItemList):
         """Create library import."""
         return self.create(Import.LIBRARY, name, args, alias, lineno=lineno)
 
-    def resource(self, name: str, lineno: "int | None" = None) -> Import:
+    def resource(
+        self,
+        name: str,
+        lineno: "int | None" = None,
+        alias: "str | None" = None,
+    ) -> Import:
         """Create resource import."""
-        return self.create(Import.RESOURCE, name, lineno=lineno)
+        return self.create(Import.RESOURCE, name, alias=alias, lineno=lineno)
 
     def variables(
         self,

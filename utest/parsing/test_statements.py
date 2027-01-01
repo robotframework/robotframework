@@ -343,6 +343,24 @@ class TestCreateStatementsFromParams(unittest.TestCase):
             tokens, ResourceImport, name="path${/}to${/}resource.robot"
         )
 
+        # Resource    path${/}to${/}resource.robot    AS    Custom
+        tokens = [
+            Token(Token.RESOURCE, "Resource"),
+            Token(Token.SEPARATOR, "    "),
+            Token(Token.NAME, "path${/}to${/}resource.robot"),
+            Token(Token.SEPARATOR, "    "),
+            Token(Token.AS),
+            Token(Token.SEPARATOR, "    "),
+            Token(Token.NAME, "Custom"),
+            Token(Token.EOL, "\n"),
+        ]
+        assert_created_statement(
+            tokens,
+            ResourceImport,
+            name="path${/}to${/}resource.robot",
+            alias="Custom",
+        )
+
     def test_VariablesImport(self):
         # Variables    variables.py
         tokens = [
