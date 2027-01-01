@@ -243,6 +243,20 @@ With TRY
     END
     Should Be Equal    ${x}    try-else-finally
 
+Extended attribute
+    ${dict} =    Create Dictionary    key=value
+    VAR    ${dict.key}    new value
+    Should Be Equal    ${dict.key}    new value
+    VAR    ${dict.new}    another
+    Should Be Equal    ${dict.new}    another
+    VAR    @{dict.list}    1    2
+    Should Be Equal    ${dict.list}    ${{['1', '2']}}
+
+Extended attribute when base variable does not exist
+    VAR    ${new.var}    value
+    Should Be Equal    ${new.var}    value
+    Variable Should Not Exist    ${new}
+
 *** Keywords ***
 Scopes
     Variable Should Not Exist    ${local}
