@@ -50,6 +50,23 @@ List Directory With Absolute
     @{items} =    List Directories In Directory    ${BASE}    ${EMPTY}    yes
     Listing Should Have Correct Items    ${items}    ${BASE}${/}${DIR}
 
+List and count files and directories with tilde in path
+    VAR    ${home}    ${{'USERPROFILE' if os.name == 'nt' else 'HOME'}}
+    ${original} =    Get Environment Variable    ${home}
+    TRY
+        Set Environment Variable    ${home}    ${BASE}
+        ${files} =    List Files In Directory    ~    *.txt
+        ${dirs} =    List Directories In Directory    ~
+        ${file_count} =    Count Files In Directory    ~
+        ${dir_count} =    Count Directories In Directory    ~
+        Lists Should Be Equal    ${files}    ${{[$F1, $F2]}}
+        Lists Should Be Equal    ${dirs}    ${{[$DIR]}}
+        Length Should Be    ${files}    ${file_count}
+        Length Should Be    ${dirs}    ${dir_count}
+    FINALLY
+        Set Environment Variable    ${home}    ${original}
+    END
+
 *** Keywords ***
 Create Test Directories
     Remove Base Test Directory
