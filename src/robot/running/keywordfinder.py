@@ -62,10 +62,12 @@ class KeywordFinder(Generic[K]):
 
 
 class KeywordCache(Generic[K]):
+    max_embedded_matches = 1024
 
     def __init__(self, keywords: "list[K]"):
         self.normal = NormalizedDict[K](ignore="_")
         self.embedded: list[K] = []
+        self.embedded_matches: dict[str, list[K]] = {}
         add_normal = self.normal.__setitem__
         add_embedded = self.embedded.append
         for kw in keywords:
@@ -78,7 +80,7 @@ class KeywordCache(Generic[K]):
         try:
             keywords = [self.normal[name]]
         except KeyError:
-            keywords = [kw for kw in self.embedded if kw.matches(name)]
+            keywords = self._find_embedded(name)
         if count is not None:
             if len(keywords) != count:
                 names = ": " + seq2str([k.name for k in keywords]) if keywords else "."
@@ -89,3 +91,13 @@ class KeywordCache(Generic[K]):
             if count == 1:
                 return keywords[0]
         return keywords
+
+    def _find_embedded(self, name: str) -> "list[K]":
+        try:
+            matches = self.embedded_matches[name]
+        except KeyError:
+            matches = [kw for kw in self.embedded if kw.matches(name)]
+            if len(self.embedded_matches) >= self.max_embedded_matches:
+                self.embedded_matches.clear()
+            self.embedded_matches[name] = matches
+        return list(matches)
